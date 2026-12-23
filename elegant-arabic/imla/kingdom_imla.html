@@ -1,701 +1,617 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>✍️ مملكة الإملاء - إمبراطورية اللغة العربية</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Tajawal:wght@300;400;700;900&family=Amiri:wght@400;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>✍️ مملكة الإملاء - إمبراطورية اللغة العربية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap');
 
-        body {
-            font-family: 'Tajawal', 'Cairo', 'Amiri', sans-serif;
-            background: radial-gradient(ellipse at bottom, #2a0a1a, #15050a);
-            min-height: 100vh;
-            padding: clamp(10px, 3vw, 30px);
-            position: relative;
-            overflow-x: hidden;
-        }
+* { margin:0; padding:0; box-sizing:border-box; }
 
-        /* خلفية مملكة الإملاء */
-        .imla-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(255,105,180,0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(255,105,180,0.1) 0%, transparent 40%);
-        }
+/* ===== نظام التصميم الموحّد (الاتساق — Bastien: C + الجماليات — Nielsen #8) ===== */
+:root {
+  --font-base:'Tajawal','Cairo',sans-serif;
+  --font-quran:'Amiri',serif;
 
-        .imla-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(45deg, rgba(255,105,180,0.03) 0px, rgba(255,105,180,0.03) 2px, transparent 2px, transparent 12px);
-            pointer-events: none;
-        }
+  /* ألوان دلالية ثابتة — الدلالة (Bastien: S) */
+  --c-imla:#ad1457;      --c-imla-bg:#fce4ec;   --c-imla-border:#f06292;
+  --c-imla-soft:#f8bbd0;
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
+  --c-primary:#ff8f00;
+  --c-primary-dark:#e65100;
+  --c-text:#37474f;
+  --c-text-strong:#263238;
+  --c-surface:#ffffff;
+  --c-bg:#fffdf7;
+  --c-success:#2e7d32;
+  --c-error:#c62828;
 
-        /* رأس المملكة */
-        .kingdom-header {
-            background: linear-gradient(145deg, rgba(255,105,180,0.2), rgba(139,0,139,0.3));
-            backdrop-filter: blur(10px);
-            border: 4px solid #ff69b4;
-            border-radius: 0 0 80px 80px;
-            padding: clamp(20px, 5vw, 40px);
-            margin-bottom: clamp(30px, 6vw, 60px);
-            box-shadow: 0 20px 0 #4a1a2a, 0 0 100px rgba(255,105,180,0.3);
-            text-align: center;
-        }
+  --radius-sm:12px;
+  --radius-md:24px;
+  --radius-lg:40px;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-5:48px;
+}
 
-        .kingdom-icon {
-            font-size: clamp(50px, 12vw, 90px);
-            animation: floatIcon 4s infinite;
-            margin-bottom: clamp(10px, 3vw, 20px);
-        }
+html { font-size:16px; scroll-behavior:smooth; }
 
-        @keyframes floatIcon {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
-        }
+body {
+  font-family: var(--font-base);
+  background: linear-gradient(180deg,#fce4ec 0%,#fff1f5 45%,#fffde7 100%);
+  color: var(--c-text);
+  min-height:100vh;
+  padding: clamp(12px,3vw,24px);
+  line-height:1.6;
+}
 
-        .kingdom-title {
-            font-size: clamp(32px, 8vw, 70px);
-            font-weight: 900;
-            color: #ffb6c1;
-            text-shadow: 4px 4px 0 #4a1a2a, 6px 6px 0 #000;
-            margin-bottom: clamp(10px, 3vw, 20px);
-            word-break: break-word;
-        }
+a { text-decoration:none; color:inherit; display:block; }
 
-        .kingdom-subtitle {
-            font-size: clamp(18px, 4vw, 32px);
-            color: white;
-            background: rgba(255,105,180,0.3);
-            padding: clamp(10px, 2vw, 20px) clamp(20px, 5vw, 40px);
-            border-radius: 60px;
-            display: inline-block;
-            border: 2px solid #ff69b4;
-        }
+.container { max-width:1200px; margin:0 auto; }
 
-        .kingdom-desc {
-            margin-top: clamp(15px, 4vw, 30px);
-            font-size: clamp(16px, 3.5vw, 28px);
-            color: #fff9e6;
-            font-style: italic;
-            background: rgba(0,0,0,0.5);
-            padding: clamp(10px, 3vw, 20px);
-            border-radius: 40px;
-            border-right: 8px solid #ff69b4;
-        }
+/* ===== شريط علوي ثابت (التوجيه — Bastien: G + الرؤية — Nielsen #1) ===== */
+.topbar {
+  position: sticky; top:0; z-index:100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--c-imla);
+  padding: var(--space-1) var(--space-2);
+  margin: calc(-1 * clamp(12px,3vw,24px)) calc(-1 * clamp(12px,3vw,24px)) var(--space-3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap: var(--space-2); flex-wrap:wrap;
+}
+.brand { display:flex; align-items:center; gap:8px; font-weight:900; color:var(--c-text-strong); font-size: clamp(15px,3vw,19px); }
+.brand-emoji { font-size:1.4em; }
 
-        /* شريط التنقل */
-        .nav-bar {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(10px);
-            border-radius: 80px;
-            padding: clamp(10px, 2vw, 15px) clamp(15px, 4vw, 30px);
-            margin-bottom: clamp(25px, 5vw, 50px);
-            border: 2px solid #ff69b4;
-        }
+/* شريط تنقل مضغوط (المرونة — Nielsen #7) */
+.nav-inline { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.nav-inline a {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: clamp(12px,2.6vw,15px);
+  font-weight:700;
+  color: var(--c-text);
+  background: #fff;
+  border: 2px solid var(--c-border, #cfd8dc);
+  transition: all .2s ease;
+  min-height: 40px;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.nav-inline a:hover { background: var(--c-imla-bg); border-color: var(--c-imla-border); color: var(--c-imla); }
+.nav-inline a:focus-visible { outline: 4px solid var(--c-imla); outline-offset: 2px; }
+.nav-inline a.active {
+  background: var(--c-imla);
+  color: #fff;
+  border-color: var(--c-imla);
+}
+.home-link {
+  background: var(--c-primary);
+  color:#3e2723 !important;
+  border-color: var(--c-primary) !important;
+  font-weight:900 !important;
+}
+.home-link:hover { background: var(--c-primary-dark) !important; color:#fff !important; }
 
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: clamp(8px, 2vw, 20px);
-            justify-content: center;
-        }
+/* ===== ترويسة المملكة (مطابقة العالم الحقيقي — Nielsen #2) ===== */
+.kingdom-hero {
+  text-align:center;
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-imla);
+  border-radius: var(--radius-lg) var(--radius-lg) 80px 80px;
+  padding: clamp(20px,5vw,40px) clamp(16px,4vw,28px);
+  margin-bottom: var(--space-4);
+  box-shadow: 0 10px 0 var(--c-imla), 0 16px 32px rgba(173,20,87,0.2);
+}
+.hero-crown {
+  font-size: clamp(44px,10vw,72px);
+  display:inline-block;
+  animation: crownBounce 2.4s ease-in-out infinite;
+}
+@keyframes crownBounce {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%     { transform: translateY(-10px) rotate(3deg); }
+}
+.kingdom-title {
+  font-family: var(--font-quran);
+  font-size: clamp(28px,7vw,56px);
+  font-weight:900;
+  color: var(--c-imla);
+  text-shadow: 2px 2px 0 #ffe0b2;
+  margin: 8px 0;
+  letter-spacing: 1px;
+}
+.kingdom-subtitle {
+  display:inline-block;
+  font-size: clamp(15px,3.6vw,22px);
+  font-weight:700; color:#4e342e;
+  background:#fff3e0;
+  border:3px dashed var(--c-imla-border);
+  border-radius: var(--radius-md);
+  padding: 8px 24px;
+  margin-top: 4px;
+}
+.kingdom-quote {
+  margin-top: var(--space-2);
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.8vw,26px);
+  color:#bf360c;
+  background: rgba(255,255,255,0.6);
+  border-right: 6px solid var(--c-imla);
+  border-radius: var(--radius-md);
+  padding: 10px 20px;
+  display:inline-block;
+}
 
-        .nav-link {
-            color: white;
-            text-decoration: none;
-            font-size: clamp(14px, 3vw, 24px);
-            padding: clamp(6px, 1.5vw, 10px) clamp(12px, 3vw, 25px);
-            border-radius: 40px;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            white-space: nowrap;
-        }
+/* ===== شريط الإحصائيات (الرؤية — Nielsen #1) ===== */
+.stats-bar {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+  gap: var(--space-2);
+  background: linear-gradient(90deg, var(--c-imla-bg), var(--c-imla-soft));
+  border: 4px solid var(--c-imla-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+  box-shadow: 0 6px 0 var(--c-imla);
+}
+.stat {
+  text-align:center;
+  background:#fff;
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  border:2px solid var(--c-imla-soft);
+}
+.stat-num { font-size: clamp(22px,4.5vw,34px); font-weight:900; color:var(--c-imla); }
+.stat-label { font-size: clamp(13px,3vw,17px); font-weight:700; color:#4e342e; }
 
-        @media (max-width: 768px) {
-            .nav-link span:first-child {
-                font-size: 18px;
-            }
-            .nav-link {
-                white-space: normal;
-                font-size: 14px;
-            }
-        }
+/* ===== عناوين الأقسام ===== */
+.section-title {
+  text-align:center;
+  font-size: clamp(22px,5vw,36px);
+  font-weight:900;
+  color: var(--c-text-strong);
+  margin: var(--space-3) 0;
+}
+.section-title::before { content:"✦ "; color: var(--c-imla); }
+.section-title::after  { content:" ✦"; color: var(--c-imla); }
 
-        .nav-link:hover {
-            background: rgba(255,105,180,0.3);
-            color: #ffb6c1;
-        }
+/* ===== شبكة الدروس (التعرّف لا التذكّر — Nielsen #6) ===== */
+.lessons-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.lesson-card {
+  background: var(--c-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-2);
+  border: 4px solid var(--c-imla-border);
+  box-shadow: 0 8px 0 var(--c-imla-border), 0 12px 24px rgba(173,20,87,0.08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  display:flex; flex-direction:column;
+  position:relative;
+  overflow:hidden;
+  min-height: 320px;
+}
+.lesson-card:hover, .lesson-card:focus-within {
+  transform: translateY(-8px);
+  border-color: var(--c-imla);
+  box-shadow: 0 14px 0 var(--c-imla), 0 22px 44px rgba(173,20,87,0.18);
+}
+.card-badge {
+  align-self:flex-start;
+  background: var(--c-imla-bg);
+  color: var(--c-imla);
+  border: 2px solid var(--c-imla-border);
+  border-radius: var(--radius-md);
+  padding: 4px 12px;
+  font-size: clamp(11px,2.4vw,13px);
+  font-weight:900;
+  margin-bottom: 6px;
+}
+.card-emoji { font-size: clamp(38px,7.5vw,54px); margin-bottom: 6px; display:block; }
+.card-title {
+  font-size: clamp(18px,4vw,24px);
+  font-weight:900;
+  color: var(--c-imla);
+  margin-bottom: 6px;
+  line-height:1.3;
+}
+.card-desc {
+  font-size: clamp(13px,2.8vw,15px);
+  color: var(--c-text);
+  margin-bottom: 10px;
+  line-height:1.6;
+  flex-grow:1;
+}
+.card-example {
+  background: var(--c-imla-bg);
+  border-right: 5px solid var(--c-imla);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-family: var(--font-quran);
+  font-size: clamp(13px,2.6vw,16px);
+  color: #6a1b3d;
+  margin-bottom: 10px;
+  text-align:center;
+}
+.card-footer {
+  display:flex; justify-content:space-between; align-items:center;
+  gap: 8px; flex-wrap:wrap;
+  margin-top: auto;
+}
+.card-level {
+  font-size: clamp(11px,2.2vw,13px);
+  color: var(--c-imla);
+  font-weight:700;
+  background:#fff3e0;
+  border:2px solid #ffe082;
+  border-radius: var(--radius-md);
+  padding: 4px 10px;
+}
 
-        .nav-link.active {
-            background: #ff69b4;
-            color: white;
-        }
+/* ===== الأزرار (منع الأخطاء — Nielsen #5 + التحكم الصريح — Bastien: E) ===== */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-weight:700; font-size: clamp(14px,3vw,17px);
+  border: none; cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  font-family: inherit;
+  text-align:center;
+}
+.btn-imla {
+  background: var(--c-imla);
+  color:#fff;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 #6a1b3d;
+}
+.btn-imla:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #6a1b3d; }
+.btn-imla:active { transform: translateY(3px); box-shadow: 0 2px 0 #6a1b3d; }
+.btn-imla:focus-visible { outline: 4px solid var(--c-imla-border); outline-offset: 3px; }
 
-        .imperial-link {
-            background: #d4af37;
-            color: #1a0f07;
-            padding: clamp(8px, 1.8vw, 12px) clamp(15px, 4vw, 30px);
-            border-radius: 50px;
-            text-decoration: none;
-            font-size: clamp(14px, 3vw, 24px);
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-            white-space: nowrap;
-        }
+/* ===== بطاقة المسرحية المميزة ===== */
+.play-card {
+  background: linear-gradient(145deg, #fff3e0, #ffe0b2);
+  border-color: var(--c-primary);
+  box-shadow: 0 8px 0 var(--c-primary), 0 12px 24px rgba(255,143,0,0.15);
+}
+.play-card:hover {
+  border-color: var(--c-primary-dark);
+  box-shadow: 0 14px 0 var(--c-primary-dark), 0 22px 44px rgba(255,143,0,0.25);
+}
+.play-card .card-badge {
+  background: #fff8e1; color: var(--c-primary-dark); border-color: var(--c-primary);
+}
+.play-card .card-title { color: var(--c-primary-dark); }
+.play-card .card-example {
+  background:#fff8e1; border-right-color: var(--c-primary); color:#bf360c;
+}
+.play-card .btn {
+  background: linear-gradient(45deg,#ffb300,#ff8f00);
+  color:#3e2723;
+  box-shadow: 0 5px 0 var(--c-primary-dark);
+}
+.play-card .btn:hover { box-shadow: 0 7px 0 var(--c-primary-dark); }
 
-        @media (max-width: 768px) {
-            .imperial-link {
-                white-space: normal;
-                font-size: 14px;
-            }
-        }
+/* ===== زر العودة للأعلى (التحكم الصريح) ===== */
+.back-to-top {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--c-imla);
+  color: #fff; font-size: 26px; font-weight: 900;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 0 #6a1b3d;
+  display:none; align-items:center; justify-content:center;
+  cursor:pointer; z-index: 200;
+  transition: transform .2s ease;
+}
+.back-to-top.show { display:flex; }
+.back-to-top:hover { transform: translateY(-3px); }
+.back-to-top:focus-visible { outline: 4px solid var(--c-imla-border); outline-offset: 2px; }
 
-        .imperial-link:hover {
-            transform: scale(1.05);
-            background: #ffd700;
-        }
+/* ===== التذييل ===== */
+.footer {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-imla);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-2);
+  text-align:center;
+  box-shadow: 0 10px 0 var(--c-imla);
+  margin-top: var(--space-4);
+}
+.footer-quote {
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.6vw,26px);
+  color:#bf360c;
+  display:inline-block;
+  padding: 10px 0;
+  border-top: 3px dashed var(--c-imla-border);
+  border-bottom: 3px dashed var(--c-imla-border);
+  margin-bottom: var(--space-3);
+}
+.footer-cta { margin-top: var(--space-2); }
 
-        /* إحصائيات المملكة */
-        .stats-area {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: clamp(15px, 4vw, 30px);
-            margin-bottom: clamp(30px, 6vw, 60px);
-        }
+/* ===== إمكانية الوصول + تقليل الحركة ===== */
+.visually-hidden {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 
-        .stat-card {
-            background: rgba(255,105,180,0.2);
-            backdrop-filter: blur(10px);
-            border: 2px solid #ff69b4;
-            border-radius: clamp(25px, 5vw, 40px);
-            padding: clamp(15px, 4vw, 30px);
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: clamp(30px, 8vw, 60px);
-            font-weight: 900;
-            color: #ffb6c1;
-        }
-
-        .stat-label {
-            font-size: clamp(14px, 3vw, 24px);
-            color: white;
-            margin-top: 10px;
-        }
-
-        /* بطاقات الدروس */
-        .lessons-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: clamp(20px, 5vw, 40px);
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .section-title {
-            font-size: clamp(24px, 6vw, 48px);
-            font-weight: 900;
-            color: #ffb6c1;
-            text-shadow: 2px 2px 0 #4a1a2a;
-            display: flex;
-            align-items: center;
-            gap: clamp(10px, 3vw, 20px);
-            flex-wrap: wrap;
-        }
-
-        .lessons-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: clamp(20px, 4vw, 40px);
-            margin-bottom: clamp(30px, 6vw, 60px);
-        }
-
-        .lesson-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(0,0,0,0.8));
-            backdrop-filter: blur(10px);
-            border: 2px solid #ff69b4;
-            border-radius: clamp(30px, 5vw, 50px);
-            padding: clamp(20px, 4vw, 35px);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s;
-            text-decoration: none;
-            color: inherit;
-            box-shadow: 0 15px 0 #4a1a2a;
-            display: block;
-        }
-
-        .lesson-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 0 #4a1a2a, 0 0 80px rgba(255,105,180,0.5);
-        }
-
-        .card-badge {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(255,105,180,0.3);
-            padding: clamp(4px, 1.5vw, 8px) clamp(10px, 3vw, 20px);
-            border-radius: 30px;
-            color: white;
-            font-size: clamp(12px, 2.5vw, 18px);
-            border: 1px solid #ff69b4;
-        }
-
-        .card-emoji {
-            font-size: clamp(40px, 8vw, 70px);
-            margin-bottom: clamp(15px, 4vw, 25px);
-            filter: drop-shadow(0 0 20px #ff69b4);
-            animation: cardFloat 3s infinite;
-        }
-
-        @keyframes cardFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .card-title {
-            font-size: clamp(22px, 5vw, 38px);
-            font-weight: 900;
-            color: white;
-            margin-bottom: clamp(8px, 2vw, 15px);
-            text-shadow: 0 0 20px #ff69b4;
-            word-break: break-word;
-        }
-
-        .card-desc {
-            font-size: clamp(14px, 2.8vw, 22px);
-            color: rgba(255,255,255,0.9);
-            margin-bottom: clamp(15px, 3vw, 25px);
-            line-height: 1.6;
-        }
-
-        .card-example {
-            background: rgba(255,105,180,0.2);
-            border-right: 6px solid #ff69b4;
-            padding: clamp(10px, 2.5vw, 15px);
-            border-radius: 15px;
-            font-size: clamp(14px, 2.5vw, 20px);
-            color: white;
-            margin: clamp(15px, 3vw, 25px) 0;
-            font-family: 'Amiri', serif;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: clamp(15px, 3vw, 25px);
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .card-btn {
-            background: linear-gradient(45deg, #ff69b4, #c71585);
-            color: white;
-            padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 30px);
-            border-radius: 40px;
-            font-size: clamp(14px, 2.5vw, 22px);
-            font-weight: bold;
-            border: 2px solid white;
-            box-shadow: 0 6px 0 #2a0a1a;
-            transition: all 0.2s;
-            display: inline-block;
-        }
-
-        .lesson-card:hover .card-btn {
-            transform: scale(1.05);
-            box-shadow: 0 8px 0 #2a0a1a;
-        }
-
-        .card-level {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: clamp(14px, 2.5vw, 22px);
-            color: #ffb6c1;
-        }
-
-        /* بطاقة المسرحية - مميزة */
-        .play-card {
-            background: linear-gradient(145deg, rgba(255,105,180,0.3), rgba(139,0,139,0.4));
-            border: 3px solid #ffd700;
-        }
-
-        .play-card .card-btn {
-            background: linear-gradient(45deg, #ffd700, #ff8c00);
-            color: #1a0f07;
-        }
-
-        /* تذييل المملكة */
-        .kingdom-footer {
-            margin-top: clamp(40px, 8vw, 80px);
-            padding: clamp(25px, 5vw, 50px);
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            border-radius: 80px 80px 40px 40px;
-            border: 4px solid #ff69b4;
-            text-align: center;
-        }
-
-        .footer-quote {
-            font-size: clamp(18px, 4vw, 32px);
-            color: #ffb6c1;
-            font-family: 'Amiri', serif;
-            margin-bottom: clamp(15px, 4vw, 30px);
-        }
-
-        .back-link {
-            display: inline-block;
-            background: #d4af37;
-            color: #1a0f07;
-            padding: clamp(12px, 3vw, 20px) clamp(25px, 6vw, 50px);
-            border-radius: 60px;
-            text-decoration: none;
-            font-size: clamp(18px, 4vw, 28px);
-            font-weight: bold;
-            border: 4px solid white;
-            box-shadow: 0 12px 0 #6b3f1a;
-            transition: all 0.3s;
-        }
-
-        .back-link:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 17px 0 #6b3f1a;
-            background: #ffd700;
-        }
-
-        /* تحسينات للأجهزة الصغيرة جداً */
-        @media (max-width: 480px) {
-            .stats-area {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .lessons-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .card-badge {
-                top: 12px;
-                left: 12px;
-                font-size: 10px;
-            }
-            
-            .nav-bar {
-                border-radius: 40px;
-            }
-            
-            .kingdom-header {
-                border-radius: 0 0 40px 40px;
-            }
-        }
-
-        /* تحسينات للشاشات المتوسطة */
-        @media (min-width: 769px) and (max-width: 1024px) {
-            .lessons-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* منع ظهور أي نوافذ منبثقة */
-        .popup, .modal, [class*="popup"], [class*="modal"], .alert, .toast {
-            display: none !important;
-        }
-
-        /* إزالة أي تأثيرات منبثقة */
-        *:focus {
-            outline: none;
-        }
-    </style>
+/* ===== استجابة ===== */
+@media (max-width: 768px) {
+  .topbar-inner { justify-content:center; }
+  .nav-inline { justify-content:center; }
+  .card-footer { justify-content:center; }
+}
+@media (max-width: 480px) {
+  .lessons-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .btn { width:100%; }
+}
+</style>
 </head>
 <body>
 
-<div class="imla-bg"></div>
-<div class="imla-pattern"></div>
-
-<div class="container">
-
-    <!-- شريط التنقل -->
-    <div class="nav-bar">
-        <div class="nav-links">
-            <a href="index.html" class="nav-link">
-                <span>🏰</span> الإمبراطورية
-            </a>
-            <a href="kingdom_nahw.html" class="nav-link">
-                <span>🏛️</span> النحو
-            </a>
-            <a href="kingdom_sarf.html" class="nav-link">
-                <span>⚙️</span> الصرف
-            </a>
-            <a href="kingdom_imla.html" class="nav-link active">
-                <span>✍️</span> الإملاء
-            </a>
-            <a href="kingdom_balagha.html" class="nav-link">
-                <span>🌸</span> البلاغة
-            </a>
-        </div>
-        <a href="index.html" class="imperial-link">
-            <span>👑</span> العودة للإمبراطورية
-        </a>
+<!-- ===== شريط علوي ثابت (التوجيه + الرؤية) ===== -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">✍️</span>
+      <span>مملكة الإملاء</span>
     </div>
+    <nav class="nav-inline" aria-label="التنقل بين الممالك">
+  <a href="../index.html" class="home-link">🏰 الإمبراطورية</a>
+  <a href="../nahw/kingdom_nahw.html">🏛️ النحو</a>
+  <a href="../sarf/kingdom_sarf.html">⚙️ الصرف</a>
+  <a href="kingdom_imla.html" class="active" aria-current="page">✍️ الإملاء</a>
+  <a href="../balagha/kingdom_balagha.html">🌸 البلاغة</a>
+</nav>
+    </nav>
+  </div>
+</header>
 
-    <!-- رأس المملكة -->
-    <div class="kingdom-header">
-        <div class="kingdom-icon">✍️👸</div>
-        <h1 class="kingdom-title">مملكة الإملاء</h1>
-        <div class="kingdom-subtitle">كتابة الهمزات والحروف</div>
-        <div class="kingdom-desc">
-            "الإِمْلَاءُ تَاجُ الْكِتَابَةِ وَحِلْيَةُ الْبَيَانِ"
-        </div>
+<main class="container" id="main">
+
+  <!-- ===== ترويسة المملكة (مطابقة العالم الحقيقي) ===== -->
+  <section class="kingdom-hero" aria-labelledby="page-title">
+    <div class="hero-crown" aria-hidden="true">✍️👸</div>
+    <h1 class="kingdom-title" id="page-title">مملكة الإملاء</h1>
+    <div class="kingdom-subtitle">كتابة الهمزات والحروف</div>
+    <blockquote class="kingdom-quote">"الإِمْلَاءُ تَاجُ الْكِتَابَةِ وَحِلْيَةُ الْبَيَانِ"</blockquote>
+  </section>
+
+  <!-- ===== شريط الإحصائيات (الرؤية) ===== -->
+  <section class="stats-bar" aria-label="إحصائيات مملكة الإملاء">
+    <div class="stat"><div class="stat-num">18</div><div class="stat-label">درساً</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">قواعد</div></div>
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">كلمة</div></div>
+    <div class="stat"><div class="stat-num">1</div><div class="stat-label">مسرحية</div></div>
+  </section>
+
+  <!-- ===== شبكة الدروس ===== -->
+  <h2 class="section-title">📚 دروس مملكة الإملاء</h2>
+
+  <section class="lessons-grid" aria-label="بطاقات الدروس">
+
+    <!-- الدرس 1 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الأول</span>
+      <span class="card-emoji" aria-hidden="true">👸</span>
+      <h3 class="card-title">همزة القطع</h3>
+      <p class="card-desc">الأميرة همزة في بداية الكلمة - تظهر دائماً وتكتب على الألف أو تحتها.</p>
+      <div class="card-example">✨ "أَكل - أَخذ - إِنسان - أُم" ✨</div>
+      <div class="card-footer">
+        <a href="imla_همزة_القطع.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆 سهل</span>
+      </div>
+    </article>
+
+    <!-- الدرس 2 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الثاني</span>
+      <span class="card-emoji" aria-hidden="true">🔗</span>
+      <h3 class="card-title">ألف الوصل</h3>
+      <p class="card-desc">ألف تظهر في النطق في بداية الكلام وتسقط في وسطه - تكتب ألف بدون همزة.</p>
+      <div class="card-example">✨ "استغفر - انطلق - الرجل - الكتاب" ✨</div>
+      <div class="card-footer">
+        <a href="imla_ألف_الوصل.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆 متوسط</span>
+      </div>
+    </article>
+
+    <!-- الدرس 3 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الثالث</span>
+      <span class="card-emoji" aria-hidden="true">👸✨</span>
+      <h3 class="card-title">الهمزة المتوسطة</h3>
+      <p class="card-desc">الأميرة همزة تبحث عن كرسيها - أقوى حركة تحدد الكرسي (الكسرة &gt; الضمة &gt; الفتحة &gt; السكون).</p>
+      <div class="card-example">✨ "سَأَل - رَأْس - بِئْر - يَؤُم - فِئَة" ✨</div>
+      <div class="card-footer">
+        <a href="imla_الهمزة_المتوسطة.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆🏆 صعب</span>
+      </div>
+    </article>
+
+    <!-- الدرس 4 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الرابع</span>
+      <span class="card-emoji" aria-hidden="true">👸🪑</span>
+      <h3 class="card-title">الهمزة المتطرفة</h3>
+      <p class="card-desc">الأميرة همزة في نهاية الكلمة - تجلس على كرسي يناسب حركة الحرف الذي قبلها.</p>
+      <div class="card-example">✨ "قُرَاء - مُبْدَأ - شَيْء - لُؤْلُؤ - نِسَاء" ✨</div>
+      <div class="card-footer">
+        <a href="imla_الهمزة_المتطرفة.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆 متوسط</span>
+      </div>
+    </article>
+
+    <!-- الدرس 5 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الخامس</span>
+      <span class="card-emoji" aria-hidden="true">🌿</span>
+      <h3 class="card-title">الألف اللينة</h3>
+      <p class="card-desc">الألف الناعمة في نهاية الكلمة - تكتب ألف مقصورة (ى) أو ألف ممدودة (ا).</p>
+      <div class="card-example">✨ "فتى - عصا - دعا - رمى - هدى" ✨</div>
+      <div class="card-footer">
+        <a href="imla_الألف_اللينة.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆🏆 صعب</span>
+      </div>
+    </article>
+
+    <!-- الدرس 6 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس السادس</span>
+      <span class="card-emoji" aria-hidden="true">🔤</span>
+      <h3 class="card-title">التاء المربوطة والتاء المفتوحة</h3>
+      <p class="card-desc">تاءان توأمان - المربوطة (ة) تنطق هاء عند الوقف، والمفتوحة (ت) تبقى تاء.</p>
+      <div class="card-example">✨ "مدرسةٌ - طالبةٌ - بيتُ - بنتُ" ✨</div>
+      <div class="card-footer">
+        <a href="imla_التاءات.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆 متوسط</span>
+      </div>
+    </article>
+
+    <!-- الدرس 8 (ترقيم أصلي محفوظ) -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس الثامن</span>
+      <span class="card-emoji" aria-hidden="true">☀️🌙</span>
+      <h3 class="card-title">اللام الشمسية واللام القمرية</h3>
+      <p class="card-desc">الشمسية: تظهر ولا تكتب - القمرية: تكتب وتظهر.</p>
+      <div class="card-example">✨ "الشمس - القمر - الدار - الكتاب" ✨</div>
+      <div class="card-footer">
+        <a href="imla_اللام_الشمسية_والقمرية.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆 سهل</span>
+      </div>
+    </article>
+
+    <!-- الدرس 9 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس التاسع</span>
+      <span class="card-emoji" aria-hidden="true">➕</span>
+      <h3 class="card-title">الحروف التي تزاد في الكتابة</h3>
+      <p class="card-desc">حروف تزاد في الكتابة ولا تلفظ - مثل ألف التنوين وألف الوصل.</p>
+      <div class="card-example">✨ "شكراً - كتاباً - انطلق - استغفر" ✨</div>
+      <div class="card-footer">
+        <a href="imla_الحروف_الزائدة.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆 متوسط</span>
+      </div>
+    </article>
+
+    <!-- الدرس 10 -->
+    <article class="lesson-card">
+      <span class="card-badge">🏆 الدرس العاشر</span>
+      <span class="card-emoji" aria-hidden="true">🔖</span>
+      <h3 class="card-title">علامات الترقيم</h3>
+      <p class="card-desc">إشارات توضع بين الجمل لتنظيم الكلام - الفصلة، النقطة، علامة الاستفهام...</p>
+      <div class="card-example">✨ "كيف حالك؟ - قرأت كتاباً." ✨</div>
+      <div class="card-footer">
+        <a href="imla_علامات_الترقيم.html" class="btn btn-imla">📖 اقرأ الدرس</a>
+        <span class="card-level">🏆🏆 متوسط</span>
+      </div>
+    </article>
+
+    <!-- بطاقة المسرحية المميزة -->
+    <article class="lesson-card play-card">
+      <span class="card-badge">🎭 المسرحية التفاعلية</span>
+      <span class="card-emoji" aria-hidden="true">🎭👸</span>
+      <h3 class="card-title">مسرحية الأميرة همزة</h3>
+      <p class="card-desc">🎭 تعلم الهمزة المتوسطة بالتمثيل والمسرح - انضم إلى فرسان الحركات وساعد الأميرة في اختيار كرسيها!</p>
+      <div class="card-example">✨ "فارس فتحة - فارس ضمة - فارس كسرة - فارس سكون" ✨</div>
+      <div class="card-footer">
+        <a href="play_الاميرة_همزة.html" class="btn">🎭 ابدأ المسرحية</a>
+        <span class="card-level">⭐ تفاعلي</span>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-quote">"اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ"</div>
+    <div class="footer-cta">
+      <a href="index.html" class="btn btn-imla">🏰 العودة إلى الإمبراطورية</a>
     </div>
+  </footer>
 
-    <!-- إحصائيات المملكة -->
-    <div class="stats-area">
-        <div class="stat-card">
-            <div class="stat-number">18</div>
-            <div class="stat-label">درساً</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">8</div>
-            <div class="stat-label">قواعد</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">50+</div>
-            <div class="stat-label">كلمة</div>
-        </div>
-        <div class="stat-card">
-            <div class="stat-number">1</div>
-            <div class="stat-label">مسرحية</div>
-        </div>
-    </div>
+</main>
 
-    <!-- بطاقات الدروس -->
-    <div class="lessons-header">
-        <h2 class="section-title">
-            <span>📚</span> دروس مملكة الإملاء
-        </h2>
-    </div>
+<!-- زر العودة للأعلى -->
+<button class="back-to-top" id="backToTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
 
-    <div class="lessons-grid">
-        <!-- الدرس 1: همزة القطع -->
-        <a href="imla_همزة_القطع.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الأول</span>
-            <div class="card-emoji">👸</div>
-            <h3 class="card-title">همزة القطع</h3>
-            <p class="card-desc">
-                الأميرة همزة في بداية الكلمة - تظهر دائماً وتكتب على الألف أو تحتها.
-            </p>
-            <div class="card-example">
-                ✨ "أَكل - أَخذ - إِنسان - أُم" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆 سهل</span>
-            </div>
-        </a>
+<script>
+/* ===== العودة إلى الأعلى (التحكم الصريح) ===== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('show', window.scrollY > 400);
+});
+backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-        <!-- الدرس 2: ألف الوصل -->
-        <a href="imla_ألف_الوصل.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الثاني</span>
-            <div class="card-emoji">🔗</div>
-            <h3 class="card-title">ألف الوصل</h3>
-            <p class="card-desc">
-                ألف تظهر في النطق في بداية الكلام وتسقط في وسطه - تكتب ألف بدون همزة.
-            </p>
-            <div class="card-example">
-                ✨ "استغفر - انطلق - الرجل - الكتاب" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆 متوسط</span>
-            </div>
-        </a>
+/* ===== ظهور تدريجي للبطاقات (الرؤية) ===== */
+const cards = document.querySelectorAll('.lesson-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.05 });
 
-        <!-- الدرس 3: الهمزة المتوسطة -->
-        <a href="imla_الهمزة_المتوسطة.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الثالث</span>
-            <div class="card-emoji">👸✨</div>
-            <h3 class="card-title">الهمزة المتوسطة</h3>
-            <p class="card-desc">
-                الأميرة همزة تبحث عن كرسيها - أقوى حركة تحدد الكرسي (الكسرة > الضمة > الفتحة > السكون).
-            </p>
-            <div class="card-example">
-                ✨ "سَأَل - رَأْس - بِئْر - يَؤُم - فِئَة" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆🏆 صعب</span>
-            </div>
-        </a>
+cards.forEach((c, i) => {
+  c.style.opacity = '0';
+  c.style.transform = 'translateY(20px)';
+  c.style.transition = `opacity .5s ease ${i * 0.04}s, transform .5s ease ${i * 0.04}s`;
+  observer.observe(c);
+});
 
-        <!-- الدرس 4: الهمزة المتطرفة -->
-        <a href="imla_الهمزة_المتطرفة.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الرابع</span>
-            <div class="card-emoji">👸🪑</div>
-            <h3 class="card-title">الهمزة المتطرفة</h3>
-            <p class="card-desc">
-                الأميرة همزة في نهاية الكلمة - تجلس على كرسي يناسب حركة الحرف الذي قبلها.
-            </p>
-            <div class="card-example">
-                ✨ "قُرَاء - مُبْدَأ - شَيْء - لُؤْلُؤ - نِسَاء" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆 متوسط</span>
-            </div>
-        </a>
+/* ===== فحص الروابط قبل الانتقال (إدارة الأخطاء — Bastien: F + تشخيص الأخطاء — Nielsen #9) ===== */
+document.querySelectorAll('a[href]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href && href.endsWith('.html')) {
+      fetch(href, { method: 'HEAD' })
+        .then(res => {
+          if (!res.ok) {
+            e.preventDefault();
+            showErrorToast(`الصفحة "${link.textContent.trim()}" غير متوفرة حالياً. الرجاء المحاولة لاحقاً.`);
+          }
+        })
+        .catch(() => { /* في حال file:// نسمح بالانتقال */ });
+    }
+  });
+});
 
-        <!-- الدرس 5: الألف اللينة -->
-        <a href="imla_الألف_اللينة.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الخامس</span>
-            <div class="card-emoji">🌿</div>
-            <h3 class="card-title">الألف اللينة</h3>
-            <p class="card-desc">
-                الألف الناعمة في نهاية الكلمة - تكتب ألف مقصورة (ى) أو ألف ممدودة (ا).
-            </p>
-            <div class="card-example">
-                ✨ "فتى - عصا - دعا - رمى - هدى" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆🏆 صعب</span>
-            </div>
-        </a>
-
-        <!-- الدرس 6: التاء المربوطة والتاء المفتوحة -->
-        <a href="imla_التاءات.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس السادس</span>
-            <div class="card-emoji">🔤</div>
-            <h3 class="card-title">التاء المربوطة والتاء المفتوحة</h3>
-            <p class="card-desc">
-                تاءان توأمان - المربوطة (ة) تنطق هاء عند الوقف، والمفتوحة (ت) تبقى تاء.
-            </p>
-            <div class="card-example">
-                ✨ "مدرسةٌ - طالبةٌ - بيتُ - بنتُ" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆 متوسط</span>
-            </div>
-        </a>
-
-        <!-- الدرس 8: اللام الشمسية واللام القمرية -->
-        <a href="imla_اللام_الشمسية_والقمرية.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس الثامن</span>
-            <div class="card-emoji">☀️🌙</div>
-            <h3 class="card-title">اللام الشمسية واللام القمرية</h3>
-            <p class="card-desc">
-                الشمسية: تظهر ولا تكتب - القمرية: تكتب وتظهر.
-            </p>
-            <div class="card-example">
-                ✨ "الشمس - القمر - الدار - الكتاب" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆 سهل</span>
-            </div>
-        </a>
-
-        <!-- الدرس 9: الحروف التي تزاد -->
-        <a href="imla_الحروف_الزائدة.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس التاسع</span>
-            <div class="card-emoji">➕</div>
-            <h3 class="card-title">الحروف التي تزاد في الكتابة</h3>
-            <p class="card-desc">
-                حروف تزاد في الكتابة ولا تلفظ - مثل ألف التنوين وألف الوصل.
-            </p>
-            <div class="card-example">
-                ✨ "شكراً - كتاباً - انطلق - استغفر" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆 متوسط</span>
-            </div>
-        </a>
-
-        <!-- الدرس 10: علامات الترقيم -->
-        <a href="imla_علامات_الترقيم.html" class="lesson-card">
-            <span class="card-badge">🏆 الدرس العاشر</span>
-            <div class="card-emoji">🔖</div>
-            <h3 class="card-title">علامات الترقيم</h3>
-            <p class="card-desc">
-                إشارات توضع بين الجمل لتنظيم الكلام - الفصلة، النقطة، علامة الاستفهام...
-            </p>
-            <div class="card-example">
-                ✨ "كيف حالك؟ - قرأت كتاباً." ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">📖 اقرأ الدرس</span>
-                <span class="card-level">🏆🏆 متوسط</span>
-            </div>
-        </a>
-
-        <!-- بطاقة المسرحية - مميزة -->
-        <a href="play_الاميرة_همزة.html" class="lesson-card play-card">
-            <span class="card-badge">🎭 المسرحية التفاعلية</span>
-            <div class="card-emoji">🎭👸</div>
-            <h3 class="card-title">مسرحية الأميرة همزة</h3>
-            <p class="card-desc">
-                🎭 تعلم الهمزة المتوسطة بالتمثيل والمسرح - انضم إلى فرسان الحركات وساعد الأميرة في اختيار كرسيها!
-            </p>
-            <div class="card-example" style="border-right-color: #ffd700;">
-                ✨ "فارس فتحة - فارس ضمة - فارس كسرة - فارس سكون" ✨
-            </div>
-            <div class="card-footer">
-                <span class="card-btn">🎭 ابدأ المسرحية</span>
-                <span class="card-level">⭐ تفاعلي</span>
-            </div>
-        </a>
-    </div>
-
-    <!-- تذييل المملكة -->
-    <div class="kingdom-footer">
-        <div class="footer-quote">
-            "اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ"
-        </div>
-        <a href="index.html" class="back-link">
-            <span>🏰</span> العودة إلى الإمبراطورية
-        </a>
-    </div>
-
-</div>
+function showErrorToast(message) {
+  const toast = document.createElement('div');
+  toast.setAttribute('role', 'alert');
+  toast.setAttribute('aria-live', 'assertive');
+  toast.textContent = '⚠️ ' + message;
+  Object.assign(toast.style, {
+    position:'fixed', bottom:'90px', left:'50%', transform:'translateX(-50%)',
+    background:'#c62828', color:'#fff', padding:'14px 24px',
+    borderRadius:'16px', fontWeight:'700', fontSize:'15px',
+    boxShadow:'0 6px 20px rgba(0,0,0,0.3)', zIndex:'999',
+    maxWidth:'90vw', textAlign:'center'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+</script>
 
 </body>
 </html>

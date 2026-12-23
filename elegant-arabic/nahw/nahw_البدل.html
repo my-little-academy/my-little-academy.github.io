@@ -1,1632 +1,1230 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>🔄 البدل - البديل</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Tajawal:wght@300;400;700;900&family=Amiri:wght@400;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        /* استخدام وحدات نسبية للخطوط والأحجام */
-        html {
-            font-size: 16px;
-        }
-
-        body {
-            font-family: 'Tajawal', 'Cairo', 'Amiri', sans-serif;
-            background: radial-gradient(ellipse at bottom, #0a1a2a, #051016);
-            min-height: 100vh;
-            padding: clamp(10px, 3vw, 30px);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .nahw-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(65,105,225,0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(65,105,225,0.1) 0%, transparent 40%);
-        }
-
-        .nahw-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(45deg, rgba(65,105,225,0.03) 0px, rgba(65,105,225,0.03) 2px, transparent 2px, transparent 12px);
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
-
-        /* ===== شريط التنقل ===== */
-        .lesson-nav {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            border-radius: clamp(40px, 6vw, 80px);
-            padding: clamp(10px, 2vw, 15px) clamp(15px, 3vw, 30px);
-            margin-bottom: clamp(20px, 4vw, 40px);
-            border: 2px solid #4169e1;
-            box-shadow: 0 clamp(5px, 1vw, 10px) 0 #1a2f4f;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: clamp(8px, 1.5vw, 15px);
-        }
-
-        .nav-btn {
-            background: rgba(65,105,225,0.2);
-            color: white;
-            text-decoration: none;
-            padding: clamp(8px, 1.5vw, 12px) clamp(15px, 2.5vw, 28px);
-            border-radius: 50px;
-            font-size: clamp(14px, 2vw, 22px);
-            display: flex;
-            align-items: center;
-            gap: clamp(5px, 1vw, 10px);
-            transition: all 0.3s;
-            border: 2px solid #4169e1;
-            white-space: nowrap;
-        }
-
-        @media (max-width: 600px) {
-            .nav-btn {
-                white-space: normal;
-                font-size: 14px;
-            }
-        }
-
-        .nav-btn:hover {
-            background: #4169e1;
-            color: white;
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(65,105,225,0.5);
-        }
-
-        .imperial-btn {
-            background: linear-gradient(45deg, #d4af37, #ffd700);
-            color: #1a0f07;
-            text-decoration: none;
-            padding: clamp(8px, 1.5vw, 12px) clamp(15px, 3vw, 35px);
-            border-radius: 50px;
-            font-size: clamp(16px, 2.2vw, 22px);
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: clamp(5px, 1vw, 10px);
-            transition: all 0.3s;
-            border: 3px solid white;
-            box-shadow: 0 clamp(4px, 0.8vw, 8px) 0 #6b3f1a;
-            white-space: nowrap;
-        }
-
-        @media (max-width: 600px) {
-            .imperial-btn {
-                white-space: normal;
-                font-size: 14px;
-            }
-        }
-
-        .imperial-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 13px 0 #6b3f1a;
-            background: linear-gradient(45deg, #ffd700, #ffa500);
-        }
-
-        /* ===== رأس الدرس ===== */
-        .lesson-header {
-            background: linear-gradient(145deg, rgba(65,105,225,0.2), rgba(25,25,112,0.3));
-            backdrop-filter: blur(10px);
-            border: clamp(3px, 0.5vw, 5px) solid #4169e1;
-            border-radius: clamp(40px, 6vw, 80px);
-            padding: clamp(20px, 4vw, 50px);
-            margin-bottom: clamp(25px, 4vw, 50px);
-            box-shadow: 0 clamp(10px, 1.5vw, 20px) 0 #1a2f4f, 0 0 100px rgba(65,105,225,0.4);
-            display: flex;
-            align-items: center;
-            gap: clamp(20px, 4vw, 50px);
-            flex-wrap: wrap;
-        }
-
-        .lesson-icon {
-            font-size: clamp(60px, 10vw, 120px);
-            background: rgba(255,255,255,0.15);
-            border-radius: 50%;
-            padding: clamp(15px, 2vw, 25px);
-            border: clamp(3px, 0.5vw, 5px) solid #ffd700;
-            animation: substituteFloat 4s infinite;
-            box-shadow: 0 0 50px rgba(255,215,0,0.5);
-        }
-
-        @keyframes substituteFloat {
-            0%, 100% { transform: translateY(0) rotate(-10deg); }
-            50% { transform: translateY(-20px) rotate(10deg); }
-        }
-
-        .lesson-title-area {
-            flex: 1;
-            min-width: 250px;
-        }
-
-        .lesson-kingdom {
-            display: inline-block;
-            background: linear-gradient(45deg, #4169e1, #1e3c8f);
-            color: white;
-            padding: clamp(8px, 1.2vw, 12px) clamp(20px, 3vw, 35px);
-            border-radius: 60px;
-            font-size: clamp(18px, 2.5vw, 26px);
-            margin-bottom: clamp(10px, 2vw, 20px);
-            border: 3px solid white;
-            box-shadow: 0 clamp(3px, 0.5vw, 6px) 0 #1a2f4f;
-        }
-
-        .lesson-title {
-            font-size: clamp(32px, 6vw, 70px);
-            font-weight: 900;
-            color: white;
-            text-shadow: 2px 2px 0 #1a2f4f, 4px 4px 0 #000, 6px 6px 0 rgba(65,105,225,0.5);
-            margin-bottom: clamp(10px, 2vw, 20px);
-            line-height: 1.2;
-            word-break: break-word;
-        }
-
-        .lesson-subtitle {
-            font-size: clamp(18px, 3vw, 32px);
-            color: #ffd700;
-            font-weight: bold;
-            text-shadow: 1px 1px 0 #1a2f4f;
-            background: rgba(0,0,0,0.5);
-            padding: clamp(10px, 1.5vw, 15px) clamp(15px, 2.5vw, 30px);
-            border-radius: 60px;
-            display: inline-block;
-            word-break: break-word;
-        }
-
-        /* ===== محتوى الدرس ===== */
-        .lesson-content {
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            border-radius: clamp(40px, 6vw, 80px);
-            padding: clamp(20px, 4vw, 60px);
-            margin-bottom: clamp(25px, 4vw, 50px);
-            box-shadow: 0 clamp(10px, 1.5vw, 20px) 0 #1a2f4f;
-        }
-
-        /* ===== قصة البديل ===== */
-        .substitute-story-card {
-            background: linear-gradient(145deg, rgba(65,105,225,0.25), rgba(25,25,112,0.25));
-            border: clamp(3px, 0.5vw, 5px) solid #4169e1;
-            border-radius: clamp(40px, 6vw, 70px);
-            padding: clamp(20px, 4vw, 50px);
-            margin-bottom: clamp(30px, 5vw, 60px);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 0 70px rgba(65,105,225,0.3);
-        }
-
-        .substitute-crown {
-            font-size: clamp(30px, 5vw, 50px);
-            position: absolute;
-            top: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: substituteGlow 2s infinite;
-        }
-
-        @keyframes substituteGlow {
-            0%, 100% { filter: drop-shadow(0 0 10px gold); }
-            50% { filter: drop-shadow(0 0 30px gold); }
-        }
-
-        .substitute-big {
-            font-size: clamp(60px, 10vw, 110px);
-            animation: substituteDance 3s infinite;
-            display: inline-block;
-            margin-bottom: clamp(10px, 2vw, 20px);
-            filter: drop-shadow(0 0 30px rgba(255,215,0,0.8));
-        }
-
-        @keyframes substituteDance {
-            0%, 100% { transform: translateY(0) rotate(-5deg); }
-            25% { transform: translateY(-15px) rotate(-15deg); }
-            75% { transform: translateY(-5px) rotate(15deg); }
-        }
-
-        .substitute-story {
-            font-size: clamp(20px, 3vw, 36px);
-            color: #ffd700;
-            margin-bottom: clamp(15px, 2.5vw, 30px);
-            font-weight: bold;
-            text-shadow: 1px 1px 0 #1a2f4f;
-            background: rgba(0,0,0,0.6);
-            padding: clamp(15px, 2vw, 20px);
-            border-radius: clamp(30px, 5vw, 60px);
-            border: clamp(2px, 0.4vw, 3px) solid #ffd700;
-            line-height: 1.5;
-        }
-
-        .golden-rule {
-            font-size: clamp(20px, 3.5vw, 48px);
-            font-weight: 900;
-            color: white;
-            margin: clamp(20px, 4vw, 40px) 0;
-            font-family: 'Amiri', serif;
-            background: linear-gradient(45deg, rgba(255,215,0,0.3), rgba(65,105,225,0.3));
-            padding: clamp(20px, 3vw, 30px);
-            border-radius: clamp(40px, 6vw, 70px);
-            border: clamp(2px, 0.4vw, 4px) solid #ffd700;
-            line-height: 1.6;
-            word-break: break-word;
-        }
-
-        /* ===== شرح القاعدة ===== */
-        .rule-visual {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(10px, 3vw, 40px);
-            margin: clamp(30px, 5vw, 60px) 0;
-            flex-wrap: wrap;
-        }
-
-        .rule-item {
-            text-align: center;
-            flex: 1 1 250px;
-            min-width: 200px;
-            background: rgba(65,105,225,0.1);
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            border-radius: clamp(30px, 4vw, 50px);
-            padding: clamp(15px, 2.5vw, 30px);
-            transition: all 0.4s;
-        }
-
-        .rule-item:hover {
-            transform: scale(1.05);
-            background: rgba(65,105,225,0.2);
-            box-shadow: 0 0 50px rgba(65,105,225,0.3);
-        }
-
-        .rule-icon {
-            font-size: clamp(50px, 7vw, 80px);
-            margin-bottom: clamp(10px, 1.5vw, 20px);
-        }
-
-        .rule-item-title {
-            font-size: clamp(22px, 3.5vw, 36px);
-            color: #ffd700;
-            margin-bottom: clamp(8px, 1.2vw, 15px);
-            font-weight: bold;
-        }
-
-        .rule-item-desc {
-            font-size: clamp(18px, 3vw, 32px);
-            color: white;
-            background: rgba(0,0,0,0.5);
-            padding: clamp(10px, 1.5vw, 15px);
-            border-radius: clamp(30px, 4vw, 40px);
-        }
-
-        .rule-item div:last-child {
-            font-size: clamp(24px, 4vw, 40px);
-            color: #ffd700;
-            margin-top: 10px;
-        }
-
-        .arrow-icon {
-            font-size: clamp(30px, 5vw, 70px);
-            color: #ffd700;
-        }
-
-        /* ===== جدول البدل ===== */
-        .badal-table {
-            background: rgba(0,0,0,0.5);
-            border-radius: clamp(40px, 6vw, 70px);
-            padding: clamp(20px, 4vw, 50px);
-            margin: clamp(30px, 5vw, 60px) 0;
-            border: clamp(2px, 0.4vw, 4px) solid #4169e1;
-            overflow-x: auto;
-        }
-
-        .table-title {
-            font-size: clamp(28px, 4.5vw, 48px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 3vw, 40px);
-            text-align: center;
-        }
-
-        .table-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(120px, 1fr));
-            gap: clamp(10px, 1.5vw, 25px);
-            min-width: 400px;
-        }
-
-        .table-header {
-            background: #4169e1;
-            color: white;
-            padding: clamp(12px, 2vw, 25px);
-            border-radius: clamp(30px, 4vw, 50px);
-            font-size: clamp(18px, 2.5vw, 32px);
-            font-weight: bold;
-            text-align: center;
-            border: 2px solid white;
-            word-break: break-word;
-        }
-
-        .table-cell {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            padding: clamp(12px, 2vw, 25px);
-            border-radius: clamp(30px, 4vw, 50px);
-            font-size: clamp(16px, 2.2vw, 28px);
-            text-align: center;
-            border: 2px solid #4169e1;
-            word-break: break-word;
-        }
-
-        .table-highlight {
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        /* ===== قسم الأنواع ===== */
-        .types-section {
-            background: rgba(65,105,225,0.2);
-            border-radius: clamp(40px, 5vw, 60px);
-            padding: clamp(20px, 3vw, 40px);
-            margin: clamp(30px, 4vw, 50px) 0;
-            border: clamp(2px, 0.4vw, 3px) solid #ffd700;
-        }
-
-        .types-title {
-            font-size: clamp(28px, 4.5vw, 48px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 3vw, 30px);
-            text-align: center;
-        }
-
-        .types-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: clamp(15px, 2.5vw, 30px);
-        }
-
-        .type-card {
-            background: rgba(0,0,0,0.5);
-            border-radius: clamp(30px, 4vw, 50px);
-            padding: clamp(15px, 2.5vw, 30px);
-            text-align: center;
-        }
-
-        .type-icon {
-            font-size: clamp(40px, 6vw, 50px);
-            color: #ffd700;
-            margin-bottom: clamp(10px, 1.5vw, 20px);
-        }
-
-        .type-name {
-            font-size: clamp(20px, 3vw, 32px);
-            color: white;
-            margin-bottom: clamp(8px, 1.2vw, 15px);
-            font-weight: bold;
-        }
-
-        .type-desc {
-            font-size: clamp(16px, 2.4vw, 26px);
-            color: #98fb98;
-            word-break: break-word;
-        }
-
-        /* ===== أمثلة تطبيقية ===== */
-        .examples-section {
-            margin: clamp(40px, 6vw, 70px) 0;
-        }
-
-        .section-title {
-            font-size: clamp(30px, 5vw, 55px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 3vw, 40px);
-            display: flex;
-            align-items: center;
-            gap: clamp(10px, 2vw, 20px);
-            border-bottom: clamp(3px, 0.5vw, 5px) solid #4169e1;
-            padding-bottom: clamp(15px, 2vw, 25px);
-            flex-wrap: wrap;
-        }
-
-        .examples-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: clamp(15px, 2.5vw, 30px);
-            margin-bottom: clamp(20px, 3vw, 40px);
-        }
-
-        .example-card {
-            background: rgba(65,105,225,0.1);
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            border-radius: clamp(30px, 4vw, 50px);
-            padding: clamp(20px, 3vw, 35px);
-            transition: all 0.4s;
-        }
-
-        .example-card:hover {
-            transform: scale(1.05);
-            background: rgba(65,105,225,0.2);
-            box-shadow: 0 0 50px rgba(65,105,225,0.3);
-        }
-
-        .example-sentence {
-            font-size: clamp(28px, 4.5vw, 45px);
-            font-weight: 900;
-            color: #ffd700;
-            margin-bottom: clamp(10px, 2vw, 20px);
-            font-family: 'Amiri', serif;
-            word-break: break-word;
-            line-height: 1.4;
-        }
-
-        .example-analysis {
-            font-size: clamp(18px, 2.5vw, 28px);
-            color: white;
-            line-height: 1.6;
-            word-break: break-word;
-        }
-
-        .example-highlight {
-            color: #98fb98;
-            font-weight: bold;
-        }
-
-        /* ===== الألعاب ===== */
-        .choose-game, .match-game, .irab-game {
-            border-radius: clamp(40px, 6vw, 80px);
-            padding: clamp(20px, 4vw, 60px);
-            margin: clamp(40px, 6vw, 80px) 0;
-            box-shadow: 0 clamp(10px, 1.5vw, 20px) 0 #1a2f4f;
-        }
-
-        .choose-game {
-            background: rgba(255,215,0,0.1);
-            border: clamp(3px, 0.5vw, 5px) solid #ffd700;
-        }
-
-        .match-game {
-            background: rgba(65,105,225,0.15);
-            border: clamp(3px, 0.5vw, 5px) solid #4169e1;
-        }
-
-        .irab-game {
-            background: rgba(0,0,0,0.6);
-            border: clamp(3px, 0.5vw, 5px) solid #ffd700;
-        }
-
-        .game-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(15px, 2.5vw, 30px);
-            margin-bottom: clamp(25px, 4vw, 50px);
-            flex-wrap: wrap;
-        }
-
-        .game-header-emoji {
-            font-size: clamp(40px, 6vw, 70px);
-            animation: gameBounce 2s infinite;
-        }
-
-        @keyframes gameBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        .game-title-big {
-            font-size: clamp(28px, 4.5vw, 55px);
-            color: #ffd700;
-            font-weight: 900;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        .choose-box, .match-box, .irab-box {
-            background: rgba(0,0,0,0.7);
-            border: clamp(2px, 0.4vw, 4px) solid #4169e1;
-            border-radius: clamp(40px, 5vw, 60px);
-            padding: clamp(20px, 4vw, 50px);
-            margin-bottom: clamp(20px, 3vw, 40px);
-            text-align: center;
-        }
-
-        .choose-sentence, .irab-sentence {
-            font-size: clamp(28px, 4.5vw, 55px);
-            font-weight: 900;
-            color: white;
-            margin-bottom: clamp(15px, 2.5vw, 30px);
-            font-family: 'Amiri', serif;
-            background: rgba(65,105,225,0.2);
-            padding: clamp(15px, 2.5vw, 30px);
-            border-radius: clamp(40px, 5vw, 60px);
-            border: clamp(2px, 0.4vw, 3px) solid #ffd700;
-            word-break: break-word;
-            line-height: 1.6;
-        }
-
-        .choose-question {
-            font-size: clamp(22px, 3.5vw, 40px);
-            color: #ffd700;
-            margin-bottom: clamp(15px, 2.5vw, 30px);
-            word-break: break-word;
-        }
-
-        .irab-word {
-            font-size: clamp(35px, 5.5vw, 60px);
-            font-weight: 900;
-            color: #ffd700;
-            background: rgba(65,105,225,0.3);
-            padding: clamp(15px, 2vw, 20px) clamp(30px, 4vw, 50px);
-            border-radius: clamp(40px, 5vw, 60px);
-            display: inline-block;
-            margin: clamp(10px, 1.5vw, 20px) 0;
-            border: clamp(2px, 0.4vw, 4px) solid white;
-            word-break: break-word;
-        }
-
-        .irab-question {
-            font-size: clamp(22px, 3.5vw, 40px);
-            color: white;
-            margin: clamp(15px, 2vw, 30px) 0;
-            word-break: break-word;
-        }
-
-        .choose-options, .irab-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: clamp(15px, 2vw, 25px);
-            margin: clamp(20px, 3vw, 40px) 0;
-        }
-
-        .choose-option, .irab-option {
-            background: linear-gradient(145deg, #4169e1, #1e3c8f);
-            padding: clamp(12px, 2vw, 30px);
-            border-radius: clamp(40px, 5vw, 60px);
-            font-size: clamp(22px, 3.5vw, 40px);
-            font-weight: bold;
-            color: white;
-            border: clamp(2px, 0.4vw, 4px) solid white;
-            box-shadow: 0 clamp(6px, 1vw, 12px) 0 #1a2f4f;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        .irab-option {
-            font-size: clamp(20px, 3.2vw, 36px);
-        }
-
-        .choose-option:hover, .irab-option:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 0 #1a2f4f;
-            background: linear-gradient(145deg, #5a7ee0, #2a4ca0);
-        }
-
-        .choose-option.selected, .irab-option.selected {
-            background: #ffd700;
-            color: #1a2f4f;
-            border-color: #ffd700;
-        }
-
-        .choose-option.correct, .irab-option.correct {
-            background: #28a745;
-            border-color: white;
-        }
-
-        .choose-option.wrong, .irab-option.wrong {
-            background: #dc3545;
-            border-color: white;
-        }
-
-        /* ===== لعبة المطابقة ===== */
-        .match-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: clamp(20px, 3vw, 40px);
-            margin: clamp(30px, 4vw, 50px) 0;
-        }
-
-        .match-column {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(15px, 2vw, 25px);
-        }
-
-        .match-item {
-            background: linear-gradient(145deg, #4169e1, #1e3c8f);
-            padding: clamp(15px, 2.5vw, 30px);
-            border-radius: clamp(40px, 5vw, 60px);
-            font-size: clamp(24px, 4vw, 40px);
-            font-weight: bold;
-            color: white;
-            border: clamp(2px, 0.4vw, 4px) solid white;
-            box-shadow: 0 clamp(6px, 1vw, 12px) 0 #1a2f4f;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        .match-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 0 #1a2f4f;
-            background: linear-gradient(145deg, #5a7ee0, #2a4ca0);
-        }
-
-        .match-item.selected {
-            background: #ffd700;
-            color: #1a2f4f;
-            border-color: #ffd700;
-        }
-
-        .match-item.matched {
-            opacity: 0.5;
-            cursor: default;
-            pointer-events: none;
-        }
-
-        /* ===== لوحة النقاط ===== */
-        .score-board {
-            background: rgba(0,0,0,0.8);
-            border: clamp(2px, 0.4vw, 4px) solid #ffd700;
-            border-radius: clamp(40px, 5vw, 60px);
-            padding: clamp(10px, 1.5vw, 25px) clamp(20px, 3vw, 50px);
-            display: inline-block;
-            margin: clamp(15px, 2vw, 30px) 0;
-        }
-
-        .score-text {
-            font-size: clamp(24px, 3.5vw, 40px);
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        /* ===== شريط التقدم ===== */
-        .progress-bar {
-            width: 100%;
-            height: clamp(10px, 1.5vw, 25px);
-            background: rgba(0,0,0,0.5);
-            border-radius: 50px;
-            margin: clamp(20px, 3vw, 40px) 0;
-            overflow: hidden;
-            border: 2px solid #ffd700;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #ffd700, #ffa500);
-            width: 0%;
-            transition: width 0.5s;
-            border-radius: 50px;
-        }
-
-        /* ===== أزرار الألعاب ===== */
-        .game-buttons {
-            display: flex;
-            justify-content: center;
-            gap: clamp(10px, 2vw, 30px);
-            margin-top: clamp(20px, 3vw, 40px);
-            flex-wrap: wrap;
-        }
-
-        .game-btn {
-            border: none;
-            padding: clamp(12px, 1.8vw, 20px) clamp(20px, 3vw, 50px);
-            border-radius: clamp(40px, 6vw, 80px);
-            font-size: clamp(18px, 2.8vw, 32px);
-            font-weight: bold;
-            border: clamp(3px, 0.5vw, 5px) solid white;
-            cursor: pointer;
-            transition: all 0.3s;
-            min-width: 160px;
-        }
-
-        .next-btn {
-            background: linear-gradient(45deg, #4169e1, #1e3c8f);
-            color: white;
-            box-shadow: 0 clamp(6px, 1vw, 12px) 0 #1a2f4f;
-        }
-
-        .reset-btn {
-            background: linear-gradient(45deg, #d4af37, #ffd700);
-            color: #1a0f07;
-            box-shadow: 0 clamp(6px, 1vw, 12px) 0 #6b3f1a;
-        }
-
-        .game-feedback-area {
-            margin-top: clamp(15px, 2.5vw, 30px);
-            padding: clamp(15px, 2.5vw, 30px);
-            border-radius: clamp(40px, 5vw, 60px);
-            font-size: clamp(20px, 3vw, 32px);
-            text-align: center;
-            background: rgba(0,0,0,0.6);
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            color: white;
-            word-break: break-word;
-        }
-
-        /* ===== جدول ملخص القواعد ===== */
-        .summary-table {
-            background: rgba(0,0,0,0.6);
-            border-radius: clamp(40px, 6vw, 70px);
-            padding: clamp(20px, 4vw, 50px);
-            margin: clamp(40px, 6vw, 70px) 0;
-            border: clamp(2px, 0.4vw, 4px) solid #4169e1;
-        }
-
-        .summary-title {
-            font-size: clamp(28px, 4.5vw, 48px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 3vw, 40px);
-            text-align: center;
-        }
-
-        .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: clamp(15px, 2.5vw, 30px);
-        }
-
-        .summary-card {
-            background: rgba(65,105,225,0.1);
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            border-radius: clamp(30px, 4vw, 50px);
-            padding: clamp(15px, 2.5vw, 35px);
-            text-align: center;
-        }
-
-        .summary-rule {
-            font-size: clamp(20px, 3vw, 32px);
-            color: white;
-            margin-bottom: clamp(8px, 1.2vw, 20px);
-            font-weight: bold;
-        }
-
-        .summary-example {
-            font-size: clamp(24px, 3.5vw, 40px);
-            color: #ffd700;
-            font-family: 'Amiri', serif;
-            margin-bottom: clamp(5px, 1vw, 15px);
-            word-break: break-word;
-        }
-
-        .summary-desc {
-            font-size: clamp(16px, 2.2vw, 26px);
-            color: rgba(255,255,255,0.9);
-        }
-
-        /* ===== التنقل بين الدروس ===== */
-        .nav-between-lessons {
-            display: flex;
-            justify-content: space-between;
-            gap: clamp(10px, 2vw, 20px);
-            margin: clamp(40px, 6vw, 80px) 0 clamp(20px, 3vw, 40px);
-            flex-wrap: wrap;
-        }
-
-        .prev-next-btn {
-            border: clamp(2px, 0.4vw, 3px) solid #4169e1;
-            background: rgba(65,105,225,0.2);
-            color: white;
-            text-decoration: none;
-            padding: clamp(12px, 2vw, 20px) clamp(20px, 4vw, 50px);
-            border-radius: clamp(40px, 6vw, 80px);
-            font-size: clamp(18px, 2.8vw, 32px);
-            display: flex;
-            align-items: center;
-            gap: clamp(8px, 1.5vw, 15px);
-            transition: all 0.3s;
-            flex: 1 1 auto;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        /* ===== تذييل الصفحة ===== */
-        .lesson-footer {
-            margin-top: clamp(40px, 6vw, 80px);
-            padding: clamp(30px, 5vw, 60px);
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            border-radius: clamp(60px, 8vw, 100px) clamp(60px, 8vw, 100px) clamp(30px, 4vw, 50px) clamp(30px, 4vw, 50px);
-            border: clamp(3px, 0.5vw, 5px) solid #4169e1;
-            text-align: center;
-            box-shadow: 0 clamp(10px, 1.5vw, 20px) 0 #1a2f4f;
-        }
-
-        .footer-quote {
-            font-size: clamp(24px, 4vw, 40px);
-            color: #6a8cff;
-            font-family: 'Amiri', serif;
-            margin-bottom: clamp(20px, 3vw, 40px);
-        }
-
-        .back-link {
-            display: inline-block;
-            background: linear-gradient(45deg, #d4af37, #ffd700);
-            color: #1a0f07;
-            padding: clamp(15px, 2.5vw, 25px) clamp(35px, 5vw, 70px);
-            border-radius: clamp(50px, 7vw, 80px);
-            text-decoration: none;
-            font-size: clamp(22px, 3.5vw, 36px);
-            font-weight: bold;
-            border: clamp(4px, 0.6vw, 6px) solid white;
-            box-shadow: 0 clamp(8px, 1.2vw, 15px) 0 #6b3f1a;
-            transition: all 0.3s;
-            margin-bottom: clamp(15px, 2vw, 40px);
-        }
-
-        .back-link:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 23px 0 #6b3f1a;
-            background: linear-gradient(45deg, #ffd700, #ffa500);
-        }
-
-        .footer-copyright {
-            margin-top: clamp(20px, 3vw, 40px);
-            color: #6a8cff;
-            font-size: clamp(18px, 2.5vw, 28px);
-        }
-
-        /* تحسينات للأجهزة الصغيرة جداً */
-        @media (max-width: 480px) {
-            .nav-links {
-                width: 100%;
-                justify-content: center;
-            }
-            
-            .lesson-nav {
-                justify-content: center;
-            }
-            
-            .nav-between-lessons {
-                flex-direction: column;
-            }
-            
-            .prev-next-btn {
-                justify-content: center;
-            }
-            
-            .game-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-            
-            .game-btn {
-                width: 100%;
-            }
-            
-            .choose-options, .irab-options {
-                grid-template-columns: 1fr;
-            }
-            
-            .match-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* تحسينات للأجهزة المتوسطة */
-        @media (min-width: 768px) and (max-width: 1024px) {
-            .lesson-title {
-                font-size: 55px;
-            }
-            
-            .golden-rule {
-                font-size: 36px;
-            }
-        }
-
-        /* تحسينات للشاشات الكبيرة جداً */
-        @media (min-width: 1600px) {
-            html {
-                font-size: 20px;
-            }
-            
-            .container {
-                max-width: 1600px;
-            }
-        }
-
-        /* تحسينات للطباعة */
-        @media print {
-            body {
-                background: white;
-                color: black;
-                padding: 20px;
-            }
-            
-            .lesson-nav,
-            .choose-game,
-            .match-game,
-            .irab-game,
-            .back-link {
-                display: none;
-            }
-            
-            .lesson-content {
-                background: white;
-                color: black;
-                border: 2px solid #ccc;
-                box-shadow: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🔄 البدل - البديل</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+/* ===== نظام التصميم الموحّد (الاتساق — Bastien: C) ===== */
+:root {
+  --font-base:'Tajawal','Cairo',sans-serif;
+  --font-quran:'Amiri',serif;
+
+  /* ألوان دلالية ثابتة — الدلالة (Bastien: S) */
+  --c-nahw:#1565c0;      --c-nahw-bg:#e3f2fd;   --c-nahw-border:#64b5f6;
+  --c-nahw-soft:#bbdefb;
+  --c-nahw-dark:#0d47a1;
+
+  --c-primary:#ff8f00;
+  --c-primary-dark:#e65100;
+  --c-text:#37474f;
+  --c-text-strong:#263238;
+  --c-surface:#ffffff;
+  --c-bg:#fffdf7;
+  --c-success:#2e7d32;
+  --c-error:#c62828;
+  --c-warning:#f9a825;
+
+  --radius-sm:12px;
+  --radius-md:24px;
+  --radius-lg:40px;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-5:48px;
+}
+
+html { font-size:16px; scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font-base);
+  background: linear-gradient(180deg,#e3f2fd 0%,#f1f8e9 45%,#fffde7 100%);
+  color: var(--c-text);
+  min-height:100vh;
+  padding: clamp(12px,3vw,24px);
+  line-height:1.6;
+}
+
+a { text-decoration:none; color:inherit; display:block; }
+
+.container { max-width:1200px; margin:0 auto; }
+
+/* ===== شريط علوي ثابت (التوجيه — Bastien: G + الرؤية — Nielsen #1) ===== */
+.topbar {
+  position: sticky; top:0; z-index:100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--c-nahw);
+  padding: var(--space-1) var(--space-2);
+  margin: calc(-1 * clamp(12px,3vw,24px)) calc(-1 * clamp(12px,3vw,24px)) var(--space-3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap: var(--space-2); flex-wrap:wrap;
+}
+.brand { display:flex; align-items:center; gap:8px; font-weight:900; color:var(--c-text-strong); font-size: clamp(14px,2.8vw,18px); }
+.brand-emoji { font-size:1.4em; }
+
+.nav-inline { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.nav-inline a {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: clamp(12px,2.4vw,14px);
+  font-weight:700;
+  color: var(--c-text);
+  background: #fff;
+  border: 2px solid #cfd8dc;
+  transition: all .2s ease;
+  min-height: 40px;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.nav-inline a:hover { background: var(--c-nahw-bg); border-color: var(--c-nahw-border); color: var(--c-nahw); }
+.nav-inline a:focus-visible { outline: 4px solid var(--c-nahw); outline-offset: 2px; }
+.nav-inline a.active { background: var(--c-nahw); color:#fff; border-color: var(--c-nahw); }
+.home-link {
+  background: var(--c-primary); color:#3e2723 !important;
+  border-color: var(--c-primary) !important; font-weight:900 !important;
+}
+.home-link:hover { background: var(--c-primary-dark) !important; color:#fff !important; }
+
+/* ===== رأس الدرس ===== */
+.lesson-header {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-nahw);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px,4vw,32px);
+  margin-bottom: var(--space-4);
+  box-shadow: 0 10px 0 var(--c-nahw), 0 16px 32px rgba(21,101,192,0.2);
+  display:flex; align-items:center; gap: var(--space-3); flex-wrap:wrap;
+}
+.lesson-icon {
+  font-size: clamp(56px,12vw,96px);
+  background:#fff;
+  border-radius:50%;
+  padding: 12px;
+  border: 4px solid var(--c-primary);
+  animation: badalFloat 3s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(255,143,0,0.35);
+  flex-shrink:0;
+}
+@keyframes badalFloat {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50%     { transform: translateY(-10px) rotate(4deg); }
+}
+.lesson-title-area { flex:1; min-width:240px; }
+.lesson-kingdom {
+  display:inline-block;
+  background: var(--c-nahw); color:#fff;
+  padding: 6px 18px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.6vw,16px);
+  font-weight:900;
+  margin-bottom: 8px;
+}
+.lesson-title {
+  font-family: var(--font-quran);
+  font-size: clamp(28px,6.5vw,48px);
+  font-weight:900;
+  color: var(--c-nahw);
+  text-shadow: 2px 2px 0 #ffe0b2;
+  margin-bottom: 6px;
+  line-height:1.2;
+}
+.lesson-subtitle {
+  display:inline-block;
+  font-size: clamp(14px,3.2vw,18px);
+  font-weight:700; color:#4e342e;
+  background:#fff3e0;
+  border:3px dashed var(--c-nahw-border);
+  border-radius: var(--radius-md);
+  padding: 6px 18px;
+}
+
+/* ===== محتوى الدرس ===== */
+.lesson-content { display:flex; flex-direction:column; gap: var(--space-4); }
+
+/* ===== قصة البديل ===== */
+.substitute-story-box {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-nahw);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px,4vw,36px);
+  text-align:center;
+  box-shadow: 0 10px 0 var(--c-nahw);
+}
+.substitute-emoji {
+  font-size: clamp(48px,10vw,76px);
+  display:inline-block;
+  animation: badalFloat 3s infinite;
+  margin-bottom: 8px;
+}
+.substitute-text {
+  font-size: clamp(15px,3.4vw,20px);
+  font-weight:700;
+  color:#4e342e;
+  line-height:1.7;
+  background: rgba(255,255,255,0.7);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: var(--space-3);
+  border: 2px dashed var(--c-nahw);
+}
+
+/* القاعدة الذهبية */
+.golden-rule {
+  background:#fff;
+  border: 3px solid var(--c-nahw-border);
+  border-radius: var(--radius-md);
+  padding: clamp(14px,3vw,22px);
+  text-align:right;
+}
+.golden-rule h3 {
+  font-size: clamp(16px,3.4vw,20px);
+  color: var(--c-nahw);
+  margin-bottom: 10px;
+  text-align:center;
+}
+.golden-rule ul { list-style:none; }
+.golden-rule li {
+  font-size: clamp(13px,2.8vw,16px);
+  color: var(--c-text-strong);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: var(--c-nahw-bg);
+  border-radius: var(--radius-sm);
+  border-right: 5px solid var(--c-nahw);
+  line-height:1.6;
+}
+.golden-rule li strong { color: var(--c-nahw-dark); }
+.golden-rule li .example {
+  font-family: var(--font-quran);
+  font-weight:700;
+  color: var(--c-nahw);
+}
+
+/* ===== الشرح المرئي ===== */
+.rule-visual {
+  display:grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: var(--space-2);
+  align-items:center;
+}
+@media (max-width:768px){ .rule-visual { grid-template-columns:1fr; } }
+.rule-item {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  text-align:center;
+  box-shadow: 0 6px 0 var(--c-nahw-border);
+  transition: transform .2s ease;
+}
+.rule-item:hover { transform: translateY(-4px); }
+.rule-icon { font-size: clamp(36px,7vw,52px); display:block; margin-bottom: 4px; }
+.rule-item-title { font-size: clamp(15px,3.2vw,18px); font-weight:900; color: var(--c-nahw); margin-bottom: 4px; }
+.rule-item-desc { font-size: clamp(12px,2.6vw,14px); color: var(--c-text); margin-bottom: 6px; }
+.rule-item-example {
+  font-family: var(--font-quran);
+  font-size: clamp(15px,3.2vw,19px);
+  font-weight:700;
+  color: var(--c-nahw-dark);
+  background: var(--c-nahw-bg);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  display:inline-block;
+}
+.rule-item-example.ok { background:#e8f5e9; color: var(--c-success); }
+.rule-arrow {
+  font-size: clamp(24px,5vw,36px);
+  font-weight:900;
+  color: var(--c-primary-dark);
+  background:#fff3e0;
+  border:3px solid var(--c-primary);
+  border-radius:50%;
+  width: clamp(48px,9vw,64px);
+  height: clamp(48px,9vw,64px);
+  display:flex; align-items:center; justify-content:center;
+  margin: 0 auto;
+}
+
+/* ===== الجدول ===== */
+.positions-table {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px,3vw,28px);
+  box-shadow: 0 8px 0 var(--c-nahw-border);
+}
+.table-title {
+  text-align:center;
+  font-size: clamp(20px,4.5vw,30px);
+  font-weight:900;
+  color: var(--c-nahw);
+  margin-bottom: var(--space-2);
+}
+.table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table {
+  width:100%;
+  border-collapse:separate;
+  border-spacing: 6px;
+  min-width: 420px;
+}
+thead th {
+  background: var(--c-nahw);
+  color:#fff;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.8vw,16px);
+  font-weight:900;
+  text-align:center;
+}
+tbody td {
+  background: var(--c-nahw-bg);
+  color: var(--c-text-strong);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.8vw,16px);
+  text-align:center;
+  border: 2px solid #fff;
+}
+tbody td strong { color: var(--c-nahw-dark); }
+tbody td.arabic { font-family: var(--font-quran); font-size: clamp(15px,3.2vw,19px); font-weight:700; }
+tbody td.analysis { font-size: clamp(12px,2.6vw,14px); }
+
+/* ===== أنواع البدل ===== */
+.types-section {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px,3vw,28px);
+  box-shadow: 0 8px 0 var(--c-nahw-border);
+}
+.types-title {
+  text-align:center;
+  font-size: clamp(18px,4vw,26px);
+  font-weight:900;
+  color: var(--c-nahw);
+  margin-bottom: var(--space-2);
+}
+.types-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+  gap: var(--space-2);
+}
+.type-card {
+  background: var(--c-nahw-bg);
+  border: 3px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  text-align:center;
+  box-shadow: 0 6px 0 var(--c-nahw-border);
+  transition: transform .2s ease;
+}
+.type-card:hover { transform: translateY(-4px); }
+.type-icon { font-size: clamp(30px,6vw,44px); display:block; margin-bottom: 4px; }
+.type-name {
+  font-size: clamp(14px,3vw,17px);
+  font-weight:900;
+  color: var(--c-nahw-dark);
+  margin-bottom: 4px;
+}
+.type-desc { font-size: clamp(12px,2.6vw,14px); color: var(--c-text); }
+
+/* ===== الأمثلة ===== */
+.examples-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: var(--space-2);
+}
+.example-card {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  box-shadow: 0 6px 0 var(--c-nahw-border);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.example-card:hover { transform: translateY(-6px); box-shadow: 0 10px 0 var(--c-nahw-border); }
+.example-sentence {
+  font-family: var(--font-quran);
+  font-size: clamp(17px,3.8vw,22px);
+  font-weight:900;
+  color: var(--c-nahw-dark);
+  text-align:center;
+  background: var(--c-nahw-bg);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  line-height:1.5;
+}
+.example-analysis {
+  font-size: clamp(12px,2.6vw,14px);
+  color: var(--c-text);
+  line-height:1.7;
+}
+.example-analysis strong { color: var(--c-nahw); }
+.example-check { color: var(--c-success); font-weight:900; }
+
+/* ===== الألعاب ===== */
+.game-section {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-nahw);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px,4vw,32px);
+  box-shadow: 0 10px 0 var(--c-nahw);
+}
+.game-header {
+  display:flex; align-items:center; justify-content:center;
+  gap: var(--space-2); flex-wrap:wrap;
+  margin-bottom: var(--space-3);
+  text-align:center;
+}
+.game-header-emoji { font-size: clamp(28px,6vw,44px); }
+.game-title-big {
+  font-size: clamp(18px,4.2vw,28px);
+  font-weight:900;
+  color: var(--c-nahw);
+}
+.game-box {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px,3.5vw,28px);
+  text-align:center;
+}
+.game-prompt {
+  font-family: var(--font-quran);
+  font-size: clamp(22px,5vw,38px);
+  font-weight:900;
+  color: var(--c-nahw-dark);
+  background: var(--c-nahw-bg);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  line-height:1.5;
+  word-break:break-word;
+}
+.game-question {
+  font-size: clamp(14px,3.2vw,18px);
+  color: var(--c-text);
+  font-weight:700;
+  margin-bottom: var(--space-2);
+}
+.options-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.option-btn {
+  font-family: var(--font-base);
+  font-size: clamp(13px,2.8vw,16px);
+  font-weight:700;
+  color: var(--c-nahw-dark);
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  min-height: 60px;
+  cursor:pointer;
+  transition: all .2s ease;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  line-height:1.4;
+}
+.option-btn:hover:not(:disabled) { background: var(--c-nahw-bg); transform: translateY(-3px); }
+.option-btn:focus-visible { outline: 4px solid var(--c-nahw); outline-offset: 2px; }
+.option-btn:disabled { cursor:default; opacity:.85; }
+.option-btn.correct { background: var(--c-success); color:#fff; border-color: var(--c-success); }
+.option-btn.wrong { background: var(--c-error); color:#fff; border-color: var(--c-error); }
+
+/* ===== لعبة المطابقة ===== */
+.match-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+@media (max-width:600px){ .match-grid { grid-template-columns:1fr; } }
+.match-column { display:flex; flex-direction:column; gap: 8px; }
+.match-item {
+  background: var(--c-nahw-bg);
+  border: 3px solid var(--c-nahw-border);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: var(--font-quran);
+  font-size: clamp(15px,3.2vw,19px);
+  font-weight:700;
+  color: var(--c-nahw-dark);
+  text-align:center;
+  cursor:pointer;
+  transition: all .2s ease;
+  min-height: 52px;
+  display:flex; align-items:center; justify-content:center;
+}
+.match-item:hover:not(.matched) { background:#fff; transform: translateY(-2px); }
+.match-item:focus-visible { outline: 4px solid var(--c-nahw); outline-offset: 2px; }
+.match-item.selected { background: var(--c-primary); color:#fff; border-color: var(--c-primary); }
+.match-item.matched { background:#e8f5e9; color: var(--c-success); border-color: var(--c-success); cursor:default; opacity:.85; pointer-events:none; }
+
+/* ===== شريط النقاط ===== */
+.score-board {
+  display:inline-block;
+  background: #fff8e1;
+  border: 3px solid var(--c-primary);
+  border-radius: var(--radius-md);
+  padding: 8px 18px;
+  font-size: clamp(15px,3.2vw,18px);
+  font-weight:900;
+  color: var(--c-primary-dark);
+}
+.feedback {
+  margin-top: var(--space-2);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: clamp(14px,3.2vw,17px);
+  font-weight:700;
+  text-align:center;
+  border: 3px solid var(--c-nahw-border);
+  background: var(--c-nahw-bg);
+  color: var(--c-nahw-dark);
+  min-height: 52px;
+  display:flex; align-items:center; justify-content:center;
+}
+.feedback.success { background:#e8f5e9; color: var(--c-success); border-color: var(--c-success); }
+.feedback.error { background:#ffebee; color: var(--c-error); border-color: var(--c-error); }
+.feedback.warning { background:#fff8e1; color: var(--c-warning); border-color: var(--c-warning); }
+
+/* ===== الأزرار ===== */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-weight:700; font-size: clamp(14px,3vw,17px);
+  border: none; cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  font-family: inherit;
+  text-align:center;
+}
+.btn-nahw {
+  background: var(--c-nahw); color:#fff;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 var(--c-nahw-dark);
+}
+.btn-nahw:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-nahw-dark); }
+.btn-nahw:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-nahw-dark); }
+.btn-nahw:focus-visible { outline: 4px solid var(--c-nahw-border); outline-offset: 3px; }
+
+.btn-primary {
+  background: linear-gradient(45deg,#ffb300,#ff8f00);
+  color:#3e2723;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 var(--c-primary-dark);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-primary-dark); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-primary-dark); }
+.btn-primary:focus-visible { outline: 4px solid var(--c-primary); outline-offset: 3px; }
+
+.btn-row { display:flex; gap: 8px; flex-wrap:wrap; justify-content:center; margin-top: var(--space-2); }
+
+/* ===== ملخص القواعد ===== */
+.summary-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: var(--space-2);
+}
+.summary-card {
+  background:#fff;
+  border: 4px solid var(--c-nahw-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  text-align:center;
+  box-shadow: 0 6px 0 var(--c-nahw-border);
+}
+.summary-rule { font-size: clamp(14px,3vw,16px); font-weight:900; color: var(--c-nahw); margin-bottom: 6px; }
+.summary-example {
+  font-family: var(--font-quran);
+  font-size: clamp(15px,3.4vw,19px);
+  font-weight:700;
+  color: var(--c-nahw-dark);
+  margin-bottom: 6px;
+  line-height:1.5;
+}
+.summary-desc { font-size: clamp(12px,2.6vw,14px); color: var(--c-text); line-height:1.6; }
+
+/* ===== زر العودة للأعلى ===== */
+.back-to-top {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 56px; height: 56px;
+  border-radius:50%;
+  background: var(--c-nahw);
+  color:#fff; font-size: 26px; font-weight:900;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 0 var(--c-nahw-dark);
+  display:none; align-items:center; justify-content:center;
+  cursor:pointer; z-index: 200;
+  transition: transform .2s ease;
+}
+.back-to-top.show { display:flex; }
+.back-to-top:hover { transform: translateY(-3px); }
+.back-to-top:focus-visible { outline: 4px solid var(--c-nahw-border); outline-offset: 2px; }
+
+/* ===== التنقل بين الدروس ===== */
+.lesson-nav-bottom {
+  display:flex; justify-content:space-between; gap: var(--space-2);
+  flex-wrap:wrap;
+  margin-top: var(--space-4);
+}
+.lesson-nav-bottom .btn { flex:1 1 240px; }
+
+/* ===== التذييل ===== */
+.footer {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-nahw);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-2);
+  text-align:center;
+  box-shadow: 0 10px 0 var(--c-nahw);
+  margin-top: var(--space-4);
+}
+.footer-quote {
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.6vw,24px);
+  color: var(--c-nahw-dark);
+  display:inline-block;
+  padding: 10px 0;
+  border-top: 3px dashed var(--c-nahw-border);
+  border-bottom: 3px dashed var(--c-nahw-border);
+  margin-bottom: var(--space-3);
+}
+.footer-credit { margin-top: var(--space-2); color: rgba(78,52,46,0.75); font-size: clamp(12px,2.6vw,14px); }
+
+/* ===== إمكانية الوصول + تقليل الحركة ===== */
+.visually-hidden {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== استجابة ===== */
+@media (max-width: 768px) {
+  .topbar-inner { justify-content:center; }
+  .nav-inline { justify-content:center; }
+  .lesson-header { flex-direction:column; text-align:center; }
+  .lesson-title-area { text-align:center; }
+}
+@media (max-width: 480px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .btn { width:100%; }
+  .lesson-nav-bottom .btn { flex-basis:100%; }
+}
+
+/* ===== الطباعة ===== */
+@media print {
+  .topbar, .back-to-top, .btn, .game-section { display:none !important; }
+  body { background:#fff; color:#000; }
+  .lesson-header, .substitute-story-box, .rule-item, .positions-table, .example-card, .summary-card {
+    box-shadow:none; border-color:#333;
+  }
+}
+</style>
 </head>
 <body>
 
-<div class="nahw-bg"></div>
-<div class="nahw-pattern"></div>
-
-<div class="container">
-
-    <!-- ===== شريط التنقل ===== -->
-    <div class="lesson-nav">
-        <div class="nav-links">
-            <a href="#" class="nav-btn">
-                <span>🏰</span> الإمبراطورية
-            </a>
-            <a href="#" class="nav-btn">
-                <span>🏛️</span> مملكة النحو
-            </a>
-            <a href="#" class="nav-btn">
-                <span>⬅️</span> الدرس السابق
-            </a>
-        </div>
-        <a href="#" class="imperial-btn">
-            <span>📚</span> العودة للدروس
-        </a>
+<!-- ===== شريط علوي ثابت ===== -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">🔄</span>
+      <span>البدل — مملكة النحو</span>
     </div>
+    <nav class="nav-inline" aria-label="التنقل بين الممالك">
+      <a href="../index.html" class="home-link">🏰 الإمبراطورية</a>
+      <a href="kingdom_nahw.html" class="active" aria-current="page">🏛️ النحو</a>
+      <a href="../sarf/kingdom_sarf.html">⚙️ الصرف</a>
+      <a href="../imla/kingdom_imla.html">✍️ الإملاء</a>
+      <a href="../balagha/kingdom_balagha.html">🌸 البلاغة</a>
+    </nav>
+  </div>
+</header>
 
-    <!-- ===== رأس الدرس ===== -->
-    <div class="lesson-header">
-        <div class="lesson-icon">🔄👥</div>
-        <div class="lesson-title-area">
-            <span class="lesson-kingdom">🏛️ مملكة النحو</span>
-            <h1 class="lesson-title">البدل</h1>
-            <div class="lesson-subtitle">البديل - تابع يقصد بالحكم دون واسطة</div>
-        </div>
+<main class="container" id="main">
+
+  <!-- ===== رأس الدرس ===== -->
+  <section class="lesson-header" aria-labelledby="page-title">
+    <div class="lesson-icon" aria-hidden="true">🔄👥</div>
+    <div class="lesson-title-area">
+      <span class="lesson-kingdom">🏛️ مملكة النحو</span>
+      <h1 class="lesson-title" id="page-title">البدل</h1>
+      <div class="lesson-subtitle">البديل - تابع يقصد بالحكم دون واسطة</div>
     </div>
+  </section>
 
-    <!-- ===== محتوى الدرس ===== -->
-    <div class="lesson-content">
+  <div class="lesson-content">
 
-        <!-- ===== قصة البديل ===== -->
-        <div class="substitute-story-card">
-            <div class="substitute-crown">🔄🔄🔄</div>
-            <div class="substitute-big">🔄👤</div>
-            <div class="substitute-story">
-                في مملكة النحو، هناك بديل ماهر يسمى "البدل"!
-                يأتي البدل ليحل محل الكلمة الأصلية ويكون هو المقصود بالحكم.
-            </div>
-            <div class="golden-rule">
-                <span style="color: #ffd700;">البدل:</span> تابع يقصد بالحكم دون واسطة.<br>
-                <span style="color: #98fb98;">المبدل منه:</span> الكلمة التي يأتي البدل ليحل محلها.<br>
-                <span style="color: #98fb98;">البدل:</span> الكلمة التي تحل محل المبدل منه وتتبعه في الإعراب.<br>
-                <span style="color: #98fb98;">أنواعه:</span> بدل كل من كل، بدل بعض من كل، بدل اشتمال، بدل غلط.
-            </div>
+    <!-- ===== قصة البديل + القاعدة الذهبية ===== -->
+    <section class="substitute-story-box" aria-labelledby="story-title">
+      <div class="substitute-emoji" aria-hidden="true">🔄👤</div>
+      <p class="substitute-text">
+        في مملكة النحو، هناك بديل ماهر يسمى "البدل"!<br>
+        يأتي البدل ليحل محل الكلمة الأصلية ويكون هو المقصود بالحكم.
+      </p>
+
+      <div class="golden-rule">
+        <h3 id="story-title">🌟 القاعدة الذهبية</h3>
+        <ul>
+          <li><strong>البدل:</strong> تابع يقصد بالحكم دون واسطة.</li>
+          <li><strong>المبدل منه:</strong> الكلمة التي يأتي البدل ليحل محلها.</li>
+          <li><strong>البدل:</strong> الكلمة التي تحل محل المبدل منه وتتبعه في الإعراب.</li>
+          <li><strong>أنواعه:</strong> بدل كل من كل، بدل بعض من كل، بدل اشتمال، بدل غلط.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== الشرح المرئي ===== -->
+    <section aria-labelledby="visual-title">
+      <h2 class="section-title" id="visual-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-nahw); margin-bottom:var(--space-2)">⚖️ كيف يعمل البدل؟</h2>
+      <div class="rule-visual">
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">👤</span>
+          <div class="rule-item-title">المبدل منه</div>
+          <div class="rule-item-desc">الكلمة الأصلية</div>
+          <span class="rule-item-example">جَاءَ الْخَلِيفَةُ</span>
         </div>
 
-        <!-- ===== شرح القاعدة ===== -->
-        <div class="rule-visual">
-            <div class="rule-item">
-                <div class="rule-icon">👤</div>
-                <div class="rule-item-title">المبدل منه</div>
-                <div class="rule-item-desc">الكلمة الأصلية</div>
-                <div>جَاءَ الْخَلِيفَةُ</div>
-            </div>
-            <div class="arrow-icon">⬇️ يحل محله</div>
-            <div class="rule-item">
-                <div class="rule-icon">🔄</div>
-                <div class="rule-item-title">البدل</div>
-                <div class="rule-item-desc">الكلمة البديلة</div>
-                <div style="color: #98fb98;">عُمَرُ</div>
-            </div>
-            <div class="arrow-icon">=</div>
-            <div class="rule-item">
-                <div class="rule-icon">✅</div>
-                <div class="rule-item-title">الجملة كاملة</div>
-                <div class="rule-item-desc">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
-            </div>
+        <div class="rule-arrow" aria-hidden="true">⬇️</div>
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🔄</span>
+          <div class="rule-item-title">البدل</div>
+          <div class="rule-item-desc">الكلمة البديلة</div>
+          <span class="rule-item-example ok">عُمَرُ</span>
         </div>
 
-        <!-- ===== جدول أنواع البدل ===== -->
-        <div class="badal-table">
-            <div class="table-title">📋 أنواع البدل</div>
-            <div class="table-grid">
-                <div class="table-header">النوع</div>
-                <div class="table-header">مثال</div>
-                <div class="table-header">الشرح</div>
-                
-                <div class="table-cell"><span class="table-highlight">بدل كل من كل</span></div>
-                <div class="table-cell">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
-                <div class="table-cell">البدل هو نفس المبدل منه</div>
-                
-                <div class="table-cell"><span class="table-highlight">بدل بعض من كل</span></div>
-                <div class="table-cell">أَكَلْتُ الرَّغِيفَ نِصْفَهُ</div>
-                <div class="table-cell">البدل جزء من المبدل منه</div>
-                
-                <div class="table-cell"><span class="table-highlight">بدل اشتمال</span></div>
-                <div class="table-cell">أَعْجَبَنِي الْفَارِسُ شَجَاعَتُهُ</div>
-                <div class="table-cell">البدل صفة من صفات المبدل منه</div>
-                
-                <div class="table-cell"><span class="table-highlight">بدل غلط</span></div>
-                <div class="table-cell">رَأَيْتُ زَيْداً الْفَرَسَ</div>
-                <div class="table-cell">تصحيح خطأ في الكلام</div>
-            </div>
+        <div class="rule-arrow" aria-hidden="true">=</div>
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">✅</span>
+          <div class="rule-item-title">الجملة كاملة</div>
+          <div class="rule-item-desc">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
         </div>
 
-        <!-- ===== قائمة أنواع البدل ===== -->
-        <div class="types-section">
-            <h3 class="types-title">📌 أنواع البدل الأربعة</h3>
-            <div class="types-grid">
-                <div class="type-card">
-                    <div class="type-icon">🔄</div>
-                    <div class="type-name">بدل كل من كل</div>
-                    <div class="type-desc">البدل = المبدل منه</div>
-                </div>
-                <div class="type-card">
-                    <div class="type-icon">🥖</div>
-                    <div class="type-name">بدل بعض من كل</div>
-                    <div class="type-desc">البدل جزء</div>
-                </div>
-                <div class="type-card">
-                    <div class="type-icon">🏹</div>
-                    <div class="type-name">بدل اشتمال</div>
-                    <div class="type-desc">البدل صفة</div>
-                </div>
-                <div class="type-card">
-                    <div class="type-icon">⚠️</div>
-                    <div class="type-name">بدل غلط</div>
-                    <div class="type-desc">تصحيح خطأ</div>
-                </div>
-            </div>
-        </div>
+      </div>
+    </section>
 
-        <!-- ===== أمثلة تطبيقية ===== -->
-        <div class="examples-section">
-            <h2 class="section-title">
-                <span>✨</span> أمثلة تطبيقية مع الإعراب
-            </h2>
-            
-            <div class="examples-grid">
-                <div class="example-card">
-                    <div class="example-sentence">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">جاءَ:</span> فعل ماض<br>
-                        <span class="example-highlight">الخليفةُ:</span> فاعل مرفوع<br>
-                        <span class="example-highlight">عمرُ:</span> بدل مرفوع<br>
-                        <span style="color: #98fb98;">✅ بدل كل من كل</span>
-                    </div>
-                </div>
-                
-                <div class="example-card">
-                    <div class="example-sentence">أَكَلْتُ الرَّغِيفَ نِصْفَهُ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">أكلتُ:</span> فعل ماض + فاعل<br>
-                        <span class="example-highlight">الرغيفَ:</span> مفعول به منصوب<br>
-                        <span class="example-highlight">نصفه:</span> بدل منصوب<br>
-                        <span style="color: #98fb98;">✅ بدل بعض من كل</span>
-                    </div>
-                </div>
-                
-                <div class="example-card">
-                    <div class="example-sentence">أَعْجَبَنِي الْفَارِسُ شَجَاعَتُهُ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">أعجبني:</span> فعل ماض + مفعول به<br>
-                        <span class="example-highlight">الفارسُ:</span> فاعل مرفوع<br>
-                        <span class="example-highlight">شجاعته:</span> بدل مرفوع<br>
-                        <span style="color: #98fb98;">✅ بدل اشتمال</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- ===== جدول أنواع البدل ===== -->
+    <section class="positions-table" aria-labelledby="table-title">
+      <h2 class="table-title" id="table-title">📋 أنواع البدل</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">النوع</th>
+              <th scope="col">مثال</th>
+              <th scope="col">الشرح</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>بدل كل من كل</strong></td>
+              <td class="arabic">جَاءَ الْخَلِيفَةُ عُمَرُ</td>
+              <td class="analysis">البدل هو نفس المبدل منه</td>
+            </tr>
+            <tr>
+              <td><strong>بدل بعض من كل</strong></td>
+              <td class="arabic">أَكَلْتُ الرَّغِيفَ نِصْفَهُ</td>
+              <td class="analysis">البدل جزء من المبدل منه</td>
+            </tr>
+            <tr>
+              <td><strong>بدل اشتمال</strong></td>
+              <td class="arabic">أَعْجَبَنِي الْفَارِسُ شَجَاعَتُهُ</td>
+              <td class="analysis">البدل صفة من صفات المبدل منه</td>
+            </tr>
+            <tr>
+              <td><strong>بدل غلط</strong></td>
+              <td class="arabic">رَأَيْتُ زَيْداً الْفَرَسَ</td>
+              <td class="analysis">تصحيح خطأ في الكلام</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <!-- ===== اللعبة الأولى: اختر البدل المناسب ===== -->
-        <div class="choose-game">
-            <div class="game-header">
-                <span class="game-header-emoji">🔄</span>
-                <span class="game-title-big">اللعبة الأولى: اختر البدل المناسب</span>
-                <span class="game-header-emoji">👥</span>
-            </div>
-            
-            <div id="chooseGame">
-                <div class="choose-box">
-                    <div class="choose-sentence" id="chooseSentence">
-                        جَاءَ الْخَلِيفَةُ .......
-                    </div>
-                    <div class="choose-question" id="chooseQuestion">
-                        اختر البدل المناسب
-                    </div>
-                    
-                    <div class="choose-options" id="chooseOptions"></div>
-                    
-                    <div class="score-board">
-                        <span class="score-text">🏆 النقاط: <span id="chooseScoreValue">0</span></span>
-                    </div>
-                    
-                    <div class="game-buttons">
-                        <button onclick="nextChooseQuestion()" class="game-btn next-btn">
-                            ⬅️ السؤال التالي
-                        </button>
-                        <button onclick="resetChooseGame()" class="game-btn reset-btn">
-                            🔄 إعادة اللعبة
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="game-feedback-area" id="chooseFeedback">
-                    🔄 اختر البدل المناسب للجملة
-                </div>
-            </div>
+    <!-- ===== أنواع البدل (بطاقات) ===== -->
+    <section class="types-section" aria-labelledby="types-title">
+      <h2 class="types-title" id="types-title">📌 أنواع البدل الأربعة</h2>
+      <div class="types-grid">
+        <div class="type-card">
+          <span class="type-icon" aria-hidden="true">🔄</span>
+          <div class="type-name">بدل كل من كل</div>
+          <div class="type-desc">البدل = المبدل منه</div>
         </div>
-
-        <!-- ===== اللعبة الثانية: طابق البدل ===== -->
-        <div class="match-game">
-            <div class="game-header">
-                <span class="game-header-emoji">🤝</span>
-                <span class="game-title-big">اللعبة الثانية: طابق البدل</span>
-                <span class="game-header-emoji">🎯</span>
-            </div>
-            
-            <div id="matchGame">
-                <div style="text-align: center; margin-bottom: 20px;">
-                    <span style="font-size: 28px; color: white;">المتبقي: <span id="matchingRemaining">6</span> أزواج</span>
-                </div>
-                
-                <div class="match-grid">
-                    <div class="match-column" id="originalColumn"></div>
-                    <div class="match-column" id="substituteColumn"></div>
-                </div>
-                
-                <div class="game-feedback-area" id="matchFeedback">
-                    🤝 اختر المبدل منه ثم اختر البدل المناسب له
-                </div>
-                
-                <div class="game-buttons">
-                    <button onclick="resetMatchGame()" class="game-btn reset-btn">
-                        🔄 إعادة اللعبة
-                    </button>
-                </div>
-            </div>
+        <div class="type-card">
+          <span class="type-icon" aria-hidden="true">🥖</span>
+          <div class="type-name">بدل بعض من كل</div>
+          <div class="type-desc">البدل جزء</div>
         </div>
-
-        <!-- ===== اللعبة الثالثة: أعرب البدل ===== -->
-        <div class="irab-game">
-            <div class="game-header">
-                <span class="game-header-emoji">📝</span>
-                <span class="game-title-big">اللعبة الثالثة: أعرب البدل</span>
-                <span class="game-header-emoji">🏆</span>
-            </div>
-            
-            <div id="irabGame">
-                <div class="irab-box">
-                    <div class="irab-sentence" id="irabSentence">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
-                    <div class="irab-word" id="irabWord">عُمَرُ</div>
-                    <div class="irab-question">ما إعراب هذه الكلمة؟</div>
-                    
-                    <div class="irab-options" id="irabOptions"></div>
-                    
-                    <div class="score-board">
-                        <span class="score-text">🏆 النقاط: <span id="irabScoreValue">0</span></span>
-                    </div>
-                    
-                    <div class="game-buttons">
-                        <button onclick="nextIrabQuestion()" class="game-btn next-btn">
-                            ⬅️ السؤال التالي
-                        </button>
-                        <button onclick="resetIrabGame()" class="game-btn reset-btn">
-                            🔄 إعادة اللعبة
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="game-feedback-area" id="irabFeedback">
-                    📝 اختر الإعراب الصحيح للبدل
-                </div>
-            </div>
+        <div class="type-card">
+          <span class="type-icon" aria-hidden="true">🏹</span>
+          <div class="type-name">بدل اشتمال</div>
+          <div class="type-desc">البدل صفة</div>
         </div>
-
-        <!-- ===== جدول ملخص القواعد ===== -->
-        <div class="summary-table">
-            <div class="summary-title">
-                📋 ملخص البدل
-            </div>
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <div class="summary-rule">١. تعريفه</div>
-                    <div class="summary-example">عُمَرُ</div>
-                    <div class="summary-desc">تابع يقصد بالحكم دون واسطة</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-rule">٢. بدل كل من كل</div>
-                    <div class="summary-example">الْخَلِيفَةُ عُمَرُ</div>
-                    <div class="summary-desc">البدل هو نفس المبدل منه</div>
-                </div>
-                <div class="summary-card">
-                    <div class="summary-rule">٣. بدل بعض من كل</div>
-                    <div class="summary-example">الرَّغِيفَ نِصْفَهُ</div>
-                    <div class="summary-desc">البدل جزء من المبدل منه</div>
-                </div>
-            </div>
+        <div class="type-card">
+          <span class="type-icon" aria-hidden="true">⚠️</span>
+          <div class="type-name">بدل غلط</div>
+          <div class="type-desc">تصحيح خطأ</div>
         </div>
+      </div>
+    </section>
 
-        <!-- ===== التنقل بين الدروس ===== -->
-        <div class="nav-between-lessons">
-            <a href="#" class="prev-next-btn">
-                <span>⬅️</span> الدرس السابق: العطف
-            </a>
-            <a href="#" class="prev-next-btn">
-                الدرس التالي: التوكيد <span>➡️</span>
-            </a>
+    <!-- ===== الأمثلة التطبيقية ===== -->
+    <section aria-labelledby="examples-title">
+      <h2 class="section-title" id="examples-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-nahw); margin-bottom:var(--space-2)">✨ أمثلة تطبيقية مع الإعراب</h2>
+      <div class="examples-grid">
+
+        <article class="example-card">
+          <div class="example-sentence">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
+          <div class="example-analysis">
+            <strong>جاءَ:</strong> فعل ماض<br>
+            <strong>الخليفةُ:</strong> فاعل مرفوع<br>
+            <strong>عمرُ:</strong> بدل مرفوع<br>
+            <span class="example-check">✅ بدل كل من كل</span>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-sentence">أَكَلْتُ الرَّغِيفَ نِصْفَهُ</div>
+          <div class="example-analysis">
+            <strong>أكلتُ:</strong> فعل ماض + فاعل<br>
+            <strong>الرغيفَ:</strong> مفعول به منصوب<br>
+            <strong>نصفه:</strong> بدل منصوب<br>
+            <span class="example-check">✅ بدل بعض من كل</span>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-sentence">أَعْجَبَنِي الْفَارِسُ شَجَاعَتُهُ</div>
+          <div class="example-analysis">
+            <strong>أعجبني:</strong> فعل ماض + مفعول به<br>
+            <strong>الفارسُ:</strong> فاعل مرفوع<br>
+            <strong>شجاعته:</strong> بدل مرفوع<br>
+            <span class="example-check">✅ بدل اشتمال</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== اللعبة الأولى: اختر البدل المناسب ===== -->
+    <section class="game-section" aria-labelledby="g1-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">🔄</span>
+        <h2 class="game-title-big" id="g1-title">اللعبة الأولى: اختر البدل المناسب</h2>
+        <span class="game-header-emoji" aria-hidden="true">👥</span>
+      </div>
+      <div class="game-box">
+        <div class="game-prompt" id="chooseSentence" aria-live="polite">جَاءَ الْخَلِيفَةُ .......</div>
+        <p class="game-question">اختر البدل المناسب</p>
+        <div class="options-grid" id="chooseOptions" role="group" aria-label="اختر البدل المناسب"></div>
+        <div class="score-board">🏆 النقاط: <span id="chooseScoreValue">0</span></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-nahw" onclick="nextChooseQuestion()">⬅️ السؤال التالي</button>
+          <button type="button" class="btn btn-primary" onclick="resetChooseGame()">🔄 إعادة اللعبة</button>
         </div>
+        <div class="feedback" id="chooseFeedback" role="status" aria-live="polite">🔄 اختر البدل المناسب للجملة</div>
+      </div>
+    </section>
 
-    </div>
-
-    <!-- ===== تذييل الصفحة ===== -->
-    <div class="lesson-footer">
-        <div class="footer-quote">
-            "وَجَعَلْنَاهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا"
+    <!-- ===== اللعبة الثانية: طابق البدل ===== -->
+    <section class="game-section" aria-labelledby="g2-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">🤝</span>
+        <h2 class="game-title-big" id="g2-title">اللعبة الثانية: طابق البدل</h2>
+        <span class="game-header-emoji" aria-hidden="true">🎯</span>
+      </div>
+      <div class="game-box">
+        <p class="game-question">المتبقي: <span id="matchingRemaining">6</span> أزواج</p>
+        <div class="match-grid">
+          <div class="match-column" id="originalColumn"></div>
+          <div class="match-column" id="substituteColumn"></div>
         </div>
-        <a href="#" class="back-link">
-            <span>🏛️</span> العودة إلى مملكة النحو
-        </a>
-        <div class="footer-copyright">
-            درس البدل | إعداد الإمبراطورية العربية العظيمة
+        <div class="feedback" id="matchFeedback" role="status" aria-live="polite">🤝 اختر المبدل منه ثم اختر البدل المناسب له</div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="resetMatchGame()">🔄 إعادة اللعبة</button>
         </div>
-    </div>
+      </div>
+    </section>
 
-</div>
+    <!-- ===== اللعبة الثالثة: أعرب البدل ===== -->
+    <section class="game-section" aria-labelledby="g3-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">📝</span>
+        <h2 class="game-title-big" id="g3-title">اللعبة الثالثة: أعرب البدل</h2>
+        <span class="game-header-emoji" aria-hidden="true">🏆</span>
+      </div>
+      <div class="game-box">
+        <div class="game-prompt" id="irabSentence" aria-live="polite">جَاءَ الْخَلِيفَةُ عُمَرُ</div>
+        <div class="game-prompt" id="irabWord" aria-live="polite">عُمَرُ</div>
+        <p class="game-question">ما إعراب هذه الكلمة؟</p>
+        <div class="options-grid" id="irabOptions" role="group" aria-label="اختر الإعراب الصحيح"></div>
+        <div class="score-board">🏆 النقاط: <span id="irabScoreValue">0</span></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-nahw" onclick="nextIrabQuestion()">⬅️ السؤال التالي</button>
+          <button type="button" class="btn btn-primary" onclick="resetIrabGame()">🔄 إعادة اللعبة</button>
+        </div>
+        <div class="feedback" id="irabFeedback" role="status" aria-live="polite">📝 اختر الإعراب الصحيح للبدل</div>
+      </div>
+    </section>
+
+    <!-- ===== ملخص القواعد ===== -->
+    <section aria-labelledby="summary-title">
+      <h2 class="section-title" id="summary-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-nahw); margin-bottom:var(--space-2)">📋 ملخص البدل</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-rule">١. تعريفه</div>
+          <div class="summary-example">عُمَرُ</div>
+          <div class="summary-desc">تابع يقصد بالحكم دون واسطة</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٢. بدل كل من كل</div>
+          <div class="summary-example">الْخَلِيفَةُ عُمَرُ</div>
+          <div class="summary-desc">البدل هو نفس المبدل منه</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٣. بدل بعض من كل</div>
+          <div class="summary-example">الرَّغِيفَ نِصْفَهُ</div>
+          <div class="summary-desc">البدل جزء من المبدل منه</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٤. بدل اشتمال</div>
+          <div class="summary-example">الْفَارِسُ شَجَاعَتُهُ</div>
+          <div class="summary-desc">البدل صفة من صفات المبدل منه</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== التنقل بين الدروس ===== -->
+    <nav class="lesson-nav-bottom" aria-label="التنقل بين الدروس">
+      <a href="nahw_العطف.html" class="btn btn-nahw">⬅️ الدرس السابق: العطف</a>
+      <a href="nahw_التوكيد.html" class="btn btn-primary">الدرس التالي: التوكيد ➡️</a>
+    </nav>
+
+  </div>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-quote">"وَجَعَلْنَاهُمْ أَئِمَّةً يَهْدُونَ بِأَمْرِنَا"</div>
+    <a href="kingdom_nahw.html" class="btn btn-nahw">🏛️ العودة إلى مملكة النحو</a>
+    <div class="footer-credit">درس البدل | إعداد الإمبراطورية العربية العظيمة</div>
+  </footer>
+
+</main>
+
+<!-- زر العودة للأعلى -->
+<button class="back-to-top" id="backToTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
 
 <script>
-    // =============================================
-    // بيانات اللعبة الأولى - اختيار البدل المناسب
-    // =============================================
-    const chooseQuestions = [
-        {
-            sentence: 'جَاءَ الْخَلِيفَةُ .......',
-            correct: 'عُمَرُ',
-            options: ['عُمَرُ', 'عُمَرَ', 'عُمَرٍ', 'عُمَراً']
-        },
-        {
-            sentence: 'أَكَلْتُ الرَّغِيفَ .......',
-            correct: 'نِصْفَهُ',
-            options: ['نِصْفَهُ', 'نِصْفِهِ', 'نِصْفٌ', 'نِصْفاً']
-        },
-        {
-            sentence: 'أَعْجَبَنِي الْفَارِسُ .......',
-            correct: 'شَجَاعَتُهُ',
-            options: ['شَجَاعَتُهُ', 'شَجَاعَتَهُ', 'شَجَاعَةٍ', 'شَجَاعَةً']
-        },
-        {
-            sentence: 'سَلَّمْتُ عَلَى الْخَلِيفَةِ .......',
-            correct: 'عُمَرَ',
-            options: ['عُمَرَ', 'عُمَرُ', 'عُمَرٍ', 'عُمَراً']
-        }
-    ];
-    
-    let currentChooseIndex = 0;
-    let chooseScore = 0;
-    
-    function loadChooseQuestion(index) {
-        const question = chooseQuestions[index];
-        document.getElementById('chooseSentence').innerHTML = question.sentence;
-        
-        const optionsContainer = document.getElementById('chooseOptions');
-        optionsContainer.innerHTML = '';
-        
-        const shuffledOptions = [...question.options].sort(() => Math.random() - 0.5);
-        
-        shuffledOptions.forEach(option => {
-            const optionElement = document.createElement('div');
-            optionElement.className = 'choose-option';
-            optionElement.innerText = option;
-            optionElement.onclick = () => selectChooseOption(optionElement, option, question.correct);
-            optionsContainer.appendChild(optionElement);
-        });
-        
-        document.querySelectorAll('.choose-option').forEach(opt => {
-            opt.classList.remove('selected', 'correct', 'wrong');
-            opt.style.pointerEvents = 'auto';
-        });
+/* =====================================================================
+   ==== اللعبة الأولى: اختر البدل المناسب ====
+   ===================================================================== */
+const chooseQuestions = [
+  { sentence:'جَاءَ الْخَلِيفَةُ .......', correct:'عُمَرُ', options:['عُمَرُ','عُمَرَ','عُمَرٍ','عُمَراً'] },
+  { sentence:'أَكَلْتُ الرَّغِيفَ .......', correct:'نِصْفَهُ', options:['نِصْفَهُ','نِصْفِهِ','نِصْفٌ','نِصْفاً'] },
+  { sentence:'أَعْجَبَنِي الْفَارِسُ .......', correct:'شَجَاعَتُهُ', options:['شَجَاعَتُهُ','شَجَاعَتَهُ','شَجَاعَةٍ','شَجَاعَةً'] },
+  { sentence:'سَلَّمْتُ عَلَى الْخَلِيفَةِ .......', correct:'عُمَرَ', options:['عُمَرَ','عُمَرُ','عُمَرٍ','عُمَراً'] }
+];
+let currentChooseIndex = 0;
+let chooseScore = 0;
+
+function loadChooseQuestion(index){
+  const q = chooseQuestions[index];
+  document.getElementById('chooseSentence').textContent = q.sentence;
+
+  const container = document.getElementById('chooseOptions');
+  container.innerHTML = '';
+
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectChooseOption(btn, opt, q.correct));
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('chooseFeedback');
+  fb.textContent = '🔄 اختر البدل المناسب للجملة';
+  fb.className = 'feedback';
+}
+
+function selectChooseOption(btn, selected, correct){
+  const all = document.querySelectorAll('#chooseOptions .option-btn');
+  all.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('chooseFeedback');
+  if (selected === correct) {
+    btn.classList.add('correct');
+    chooseScore += 10;
+    document.getElementById('chooseScoreValue').textContent = chooseScore;
+    fb.textContent = `✅ أحسنت! البدل الصحيح هو "${correct}"`;
+    fb.className = 'feedback success';
+  } else {
+    btn.classList.add('wrong');
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    fb.textContent = `❌ خطأ! البدل الصحيح هو "${correct}"`;
+    fb.className = 'feedback error';
+  }
+}
+
+function nextChooseQuestion(){
+  currentChooseIndex = (currentChooseIndex + 1) % chooseQuestions.length;
+  loadChooseQuestion(currentChooseIndex);
+}
+
+function resetChooseGame(){
+  currentChooseIndex = 0;
+  chooseScore = 0;
+  document.getElementById('chooseScoreValue').textContent = '0';
+  loadChooseQuestion(0);
+}
+
+/* =====================================================================
+   ==== اللعبة الثانية: المطابقة ====
+   ===================================================================== */
+const matchingPairs = [
+  { original:'الْخَلِيفَةُ', substitute:'عُمَرُ' },
+  { original:'الرَّغِيفُ', substitute:'نِصْفُهُ' },
+  { original:'الْفَارِسُ', substitute:'شَجَاعَتُهُ' },
+  { original:'الْقُرْآنُ', substitute:'ثُلُثُهُ' },
+  { original:'الْمُدِيرُ', substitute:'أَحْمَدُ' },
+  { original:'زَيْدٌ', substitute:'الْفَرَسُ' }
+];
+let selectedOriginal = null;
+let matchedCount = 0;
+
+function loadMatchGame(){
+  const originalCol = document.getElementById('originalColumn');
+  const substituteCol = document.getElementById('substituteColumn');
+  originalCol.innerHTML = '';
+  substituteCol.innerHTML = '';
+
+  const shuffledOriginals = [...matchingPairs].sort(() => Math.random() - 0.5);
+  const shuffledSubstitutes = [...matchingPairs].sort(() => Math.random() - 0.5);
+
+  shuffledOriginals.forEach(pair => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'match-item';
+    item.textContent = pair.original;
+    item.dataset.substitute = pair.substitute;
+    item.addEventListener('click', () => selectOriginalItem(item));
+    originalCol.appendChild(item);
+  });
+
+  shuffledSubstitutes.forEach(pair => {
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.className = 'match-item';
+    item.textContent = pair.substitute;
+    item.dataset.original = pair.original;
+    item.addEventListener('click', () => selectSubstituteItem(item));
+    substituteCol.appendChild(item);
+  });
+
+  matchedCount = 0;
+  selectedOriginal = null;
+  document.getElementById('matchingRemaining').textContent = matchingPairs.length;
+
+  const fb = document.getElementById('matchFeedback');
+  fb.textContent = '🤝 اختر المبدل منه ثم اختر البدل المناسب له';
+  fb.className = 'feedback';
+}
+
+function selectOriginalItem(item){
+  if (item.classList.contains('matched')) return;
+  document.querySelectorAll('#originalColumn .match-item').forEach(i => i.classList.remove('selected'));
+  item.classList.add('selected');
+  selectedOriginal = item;
+}
+
+function selectSubstituteItem(item){
+  if (item.classList.contains('matched')) return;
+
+  const fb = document.getElementById('matchFeedback');
+  if (!selectedOriginal) {
+    fb.textContent = '⚠️ اختر المبدل منه أولاً!';
+    fb.className = 'feedback warning';
+    return;
+  }
+
+  if (item.textContent === selectedOriginal.dataset.substitute) {
+    selectedOriginal.classList.add('matched');
+    selectedOriginal.classList.remove('selected');
+    item.classList.add('matched');
+    matchedCount++;
+    document.getElementById('matchingRemaining').textContent = matchingPairs.length - matchedCount;
+
+    fb.textContent = '✅ أحسنت! المبدل منه والبدل متطابقان';
+    fb.className = 'feedback success';
+
+    if (matchedCount === matchingPairs.length) {
+      fb.textContent = '🎉 مبروك! أكملت جميع أزواج البدل 🎉';
     }
-    
-    function selectChooseOption(element, selected, correct) {
-        document.querySelectorAll('.choose-option').forEach(opt => {
-            opt.classList.remove('selected');
-        });
-        
-        element.classList.add('selected');
-        
-        const feedback = document.getElementById('chooseFeedback');
-        
-        if (selected === correct) {
-            element.classList.add('correct');
-            chooseScore += 10;
-            document.getElementById('chooseScoreValue').innerText = chooseScore;
-            
-            feedback.innerHTML = `✅ أحسنت! البدل الصحيح هو "${correct}"`;
-            feedback.style.background = 'rgba(40,167,69,0.3)';
-            
-            document.querySelectorAll('.choose-option').forEach(opt => {
-                opt.style.pointerEvents = 'none';
-            });
-        } else {
-            element.classList.add('wrong');
-            
-            feedback.innerHTML = `❌ خطأ! هذا ليس البدل المناسب`;
-            feedback.style.background = 'rgba(220,53,69,0.3)';
-        }
+  } else {
+    fb.textContent = '❌ هذا البدل لا يناسب هذا المبدل منه';
+    fb.className = 'feedback error';
+  }
+  selectedOriginal = null;
+}
+
+function resetMatchGame(){
+  loadMatchGame();
+}
+
+/* =====================================================================
+   ==== اللعبة الثالثة: إعراب البدل ====
+   ===================================================================== */
+const irabQuestions = [
+  {
+    sentence:'جَاءَ الْخَلِيفَةُ عُمَرُ',
+    word:'عُمَرُ',
+    correct:'بدل مرفوع بالضمة',
+    options:['بدل مرفوع بالضمة','فاعل مرفوع','بدل منصوب','مبتدأ مرفوع']
+  },
+  {
+    sentence:'رَأَيْتُ الْخَلِيفَةَ عُمَرَ',
+    word:'عُمَرَ',
+    correct:'بدل منصوب بالفتحة',
+    options:['بدل منصوب بالفتحة','مفعول به منصوب','بدل مرفوع','فاعل مرفوع']
+  },
+  {
+    sentence:'سَلَّمْتُ عَلَى الْخَلِيفَةِ عُمَرَ',
+    word:'عُمَرَ',
+    correct:'بدل مجرور بالفتحة',
+    options:['بدل مجرور بالفتحة','اسم مجرور','بدل مرفوع','بدل منصوب']
+  }
+];
+let currentIrabIndex = 0;
+let irabScore = 0;
+
+function loadIrabQuestion(index){
+  const q = irabQuestions[index];
+  document.getElementById('irabSentence').textContent = q.sentence;
+  document.getElementById('irabWord').textContent = q.word;
+
+  const container = document.getElementById('irabOptions');
+  container.innerHTML = '';
+
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectIrabOption(btn, opt, q.correct));
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('irabFeedback');
+  fb.textContent = '📝 اختر الإعراب الصحيح للبدل';
+  fb.className = 'feedback';
+}
+
+function selectIrabOption(btn, selected, correct){
+  const all = document.querySelectorAll('#irabOptions .option-btn');
+  all.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('irabFeedback');
+  if (selected === correct) {
+    btn.classList.add('correct');
+    irabScore += 10;
+    document.getElementById('irabScoreValue').textContent = irabScore;
+    fb.textContent = `✅ أحسنت! الإعراب الصحيح هو "${correct}"`;
+    fb.className = 'feedback success';
+  } else {
+    btn.classList.add('wrong');
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    fb.textContent = `❌ خطأ! الإعراب الصحيح هو "${correct}"`;
+    fb.className = 'feedback error';
+  }
+}
+
+function nextIrabQuestion(){
+  currentIrabIndex = (currentIrabIndex + 1) % irabQuestions.length;
+  loadIrabQuestion(currentIrabIndex);
+}
+
+function resetIrabGame(){
+  currentIrabIndex = 0;
+  irabScore = 0;
+  document.getElementById('irabScoreValue').textContent = '0';
+  loadIrabQuestion(0);
+}
+
+/* =====================================================================
+   ==== العودة إلى الأعلى (التحكم الصريح — Bastien: E) ====
+   ===================================================================== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('show', window.scrollY > 400);
+});
+backBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* =====================================================================
+   ==== فحص الروابط (إدارة الأخطاء — Bastien: F + تشخيص الأخطاء — Nielsen #9) ====
+   ===================================================================== */
+document.querySelectorAll('a[href]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href && href.endsWith('.html')) {
+      fetch(href, { method:'HEAD' })
+        .then(res => {
+          if (!res.ok) {
+            e.preventDefault();
+            showErrorToast(`الصفحة "${link.textContent.trim()}" غير متوفرة حالياً. الرجاء المحاولة لاحقاً.`);
+          }
+        })
+        .catch(() => { /* في حال file:// نسمح بالانتقال */ });
     }
-    
-    function nextChooseQuestion() {
-        currentChooseIndex = (currentChooseIndex + 1) % chooseQuestions.length;
-        loadChooseQuestion(currentChooseIndex);
-        document.getElementById('chooseFeedback').innerHTML = '🔄 اختر البدل المناسب للجملة';
-        document.getElementById('chooseFeedback').style.background = 'rgba(0,0,0,0.6)';
-    }
-    
-    function resetChooseGame() {
-        currentChooseIndex = 0;
-        chooseScore = 0;
-        document.getElementById('chooseScoreValue').innerText = '0';
-        loadChooseQuestion(0);
-        document.getElementById('chooseFeedback').innerHTML = '🔄 اختر البدل المناسب للجملة';
-        document.getElementById('chooseFeedback').style.background = 'rgba(0,0,0,0.6)';
-    }
-    
-    // =============================================
-    // بيانات اللعبة الثانية - المطابقة
-    // =============================================
-    const matchingPairs = [
-        { original: 'الْخَلِيفَةُ', substitute: 'عُمَرُ' },
-        { original: 'الرَّغِيفُ', substitute: 'نِصْفُهُ' },
-        { original: 'الْفَارِسُ', substitute: 'شَجَاعَتُهُ' },
-        { original: 'الْقُرْآنُ', substitute: 'ثُلُثُهُ' },
-        { original: 'الْمُدِيرُ', substitute: 'أَحْمَدُ' },
-        { original: 'زَيْدٌ', substitute: 'الْفَرَسُ' }
-    ];
-    
-    let selectedOriginalElement = null;
-    let matchedPairs = 0;
-    
-    function loadMatchGame() {
-        const originalCol = document.getElementById('originalColumn');
-        const substituteCol = document.getElementById('substituteColumn');
-        
-        originalCol.innerHTML = '';
-        substituteCol.innerHTML = '';
-        
-        const shuffledOriginals = [...matchingPairs].sort(() => Math.random() - 0.5);
-        const shuffledSubstitutes = [...matchingPairs].sort(() => Math.random() - 0.5);
-        
-        shuffledOriginals.forEach((pair, index) => {
-            const item = document.createElement('div');
-            item.className = 'match-item';
-            item.id = `original_${index}`;
-            item.innerText = pair.original;
-            item.dataset.substitute = pair.substitute;
-            item.onclick = () => selectOriginal(item);
-            originalCol.appendChild(item);
-        });
-        
-        shuffledSubstitutes.forEach((pair, index) => {
-            const item = document.createElement('div');
-            item.className = 'match-item';
-            item.id = `substitute_${index}`;
-            item.innerText = pair.substitute;
-            item.dataset.original = pair.original;
-            item.onclick = () => selectSubstitute(item);
-            substituteCol.appendChild(item);
-        });
-        
-        matchedPairs = 0;
-        selectedOriginalElement = null;
-        document.getElementById('matchingRemaining').innerText = matchingPairs.length;
-    }
-    
-    function selectOriginal(element) {
-        if (element.classList.contains('matched')) return;
-        
-        document.querySelectorAll('#originalColumn .match-item').forEach(item => {
-            item.classList.remove('selected');
-        });
-        
-        element.classList.add('selected');
-        selectedOriginalElement = element;
-    }
-    
-    function selectSubstitute(element) {
-        if (element.classList.contains('matched')) return;
-        if (!selectedOriginalElement) {
-            document.getElementById('matchFeedback').innerHTML = '⚠️ اختر المبدل منه أولاً!';
-            document.getElementById('matchFeedback').style.background = 'rgba(255,193,7,0.3)';
-            return;
-        }
-        
-        if (element.innerText === selectedOriginalElement.dataset.substitute) {
-            selectedOriginalElement.classList.add('matched');
-            element.classList.add('matched');
-            selectedOriginalElement.classList.remove('selected');
-            
-            matchedPairs++;
-            document.getElementById('matchingRemaining').innerText = matchingPairs.length - matchedPairs;
-            
-            document.getElementById('matchFeedback').innerHTML = '✅ أحسنت! المبدل منه والبدل متطابقان';
-            document.getElementById('matchFeedback').style.background = 'rgba(40,167,69,0.3)';
-            
-            if (matchedPairs === matchingPairs.length) {
-                document.getElementById('matchFeedback').innerHTML = '🎉 مبروك! أكملت جميع أزواج البدل 🎉';
-            }
-        } else {
-            document.getElementById('matchFeedback').innerHTML = '❌ هذا البدل لا يناسب هذا المبدل منه';
-            document.getElementById('matchFeedback').style.background = 'rgba(220,53,69,0.3)';
-        }
-        
-        selectedOriginalElement = null;
-    }
-    
-    function resetMatchGame() {
-        loadMatchGame();
-        document.getElementById('matchFeedback').innerHTML = '🤝 اختر المبدل منه ثم اختر البدل المناسب له';
-        document.getElementById('matchFeedback').style.background = 'rgba(0,0,0,0.6)';
-    }
-    
-    // =============================================
-    // بيانات اللعبة الثالثة - إعراب البدل
-    // =============================================
-    const irabQuestions = [
-        {
-            sentence: 'جَاءَ الْخَلِيفَةُ عُمَرُ',
-            word: 'عُمَرُ',
-            correct: 'بدل مرفوع بالضمة',
-            options: [
-                'بدل مرفوع بالضمة',
-                'فاعل مرفوع',
-                'بدل منصوب',
-                'مبتدأ مرفوع'
-            ]
-        },
-        {
-            sentence: 'رَأَيْتُ الْخَلِيفَةَ عُمَرَ',
-            word: 'عُمَرَ',
-            correct: 'بدل منصوب بالفتحة',
-            options: [
-                'بدل منصوب بالفتحة',
-                'مفعول به منصوب',
-                'بدل مرفوع',
-                'فاعل مرفوع'
-            ]
-        },
-        {
-            sentence: 'سَلَّمْتُ عَلَى الْخَلِيفَةِ عُمَرَ',
-            word: 'عُمَرَ',
-            correct: 'بدل مجرور بالفتحة',
-            options: [
-                'بدل مجرور بالفتحة',
-                'اسم مجرور',
-                'بدل مرفوع',
-                'بدل منصوب'
-            ]
-        }
-    ];
-    
-    let currentIrabIndex = 0;
-    let irabScore = 0;
-    
-    function loadIrabQuestion(index) {
-        const question = irabQuestions[index];
-        document.getElementById('irabSentence').innerHTML = question.sentence;
-        document.getElementById('irabWord').innerHTML = question.word;
-        
-        const optionsContainer = document.getElementById('irabOptions');
-        optionsContainer.innerHTML = '';
-        
-        const shuffledOptions = [...question.options].sort(() => Math.random() - 0.5);
-        
-        shuffledOptions.forEach(option => {
-            const optionElement = document.createElement('div');
-            optionElement.className = 'irab-option';
-            optionElement.innerText = option;
-            optionElement.onclick = () => selectIrabOption(optionElement, option, question.correct);
-            optionsContainer.appendChild(optionElement);
-        });
-        
-        document.querySelectorAll('.irab-option').forEach(opt => {
-            opt.classList.remove('selected', 'correct', 'wrong');
-            opt.style.pointerEvents = 'auto';
-        });
-    }
-    
-    function selectIrabOption(element, selected, correct) {
-        document.querySelectorAll('.irab-option').forEach(opt => {
-            opt.classList.remove('selected');
-        });
-        
-        element.classList.add('selected');
-        
-        const feedback = document.getElementById('irabFeedback');
-        
-        if (selected === correct) {
-            element.classList.add('correct');
-            irabScore += 10;
-            document.getElementById('irabScoreValue').innerText = irabScore;
-            
-            feedback.innerHTML = `✅ أحسنت! الإعراب الصحيح هو "${correct}"`;
-            feedback.style.background = 'rgba(40,167,69,0.3)';
-            
-            document.querySelectorAll('.irab-option').forEach(opt => {
-                opt.style.pointerEvents = 'none';
-            });
-        } else {
-            element.classList.add('wrong');
-            
-            feedback.innerHTML = `❌ خطأ! هذا الإعراب غير صحيح`;
-            feedback.style.background = 'rgba(220,53,69,0.3)';
-        }
-    }
-    
-    function nextIrabQuestion() {
-        currentIrabIndex = (currentIrabIndex + 1) % irabQuestions.length;
-        loadIrabQuestion(currentIrabIndex);
-        document.getElementById('irabFeedback').innerHTML = '📝 اختر الإعراب الصحيح للبدل';
-        document.getElementById('irabFeedback').style.background = 'rgba(0,0,0,0.6)';
-    }
-    
-    function resetIrabGame() {
-        currentIrabIndex = 0;
-        irabScore = 0;
-        document.getElementById('irabScoreValue').innerText = '0';
-        loadIrabQuestion(0);
-        document.getElementById('irabFeedback').innerHTML = '📝 اختر الإعراب الصحيح للبدل';
-        document.getElementById('irabFeedback').style.background = 'rgba(0,0,0,0.6)';
-    }
-    
-    // =============================================
-    // تهيئة الصفحة
-    // =============================================
-    window.onload = function() {
-        loadChooseQuestion(0);
-        loadMatchGame();
-        loadIrabQuestion(0);
-        
-        setTimeout(() => {
-            document.getElementById('chooseFeedback').innerHTML = '🔄 مرحباً يا بطل النحو! اختر البدل المناسب للجملة';
-        }, 500);
-    };
+  });
+});
+
+function showErrorToast(message) {
+  const toast = document.createElement('div');
+  toast.setAttribute('role','alert');
+  toast.setAttribute('aria-live','assertive');
+  toast.textContent = '⚠️ ' + message;
+  Object.assign(toast.style, {
+    position:'fixed', bottom:'90px', left:'50%', transform:'translateX(-50%)',
+    background:'#c62828', color:'#fff', padding:'14px 24px',
+    borderRadius:'16px', fontWeight:'700', fontSize:'15px',
+    boxShadow:'0 6px 20px rgba(0,0,0,0.3)', zIndex:'999',
+    maxWidth:'90vw', textAlign:'center'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+/* =====================================================================
+   ==== تهيئة الصفحة ====
+   ===================================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  loadChooseQuestion(0);
+  loadMatchGame();
+  loadIrabQuestion(0);
+});
 </script>
 
 </body>

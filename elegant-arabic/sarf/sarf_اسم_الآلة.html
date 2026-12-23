@@ -1,848 +1,1124 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>🔧 اسم الآلة - الأداة</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Tajawal:wght@300;400;700;900&family=Amiri:wght@400;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Tajawal', 'Cairo', 'Amiri', sans-serif;
-            background: radial-gradient(ellipse at bottom, #0a2a0a, #051005);
-            min-height: 100vh;
-            padding: clamp(10px, 3vw, 30px);
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        .sarf-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(50,205,50,0.1) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(50,205,50,0.1) 0%, transparent 40%);
-        }
-
-        .sarf-pattern {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                repeating-linear-gradient(45deg, rgba(50,205,50,0.03) 0px, rgba(50,205,50,0.03) 2px, transparent 2px, transparent 12px);
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 10;
-            width: 100%;
-        }
-
-        /* ===== شريط التنقل ===== */
-        .lesson-nav {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(10px);
-            border-radius: clamp(40px, 8vw, 80px);
-            padding: clamp(10px, 2vw, 15px) clamp(15px, 4vw, 30px);
-            margin-bottom: clamp(25px, 5vw, 40px);
-            border: 2px solid #32cd32;
-            box-shadow: 0 10px 0 #1a3f1a;
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: clamp(8px, 2vw, 15px);
-            justify-content: center;
-        }
-
-        .nav-btn {
-            background: rgba(50,205,50,0.2);
-            color: white;
-            text-decoration: none;
-            padding: clamp(8px, 1.8vw, 12px) clamp(15px, 3vw, 28px);
-            border-radius: 50px;
-            font-size: clamp(14px, 2.8vw, 22px);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-            border: 2px solid #32cd32;
-            white-space: nowrap;
-        }
-
-        @media (max-width: 768px) {
-            .nav-btn {
-                white-space: normal;
-                font-size: 12px;
-            }
-            .nav-btn span {
-                font-size: 16px;
-            }
-        }
-
-        .nav-btn:hover {
-            background: #32cd32;
-            color: white;
-            transform: scale(1.05);
-        }
-
-        .imperial-btn {
-            background: linear-gradient(45deg, #d4af37, #ffd700);
-            color: #1a0f07;
-            text-decoration: none;
-            padding: clamp(8px, 1.8vw, 12px) clamp(20px, 4vw, 35px);
-            border-radius: 50px;
-            font-size: clamp(14px, 2.8vw, 22px);
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s;
-            border: 3px solid white;
-            box-shadow: 0 8px 0 #6b3f1a;
-            white-space: nowrap;
-        }
-
-        @media (max-width: 768px) {
-            .imperial-btn {
-                white-space: normal;
-                font-size: 12px;
-            }
-        }
-
-        .imperial-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 13px 0 #6b3f1a;
-        }
-
-        /* ===== رأس الدرس ===== */
-        .lesson-header {
-            background: linear-gradient(145deg, rgba(50,205,50,0.2), rgba(0,100,0,0.3));
-            backdrop-filter: blur(10px);
-            border: 5px solid #32cd32;
-            border-radius: clamp(40px, 8vw, 80px);
-            padding: clamp(25px, 5vw, 50px);
-            margin-bottom: clamp(30px, 6vw, 50px);
-            box-shadow: 0 20px 0 #1a3f1a;
-            display: flex;
-            align-items: center;
-            gap: clamp(20px, 5vw, 50px);
-            flex-wrap: wrap;
-        }
-
-        .lesson-icon {
-            font-size: clamp(60px, 12vw, 120px);
-            background: rgba(255,255,255,0.15);
-            border-radius: 50%;
-            padding: clamp(15px, 3vw, 25px);
-            border: 5px solid #ffd700;
-            animation: toolFloat 4s infinite;
-        }
-
-        @keyframes toolFloat {
-            0%, 100% { transform: translateY(0) rotate(-10deg); }
-            50% { transform: translateY(-20px) rotate(10deg); }
-        }
-
-        .lesson-title-area {
-            flex: 1;
-        }
-
-        .lesson-kingdom {
-            display: inline-block;
-            background: linear-gradient(45deg, #32cd32, #1e7e1e);
-            color: white;
-            padding: clamp(8px, 2vw, 12px) clamp(20px, 4vw, 35px);
-            border-radius: 60px;
-            font-size: clamp(16px, 3vw, 26px);
-            margin-bottom: clamp(10px, 2vw, 20px);
-            border: 3px solid white;
-        }
-
-        .lesson-title {
-            font-size: clamp(32px, 7vw, 70px);
-            font-weight: 900;
-            color: white;
-            text-shadow: 4px 4px 0 #1a3f1a, 6px 6px 0 #000;
-            margin-bottom: clamp(10px, 3vw, 20px);
-            line-height: 1.3;
-            word-break: break-word;
-        }
-
-        .lesson-subtitle {
-            font-size: clamp(16px, 3.5vw, 32px);
-            color: #ffd700;
-            font-weight: bold;
-            background: rgba(0,0,0,0.5);
-            padding: clamp(10px, 2vw, 15px) clamp(15px, 4vw, 30px);
-            border-radius: 60px;
-            display: inline-block;
-        }
-
-        /* ===== محتوى الدرس ===== */
-        .lesson-content {
-            background: rgba(0,0,0,0.7);
-            backdrop-filter: blur(10px);
-            border: 3px solid #32cd32;
-            border-radius: clamp(40px, 8vw, 80px);
-            padding: clamp(25px, 5vw, 60px);
-            margin-bottom: clamp(30px, 6vw, 50px);
-        }
-
-        /* ===== قصة الأداة ===== */
-        .tool-story-card {
-            background: linear-gradient(145deg, rgba(50,205,50,0.25), rgba(0,100,0,0.25));
-            border: 5px solid #32cd32;
-            border-radius: clamp(35px, 7vw, 70px);
-            padding: clamp(25px, 5vw, 50px);
-            margin-bottom: clamp(30px, 6vw, 60px);
-            text-align: center;
-            position: relative;
-        }
-
-        .tool-crown {
-            font-size: clamp(30px, 6vw, 50px);
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .tool-big {
-            font-size: clamp(60px, 12vw, 110px);
-            animation: toolWork 3s infinite;
-            display: inline-block;
-            margin-bottom: clamp(10px, 3vw, 20px);
-        }
-
-        @keyframes toolWork {
-            0%, 100% { transform: scale(1) rotate(-5deg); }
-            25% { transform: scale(1.1) rotate(0deg); }
-            75% { transform: scale(1.05) rotate(5deg); }
-        }
-
-        .tool-story {
-            font-size: clamp(20px, 4vw, 36px);
-            color: #ffd700;
-            margin-bottom: clamp(15px, 4vw, 30px);
-            font-weight: bold;
-            background: rgba(0,0,0,0.6);
-            padding: clamp(15px, 3vw, 20px);
-            border-radius: 60px;
-            border: 3px solid #ffd700;
-        }
-
-        .golden-rule {
-            font-size: clamp(24px, 4.5vw, 48px);
-            font-weight: 900;
-            color: white;
-            margin: clamp(20px, 5vw, 40px) 0;
-            font-family: 'Amiri', serif;
-            background: linear-gradient(45deg, rgba(255,215,0,0.3), rgba(50,205,50,0.3));
-            padding: clamp(20px, 4vw, 30px);
-            border-radius: 70px;
-            border: 4px solid #ffd700;
-            line-height: 1.6;
-        }
-
-        /* ===== شرح القاعدة ===== */
-        .rule-visual {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(15px, 3vw, 40px);
-            margin: clamp(30px, 6vw, 60px) 0;
-            flex-wrap: wrap;
-        }
-
-        .rule-item {
-            text-align: center;
-            flex: 1;
-            min-width: 200px;
-            background: rgba(50,205,50,0.1);
-            border: 3px solid #32cd32;
-            border-radius: clamp(30px, 5vw, 50px);
-            padding: clamp(20px, 4vw, 30px);
-            transition: all 0.4s;
-        }
-
-        .rule-item:hover {
-            transform: scale(1.05);
-        }
-
-        .rule-icon {
-            font-size: clamp(40px, 8vw, 80px);
-            margin-bottom: clamp(10px, 2vw, 20px);
-        }
-
-        .rule-item-title {
-            font-size: clamp(22px, 4vw, 36px);
-            color: #ffd700;
-            margin-bottom: clamp(8px, 1.5vw, 15px);
-            font-weight: bold;
-        }
-
-        .rule-item-desc {
-            font-size: clamp(18px, 3.5vw, 32px);
-            color: white;
-            background: rgba(0,0,0,0.5);
-            padding: clamp(10px, 2vw, 15px);
-            border-radius: 40px;
-        }
-
-        .arrow-icon {
-            font-size: clamp(35px, 7vw, 70px);
-            color: #ffd700;
-        }
-
-        /* ===== جدول اسم الآلة ===== */
-        .tool-table, .summary-table {
-            background: rgba(0,0,0,0.5);
-            border-radius: clamp(35px, 7vw, 70px);
-            padding: clamp(25px, 5vw, 50px);
-            margin: clamp(30px, 6vw, 60px) 0;
-            border: 4px solid #32cd32;
-            overflow-x: auto;
-        }
-
-        .table-title, .summary-title {
-            font-size: clamp(28px, 5vw, 48px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 4vw, 40px);
-            text-align: center;
-        }
-
-        .table-grid, .summary-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: clamp(15px, 3vw, 25px);
-        }
-
-        .table-header {
-            background: #32cd32;
-            color: white;
-            padding: clamp(15px, 3vw, 25px);
-            border-radius: 50px;
-            font-size: clamp(18px, 3vw, 32px);
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .table-cell {
-            background: rgba(255,255,255,0.1);
-            color: white;
-            padding: clamp(15px, 3vw, 25px);
-            border-radius: 50px;
-            font-size: clamp(16px, 2.8vw, 28px);
-            text-align: center;
-        }
-
-        .table-highlight {
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        /* ===== أمثلة تطبيقية ===== */
-        .examples-section {
-            margin: clamp(35px, 7vw, 70px) 0;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 5.5vw, 55px);
-            color: #ffd700;
-            margin-bottom: clamp(20px, 4vw, 40px);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border-bottom: 5px solid #32cd32;
-            padding-bottom: clamp(15px, 3vw, 25px);
-            flex-wrap: wrap;
-        }
-
-        .examples-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: clamp(20px, 4vw, 30px);
-        }
-
-        .example-card {
-            background: rgba(50,205,50,0.1);
-            border: 3px solid #32cd32;
-            border-radius: clamp(30px, 5vw, 50px);
-            padding: clamp(20px, 4vw, 35px);
-            transition: all 0.4s;
-        }
-
-        .example-card:hover {
-            transform: scale(1.05);
-        }
-
-        .example-sentence {
-            font-size: clamp(28px, 5vw, 45px);
-            font-weight: 900;
-            color: #ffd700;
-            margin-bottom: clamp(10px, 2vw, 20px);
-            font-family: 'Amiri', serif;
-            word-break: break-word;
-        }
-
-        .example-analysis {
-            font-size: clamp(16px, 2.8vw, 28px);
-            color: white;
-            line-height: 1.8;
-        }
-
-        .example-highlight {
-            color: #98fb98;
-            font-weight: bold;
-        }
-
-        /* ===== الألعاب ===== */
-        .form-game, .weight-game, .finder-game {
-            border-radius: clamp(40px, 8vw, 80px);
-            padding: clamp(30px, 6vw, 60px);
-            margin: clamp(40px, 8vw, 80px) 0;
-        }
-
-        .form-game { background: rgba(255,215,0,0.1); border: 5px solid #ffd700; }
-        .weight-game { background: rgba(50,205,50,0.15); border: 5px solid #32cd32; }
-        .finder-game { background: rgba(0,0,0,0.6); border: 5px solid #ffd700; }
-
-        .game-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: clamp(15px, 3vw, 30px);
-            margin-bottom: clamp(25px, 5vw, 50px);
-            flex-wrap: wrap;
-        }
-
-        .game-header-emoji {
-            font-size: clamp(40px, 7vw, 70px);
-            animation: gameBounce 2s infinite;
-        }
-
-        @keyframes gameBounce {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
-
-        .game-title-big {
-            font-size: clamp(28px, 5vw, 55px);
-            color: #ffd700;
-            font-weight: 900;
-            text-align: center;
-        }
-
-        .form-box, .weight-box, .finder-box {
-            background: rgba(0,0,0,0.7);
-            border: 4px solid #32cd32;
-            border-radius: clamp(35px, 6vw, 60px);
-            padding: clamp(25px, 5vw, 50px);
-            margin-bottom: clamp(20px, 4vw, 40px);
-        }
-
-        .verb-word, .tool-word, .weight-word, .finder-sentence {
-            font-size: clamp(32px, 6vw, 70px);
-            font-weight: 900;
-            color: #ffd700;
-            margin-bottom: clamp(15px, 3vw, 30px);
-            font-family: 'Amiri', serif;
-            background: rgba(50,205,50,0.2);
-            padding: clamp(15px, 3vw, 30px);
-            border-radius: 60px;
-            text-align: center;
-            word-break: break-word;
-        }
-
-        .finder-sentence {
-            font-size: clamp(28px, 5vw, 55px);
-        }
-
-        .form-options, .weight-options, .finder-options {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: clamp(15px, 3vw, 25px);
-            margin: clamp(25px, 5vw, 40px) 0;
-        }
-
-        .form-option, .weight-option, .finder-option {
-            background: linear-gradient(145deg, #32cd32, #1e7e1e);
-            padding: clamp(15px, 3vw, 30px);
-            border-radius: 60px;
-            font-size: clamp(24px, 4vw, 45px);
-            font-weight: bold;
-            color: white;
-            border: 4px solid white;
-            box-shadow: 0 12px 0 #1a3f1a;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        @media (max-width: 768px) {
-            .form-option, .weight-option, .finder-option {
-                font-size: 20px;
-                padding: 12px 20px;
-            }
-        }
-
-        .form-option:hover, .weight-option:hover, .finder-option:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 17px 0 #1a3f1a;
-        }
-
-        .form-option.selected, .weight-option.selected, .finder-option.selected {
-            background: #ffd700;
-            color: #1a3f1a;
-        }
-
-        .form-option.correct, .weight-option.correct, .finder-option.correct {
-            background: #28a745;
-        }
-
-        .form-option.wrong, .weight-option.wrong, .finder-option.wrong {
-            background: #dc3545;
-        }
-
-        .score-board {
-            background: rgba(0,0,0,0.8);
-            border: 4px solid #ffd700;
-            border-radius: 60px;
-            padding: clamp(12px, 2.5vw, 25px) clamp(25px, 5vw, 50px);
-            display: inline-block;
-            margin: 20px 0;
-        }
-
-        .score-text {
-            font-size: clamp(24px, 4vw, 40px);
-            color: #ffd700;
-            font-weight: bold;
-        }
-
-        .game-feedback-area {
-            margin-top: clamp(15px, 3vw, 30px);
-            padding: clamp(15px, 3vw, 30px);
-            border-radius: 60px;
-            font-size: clamp(18px, 3.5vw, 32px);
-            text-align: center;
-            background: rgba(0,0,0,0.6);
-            border: 3px solid #32cd32;
-            color: white;
-        }
-
-        button {
-            background: linear-gradient(45deg, #32cd32, #1e7e1e);
-            border: none;
-            color: white;
-            padding: clamp(12px, 2.5vw, 20px) clamp(25px, 5vw, 50px);
-            border-radius: 80px;
-            font-size: clamp(20px, 3.5vw, 32px);
-            font-weight: bold;
-            border: 5px solid white;
-            box-shadow: 0 12px 0 #1a3f1a;
-            cursor: pointer;
-            transition: all 0.3s;
-            margin: 5px;
-        }
-
-        button:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 17px 0 #1a3f1a;
-        }
-
-        .prev-next-btn {
-            border-color: #32cd32;
-            background: rgba(50,205,50,0.2);
-            color: white;
-            text-decoration: none;
-            padding: clamp(12px, 2.5vw, 20px) clamp(20px, 4vw, 50px);
-            border-radius: 80px;
-            font-size: clamp(18px, 3vw, 32px);
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            border: 3px solid #32cd32;
-            transition: all 0.3s;
-        }
-
-        .prev-next-btn:hover {
-            background: rgba(50,205,50,0.4);
-            transform: translateY(-3px);
-        }
-
-        /* ===== تذييل الصفحة ===== */
-        .lesson-footer {
-            margin-top: clamp(40px, 8vw, 80px);
-            padding: clamp(30px, 6vw, 60px);
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            border-radius: clamp(50px, 10vw, 100px) clamp(50px, 10vw, 100px) clamp(25px, 5vw, 50px) clamp(25px, 5vw, 50px);
-            border: 5px solid #32cd32;
-            text-align: center;
-        }
-
-        .footer-quote {
-            font-size: clamp(20px, 4vw, 40px);
-            color: #98fb98;
-            font-family: 'Amiri', serif;
-            margin-bottom: clamp(20px, 4vw, 40px);
-        }
-
-        .back-link {
-            display: inline-block;
-            background: linear-gradient(45deg, #d4af37, #ffd700);
-            color: #1a0f07;
-            padding: clamp(15px, 3vw, 25px) clamp(35px, 7vw, 70px);
-            border-radius: 80px;
-            text-decoration: none;
-            font-size: clamp(22px, 4vw, 36px);
-            font-weight: bold;
-            border: 6px solid white;
-            box-shadow: 0 15px 0 #6b3f1a;
-            transition: all 0.3s;
-        }
-
-        .back-link:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 0 #6b3f1a;
-        }
-
-        @media (max-width: 768px) {
-            .rule-visual { flex-direction: column; }
-            .arrow-icon { transform: rotate(90deg); }
-            .prev-next-btn { font-size: 14px; padding: 10px 20px; }
-            .lesson-header { justify-content: center; text-align: center; }
-            .lesson-title-area { text-align: center; }
-        }
-
-        @media (max-width: 480px) {
-            body { padding: 8px; }
-            .form-options, .weight-options, .finder-options { grid-template-columns: 1fr; }
-            .table-grid, .summary-grid { grid-template-columns: 1fr; }
-        }
-
-        /* منع أي نوافذ منبثقة */
-        .popup, .modal, [class*="popup"], [class*="modal"], .alert, .toast {
-            display: none !important;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🔧 اسم الآلة - الأداة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+
+/* ===== نظام التصميم الموحّد (الاتساق — Bastien: C) ===== */
+:root {
+  --font-base:'Tajawal','Cairo',sans-serif;
+  --font-quran:'Amiri',serif;
+
+  /* ألوان دلالية ثابتة — الدلالة (Bastien: S) */
+  --c-sarf:#2e7d32;      --c-sarf-bg:#e8f5e9;   --c-sarf-border:#81c784;
+  --c-sarf-soft:#c8e6c9;
+  --c-sarf-dark:#1b5e20;
+
+  --c-qiassi:#0277bd;    --c-qiassi-bg:#e1f5fe; --c-qiassi-border:#4fc3f7;
+  --c-qiassi-dark:#01579b;
+
+  --c-samai:#ef6c00;     --c-samai-bg:#fff3e0;  --c-samai-border:#ffb74d;
+  --c-samai-dark:#bf360c;
+
+  --c-primary:#ff8f00;
+  --c-primary-dark:#e65100;
+  --c-text:#37474f;
+  --c-text-strong:#263238;
+  --c-surface:#ffffff;
+  --c-bg:#fffdf7;
+  --c-success:#2e7d32;
+  --c-error:#c62828;
+  --c-warning:#f9a825;
+
+  --radius-sm:12px;
+  --radius-md:24px;
+  --radius-lg:40px;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-5:48px;
+}
+
+html { font-size:16px; scroll-behavior:smooth; }
+
+body {
+  font-family: var(--font-base);
+  background: linear-gradient(180deg,#e8f5e9 0%,#f1f8e9 45%,#fffde7 100%);
+  color: var(--c-text);
+  min-height:100vh;
+  padding: clamp(12px,3vw,24px);
+  line-height:1.6;
+}
+
+a { text-decoration:none; color:inherit; display:block; }
+
+.container { max-width:1200px; margin:0 auto; }
+
+/* ===== شريط علوي ثابت ===== */
+.topbar {
+  position: sticky; top:0; z-index:100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid var(--c-sarf);
+  padding: var(--space-1) var(--space-2);
+  margin: calc(-1 * clamp(12px,3vw,24px)) calc(-1 * clamp(12px,3vw,24px)) var(--space-3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.topbar-inner {
+  max-width:1200px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  gap: var(--space-2); flex-wrap:wrap;
+}
+.brand { display:flex; align-items:center; gap:8px; font-weight:900; color:var(--c-text-strong); font-size: clamp(14px,2.8vw,18px); }
+.brand-emoji { font-size:1.4em; }
+
+.nav-inline { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.nav-inline a {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: clamp(12px,2.4vw,14px);
+  font-weight:700;
+  color: var(--c-text);
+  background: #fff;
+  border: 2px solid #cfd8dc;
+  transition: all .2s ease;
+  min-height: 40px;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.nav-inline a:hover { background: var(--c-sarf-bg); border-color: var(--c-sarf-border); color: var(--c-sarf); }
+.nav-inline a:focus-visible { outline: 4px solid var(--c-sarf); outline-offset: 2px; }
+.nav-inline a.active { background: var(--c-sarf); color:#fff; border-color: var(--c-sarf); }
+.home-link {
+  background: var(--c-primary); color:#3e2723 !important;
+  border-color: var(--c-primary) !important; font-weight:900 !important;
+}
+.home-link:hover { background: var(--c-primary-dark) !important; color:#fff !important; }
+
+/* ===== رأس الدرس ===== */
+.lesson-header {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-sarf);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px,4vw,32px);
+  margin-bottom: var(--space-4);
+  box-shadow: 0 10px 0 var(--c-sarf), 0 16px 32px rgba(46,125,50,0.2);
+  display:flex; align-items:center; gap: var(--space-3); flex-wrap:wrap;
+}
+.lesson-icon {
+  font-size: clamp(56px,12vw,96px);
+  background:#fff;
+  border-radius:50%;
+  padding: 12px;
+  border: 4px solid var(--c-primary);
+  animation: toolFloat 3s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(255,143,0,0.35);
+  flex-shrink:0;
+}
+@keyframes toolFloat {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50%     { transform: translateY(-10px) rotate(4deg); }
+}
+.lesson-title-area { flex:1; min-width:240px; }
+.lesson-kingdom {
+  display:inline-block;
+  background: var(--c-sarf); color:#fff;
+  padding: 6px 18px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.6vw,16px);
+  font-weight:900;
+  margin-bottom: 8px;
+}
+.lesson-title {
+  font-family: var(--font-quran);
+  font-size: clamp(28px,6.5vw,48px);
+  font-weight:900;
+  color: var(--c-sarf);
+  text-shadow: 2px 2px 0 #ffe0b2;
+  margin-bottom: 6px;
+  line-height:1.2;
+}
+.lesson-subtitle {
+  display:inline-block;
+  font-size: clamp(14px,3.2vw,18px);
+  font-weight:700; color:#4e342e;
+  background:#fff3e0;
+  border:3px dashed var(--c-sarf-border);
+  border-radius: var(--radius-md);
+  padding: 6px 18px;
+}
+
+/* ===== محتوى الدرس ===== */
+.lesson-content { display:flex; flex-direction:column; gap: var(--space-4); }
+
+/* ===== قصة الأداة ===== */
+.tool-story-box {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-sarf);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px,4vw,36px);
+  text-align:center;
+  box-shadow: 0 10px 0 var(--c-sarf);
+}
+.tool-emoji {
+  font-size: clamp(48px,10vw,76px);
+  display:inline-block;
+  animation: toolFloat 3s infinite;
+  margin-bottom: 8px;
+}
+.tool-text {
+  font-size: clamp(15px,3.4vw,20px);
+  font-weight:700;
+  color:#4e342e;
+  line-height:1.7;
+  background: rgba(255,255,255,0.7);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: var(--space-3);
+  border: 2px dashed var(--c-sarf);
+}
+
+/* القاعدة الذهبية */
+.golden-rule {
+  background:#fff;
+  border: 3px solid var(--c-sarf-border);
+  border-radius: var(--radius-md);
+  padding: clamp(14px,3vw,22px);
+  text-align:right;
+}
+.golden-rule h3 {
+  font-size: clamp(16px,3.4vw,20px);
+  color: var(--c-sarf);
+  margin-bottom: 10px;
+  text-align:center;
+}
+.golden-rule ul { list-style:none; }
+.golden-rule li {
+  font-size: clamp(13px,2.8vw,16px);
+  color: var(--c-text-strong);
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: var(--c-sarf-bg);
+  border-radius: var(--radius-sm);
+  border-right: 5px solid var(--c-sarf);
+  line-height:1.6;
+}
+.golden-rule li.qiassi { background: var(--c-qiassi-bg); border-right-color: var(--c-qiassi); }
+.golden-rule li.samai { background: var(--c-samai-bg); border-right-color: var(--c-samai); }
+.golden-rule li strong { color: var(--c-sarf-dark); }
+.golden-rule li.qiassi strong { color: var(--c-qiassi-dark); }
+.golden-rule li.samai strong { color: var(--c-samai-dark); }
+.golden-rule li .example {
+  font-family: var(--font-quran);
+  font-weight:700;
+  color: var(--c-sarf);
+}
+
+/* ===== الشرح المرئي (3 أوزان) ===== */
+.rule-visual {
+  display:grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: var(--space-2);
+  align-items:center;
+}
+@media (max-width:768px){ .rule-visual { grid-template-columns:1fr; } }
+.rule-item {
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  text-align:center;
+  box-shadow: 0 6px 0 var(--c-sarf-border);
+  transition: transform .2s ease;
+}
+.rule-item:hover { transform: translateY(-4px); }
+.rule-icon { font-size: clamp(36px,7vw,52px); display:block; margin-bottom: 4px; }
+.rule-item-title {
+  font-family: var(--font-quran);
+  font-size: clamp(18px,3.8vw,24px);
+  font-weight:900;
+  color: var(--c-sarf);
+  margin-bottom: 6px;
+}
+.rule-item-desc { font-size: clamp(12px,2.6vw,14px); color: var(--c-text); margin-bottom: 6px; }
+.rule-item-example {
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.4vw,20px);
+  font-weight:900;
+  color: var(--c-sarf-dark);
+  background: var(--c-sarf-bg);
+  border-radius: var(--radius-md);
+  padding: 6px 14px;
+  display:inline-block;
+  line-height:1.5;
+  margin-bottom: 4px;
+}
+.rule-item-verb {
+  font-size: clamp(12px,2.4vw,14px);
+  font-weight:700;
+  color: var(--c-text);
+  display:block;
+}
+.rule-arrow {
+  font-size: clamp(20px,4.5vw,32px);
+  font-weight:900;
+  color: var(--c-primary-dark);
+  background:#fff3e0;
+  border:3px solid var(--c-primary);
+  border-radius:50%;
+  width: clamp(48px,9vw,64px);
+  height: clamp(48px,9vw,64px);
+  display:flex; align-items:center; justify-content:center;
+  margin: 0 auto;
+  text-align:center;
+  line-height:1;
+}
+
+/* ===== الجدول ===== */
+.positions-table {
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px,3vw,28px);
+  box-shadow: 0 8px 0 var(--c-sarf-border);
+}
+.table-title {
+  text-align:center;
+  font-size: clamp(20px,4.5vw,30px);
+  font-weight:900;
+  color: var(--c-sarf);
+  margin-bottom: var(--space-2);
+}
+.table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table {
+  width:100%;
+  border-collapse:separate;
+  border-spacing: 6px;
+  min-width: 420px;
+}
+thead th {
+  background: var(--c-sarf);
+  color:#fff;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.8vw,16px);
+  font-weight:900;
+  text-align:center;
+}
+tbody td {
+  background: var(--c-sarf-bg);
+  color: var(--c-text-strong);
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: clamp(13px,2.8vw,16px);
+  text-align:center;
+  border: 2px solid #fff;
+}
+tbody tr.qiassi td { background: var(--c-qiassi-bg); }
+tbody tr.samai td { background: var(--c-samai-bg); }
+tbody td strong { color: var(--c-sarf-dark); }
+tbody tr.qiassi td strong { color: var(--c-qiassi-dark); }
+tbody tr.samai td strong { color: var(--c-samai-dark); }
+tbody td.arabic { font-family: var(--font-quran); font-size: clamp(15px,3.2vw,19px); font-weight:700; }
+tbody td.weight { font-family: var(--font-quran); font-size: clamp(15px,3.2vw,19px); font-weight:900; }
+tbody td.result { font-family: var(--font-quran); font-size: clamp(16px,3.4vw,20px); font-weight:900; color: var(--c-sarf-dark); }
+tbody tr.qiassi td.result { color: var(--c-qiassi-dark); }
+tbody tr.samai td.result { color: var(--c-samai-dark); }
+
+/* ===== الأمثلة ===== */
+.examples-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: var(--space-2);
+}
+.example-card {
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  box-shadow: 0 6px 0 var(--c-sarf-border);
+  transition: transform .2s ease, box-shadow .2s ease;
+  text-align:center;
+}
+.example-card:hover { transform: translateY(-6px); box-shadow: 0 10px 0 var(--c-sarf-border); }
+.example-sentence {
+  font-family: var(--font-quran);
+  font-size: clamp(17px,3.8vw,22px);
+  font-weight:900;
+  color: var(--c-sarf-dark);
+  background: var(--c-sarf-bg);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  line-height:1.5;
+}
+.example-analysis {
+  font-size: clamp(12px,2.6vw,14px);
+  color: var(--c-text);
+  line-height:1.7;
+  text-align:right;
+}
+.example-analysis strong { color: var(--c-sarf); }
+
+/* ===== الألعاب ===== */
+.game-section {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-sarf);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px,4vw,32px);
+  box-shadow: 0 10px 0 var(--c-sarf);
+}
+.game-header {
+  display:flex; align-items:center; justify-content:center;
+  gap: var(--space-2); flex-wrap:wrap;
+  margin-bottom: var(--space-3);
+  text-align:center;
+}
+.game-header-emoji { font-size: clamp(28px,6vw,44px); }
+.game-title-big {
+  font-size: clamp(18px,4.2vw,28px);
+  font-weight:900;
+  color: var(--c-sarf);
+}
+.game-box {
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px,3.5vw,28px);
+  text-align:center;
+}
+.game-prompt {
+  font-family: var(--font-quran);
+  font-size: clamp(22px,5vw,38px);
+  font-weight:900;
+  color: var(--c-sarf-dark);
+  background: var(--c-sarf-bg);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  line-height:1.5;
+  word-break:break-word;
+}
+.game-question {
+  font-size: clamp(14px,3.2vw,18px);
+  color: var(--c-text);
+  font-weight:700;
+  margin-bottom: var(--space-2);
+}
+.options-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.option-btn {
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.6vw,22px);
+  font-weight:900;
+  color: var(--c-sarf-dark);
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  min-height: 60px;
+  cursor:pointer;
+  transition: all .2s ease;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  line-height:1.4;
+}
+.option-btn:hover:not(:disabled) { background: var(--c-sarf-bg); transform: translateY(-3px); }
+.option-btn:focus-visible { outline: 4px solid var(--c-sarf); outline-offset: 2px; }
+.option-btn:disabled { cursor:default; opacity:.85; }
+.option-btn.correct { background: var(--c-success); color:#fff; border-color: var(--c-success); }
+.option-btn.wrong { background: var(--c-error); color:#fff; border-color: var(--c-error); }
+
+/* ===== ملخص القواعد ===== */
+.summary-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: var(--space-2);
+}
+.summary-card {
+  background:#fff;
+  border: 4px solid var(--c-sarf-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+  text-align:center;
+  box-shadow: 0 6px 0 var(--c-sarf-border);
+}
+.summary-rule { font-size: clamp(14px,3vw,16px); font-weight:900; color: var(--c-sarf); margin-bottom: 6px; }
+.summary-example {
+  font-family: var(--font-quran);
+  font-size: clamp(15px,3.4vw,19px);
+  font-weight:700;
+  color: var(--c-sarf-dark);
+  margin-bottom: 6px;
+  line-height:1.5;
+}
+.summary-desc { font-size: clamp(12px,2.6vw,14px); color: var(--c-text); line-height:1.6; }
+
+/* ===== الأزرار ===== */
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-md);
+  font-weight:700; font-size: clamp(14px,3vw,17px);
+  border: none; cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  font-family: inherit;
+  text-align:center;
+}
+.btn-sarf {
+  background: var(--c-sarf); color:#fff;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 var(--c-sarf-dark);
+}
+.btn-sarf:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-sarf-dark); }
+.btn-sarf:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-sarf-dark); }
+.btn-sarf:focus-visible { outline: 4px solid var(--c-sarf-border); outline-offset: 3px; }
+
+.btn-primary {
+  background: linear-gradient(45deg,#ffb300,#ff8f00);
+  color:#3e2723;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 0 var(--c-primary-dark);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-primary-dark); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-primary-dark); }
+.btn-primary:focus-visible { outline: 4px solid var(--c-primary); outline-offset: 3px; }
+
+.btn-row { display:flex; gap: 8px; flex-wrap:wrap; justify-content:center; margin-top: var(--space-2); }
+
+.score-board {
+  display:inline-block;
+  background: #fff8e1;
+  border: 3px solid var(--c-primary);
+  border-radius: var(--radius-md);
+  padding: 8px 18px;
+  font-size: clamp(15px,3.2vw,18px);
+  font-weight:900;
+  color: var(--c-primary-dark);
+}
+.feedback {
+  margin-top: var(--space-2);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: clamp(14px,3.2vw,17px);
+  font-weight:700;
+  text-align:center;
+  border: 3px solid var(--c-sarf-border);
+  background: var(--c-sarf-bg);
+  color: var(--c-sarf-dark);
+  min-height: 52px;
+  display:flex; align-items:center; justify-content:center;
+}
+.feedback.success { background:#e8f5e9; color: var(--c-success); border-color: var(--c-success); }
+.feedback.error { background:#ffebee; color: var(--c-error); border-color: var(--c-error); }
+.feedback.warning { background:#fff8e1; color: var(--c-warning); border-color: var(--c-warning); }
+
+/* ===== زر العودة للأعلى ===== */
+.back-to-top {
+  position: fixed; bottom: 20px; left: 20px;
+  width: 56px; height: 56px;
+  border-radius:50%;
+  background: var(--c-sarf);
+  color:#fff; font-size: 26px; font-weight:900;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 0 var(--c-sarf-dark);
+  display:none; align-items:center; justify-content:center;
+  cursor:pointer; z-index: 200;
+  transition: transform .2s ease;
+}
+.back-to-top.show { display:flex; }
+.back-to-top:hover { transform: translateY(-3px); }
+.back-to-top:focus-visible { outline: 4px solid var(--c-sarf-border); outline-offset: 2px; }
+
+/* ===== التنقل بين الدروس ===== */
+.lesson-nav-bottom {
+  display:flex; justify-content:space-between; gap: var(--space-2);
+  flex-wrap:wrap;
+  margin-top: var(--space-4);
+}
+.lesson-nav-bottom .btn { flex:1 1 240px; }
+
+/* ===== التذييل ===== */
+.footer {
+  background: linear-gradient(145deg,#fff8e1,#ffe082);
+  border: 5px solid var(--c-sarf);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-2);
+  text-align:center;
+  box-shadow: 0 10px 0 var(--c-sarf);
+  margin-top: var(--space-4);
+}
+.footer-quote {
+  font-family: var(--font-quran);
+  font-size: clamp(16px,3.6vw,24px);
+  color: var(--c-sarf-dark);
+  display:inline-block;
+  padding: 10px 0;
+  border-top: 3px dashed var(--c-sarf-border);
+  border-bottom: 3px dashed var(--c-sarf-border);
+  margin-bottom: var(--space-3);
+}
+.footer-credit { margin-top: var(--space-2); color: rgba(78,52,46,0.75); font-size: clamp(12px,2.6vw,14px); }
+
+/* ===== إمكانية الوصول + تقليل الحركة ===== */
+.visually-hidden {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ===== استجابة ===== */
+@media (max-width: 768px) {
+  .topbar-inner { justify-content:center; }
+  .nav-inline { justify-content:center; }
+  .lesson-header { flex-direction:column; text-align:center; }
+  .lesson-title-area { text-align:center; }
+}
+@media (max-width: 480px) {
+  .options-grid { grid-template-columns: 1fr; }
+  .btn { width:100%; }
+  .lesson-nav-bottom .btn { flex-basis:100%; }
+}
+
+/* ===== الطباعة ===== */
+@media print {
+  .topbar, .back-to-top, .btn, .game-section { display:none !important; }
+  body { background:#fff; color:#000; }
+  .lesson-header, .tool-story-box, .rule-item, .positions-table, .example-card, .summary-card {
+    box-shadow:none; border-color:#333;
+  }
+}
+</style>
 </head>
 <body>
 
-<div class="sarf-bg"></div>
-<div class="sarf-pattern"></div>
-
-<div class="container">
-
-    <!-- ===== شريط التنقل ===== -->
-    <div class="lesson-nav">
-        <div class="nav-links">
-            <a href="index.html" class="nav-btn">
-                <span>🏰</span> الإمبراطورية
-            </a>
-            <a href="kingdom_sarf.html" class="nav-btn">
-                <span>⚙️</span> مملكة الصرف
-            </a>
-            <a href="sarf_اسم_الزمان_والمكان.html" class="nav-btn">
-                <span>⬅️</span> الدرس السابق
-            </a>
-        </div>
-        <a href="kingdom_sarf.html" class="imperial-btn">
-            <span>📚</span> العودة للدروس
-        </a>
+<!-- ===== شريط علوي ثابت ===== -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-emoji" aria-hidden="true">🔧</span>
+      <span>اسم الآلة — مملكة الصرف</span>
     </div>
+     <nav class="nav-inline" aria-label="التنقل بين الممالك">
+      <a href="../index.html" class="home-link">🏰 الإمبراطورية</a>
+      <a href="kingdom_nahw.html" class="active" aria-current="page">🏛️ النحو</a>
+      <a href="../sarf/kingdom_sarf.html">⚙️ الصرف</a>
+      <a href="../imla/kingdom_imla.html">✍️ الإملاء</a>
+      <a href="../balagha/kingdom_balagha.html">🌸 البلاغة</a>
+    </nav>
+    </nav>
+  </div>
+</header>
 
-    <!-- ===== رأس الدرس ===== -->
-    <div class="lesson-header">
-        <div class="lesson-icon">🔧⚙️</div>
-        <div class="lesson-title-area">
-            <span class="lesson-kingdom">⚙️ مملكة الصرف</span>
-            <h1 class="lesson-title">اسم الآلة</h1>
-            <div class="lesson-subtitle">الأداة - اسم مشتق يدل على الأداة التي يؤدى بها الفعل</div>
-        </div>
+<main class="container" id="main">
+
+  <!-- ===== رأس الدرس ===== -->
+  <section class="lesson-header" aria-labelledby="page-title">
+    <div class="lesson-icon" aria-hidden="true">🔧⚙️</div>
+    <div class="lesson-title-area">
+      <span class="lesson-kingdom">⚙️ مملكة الصرف</span>
+      <h1 class="lesson-title" id="page-title">اسم الآلة</h1>
+      <div class="lesson-subtitle">الأداة - اسم مشتق يدل على الأداة التي يُؤدَّى بها الفعل</div>
     </div>
+  </section>
 
-    <!-- ===== محتوى الدرس ===== -->
-    <div class="lesson-content">
+  <div class="lesson-content">
 
-        <!-- ===== قصة الأداة ===== -->
-        <div class="tool-story-card">
-            <div class="tool-crown">🔧🔧🔧</div>
-            <div class="tool-big">🔧🛠️</div>
-            <div class="tool-story">
-                في ورشة الصرف، هناك أدوات عديدة تستخدم لإنجاز الأعمال!
-                كل أداة لها اسم يدل عليها، هذا هو "اسم الآلة".
-            </div>
-            <div class="golden-rule">
-                <span style="color: #ffd700;">اسم الآلة:</span> اسم مشتق من الفعل للدلالة على الأداة التي يؤدى بها الفعل.<br>
-                <span style="color: #98fb98;">أوزانه القياسية:</span><br>
-                • مِفْعَالٌ (مِفْتَاحٌ، مِنْشَارٌ)<br>
-                • مِفْعَلٌ (مِقْلَمٌ، مِكْوَاةٌ)<br>
-                • مِفْعَلَةٌ (مِكْنَسَةٌ، مِقْلَعَةٌ)<br>
-                <span style="color: #98fb98;">أوزان سماعية:</span> فَعَّالَةٌ (ثَلَّاجَةٌ)، فَاعُولٌ (سَاطُورٌ)، فَعِيلَةٌ (سَفِينَةٌ).
-            </div>
+    <!-- ===== قصة الأداة + القاعدة الذهبية ===== -->
+    <section class="tool-story-box" aria-labelledby="story-title">
+      <div class="tool-emoji" aria-hidden="true">🔧🛠️</div>
+      <p class="tool-text">
+        في ورشة الصرف، هناك أدوات عديدة تستخدم لإنجاز الأعمال!<br>
+        كل أداة لها اسم يدل عليها، هذا هو "اسم الآلة".
+      </p>
+
+      <div class="golden-rule">
+        <h3 id="story-title">🌟 القاعدة الذهبية</h3>
+        <ul>
+          <li><strong>اسم الآلة:</strong> اسم مشتق من الفعل للدلالة على الأداة التي يُؤدَّى بها الفعل.</li>
+          <li class="qiassi"><strong>أوزانه القياسية:</strong> <span class="example">مِفْعَالٌ</span> (مِفْتَاحٌ، مِنْشَارٌ)</li>
+          <li class="qiassi"><strong>مِفْعَلٌ:</strong> (مِقْلَمٌ، مِبْرَدٌ)</li>
+          <li class="qiassi"><strong>مِفْعَلَةٌ:</strong> (مِكْنَسَةٌ، مِغْرَفَةٌ)</li>
+          <li class="samai"><strong>أوزان سماعية:</strong> <span class="example">فَعَّالَةٌ</span> (ثَلَّاجَةٌ)، <span class="example">فَاعُولٌ</span> (سَاطُورٌ)، <span class="example">فَعِيلَةٌ</span> (سَفِينَةٌ).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== الشرح المرئي ===== -->
+    <section aria-labelledby="visual-title">
+      <h2 class="section-title" id="visual-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-sarf); margin-bottom:var(--space-2)">⚖️ الأوزان القياسية لاسم الآلة</h2>
+      <div class="rule-visual">
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🔨</span>
+          <div class="rule-item-title">مِفْعَالٌ</div>
+          <div class="rule-item-desc">لآلة الفعل</div>
+          <span class="rule-item-example">مِفْتَاحٌ</span>
+          <span class="rule-item-verb">من: فَتَحَ</span>
         </div>
 
-        <!-- ===== شرح القاعدة ===== -->
-        <div class="rule-visual">
-            <div class="rule-item">
-                <div class="rule-icon">🔨</div>
-                <div class="rule-item-title">مِفْعَالٌ</div>
-                <div class="rule-item-desc">لآلة الفعل</div>
-                <div style="font-size: clamp(28px, 5vw, 40px); color: #ffd700; margin-top: 15px;">مِفْتَاحٌ</div>
-                <div style="font-size: clamp(18px, 3vw, 28px); color: #98fb98;">فَتَحَ</div>
-            </div>
-            <div class="arrow-icon">⬇️</div>
-            <div class="rule-item">
-                <div class="rule-icon">🔧</div>
-                <div class="rule-item-title">مِفْعَلٌ</div>
-                <div class="rule-item-desc">لآلة الفعل</div>
-                <div style="font-size: clamp(28px, 5vw, 40px); color: #ffd700; margin-top: 15px;">مِبْرَدٌ</div>
-                <div style="font-size: clamp(18px, 3vw, 28px); color: #98fb98;">بَرَدَ</div>
-            </div>
-            <div class="arrow-icon">⬇️</div>
-            <div class="rule-item">
-                <div class="rule-icon">🧹</div>
-                <div class="rule-item-title">مِفْعَلَةٌ</div>
-                <div class="rule-item-desc">لآلة الفعل</div>
-                <div style="font-size: clamp(28px, 5vw, 40px); color: #ffd700; margin-top: 15px;">مِكْنَسَةٌ</div>
-                <div style="font-size: clamp(18px, 3vw, 28px); color: #98fb98;">كَنَسَ</div>
-            </div>
+        <div class="rule-arrow" aria-hidden="true">⬇️</div>
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🔧</span>
+          <div class="rule-item-title">مِفْعَلٌ</div>
+          <div class="rule-item-desc">لآلة الفعل</div>
+          <span class="rule-item-example">مِبْرَدٌ</span>
+          <span class="rule-item-verb">من: بَرَدَ</span>
         </div>
 
-        <!-- ===== جدول اسم الآلة ===== -->
-        <div class="tool-table">
-            <div class="table-title">📋 أوزان اسم الآلة</div>
-            <div class="table-grid">
-                <div class="table-header">الوزن</div>
-                <div class="table-header">الفعل</div>
-                <div class="table-header">اسم الآلة</div>
-                
-                <div class="table-cell"><span class="table-highlight">مِفْعَالٌ</span></div>
-                <div class="table-cell">فَتَحَ</div>
-                <div class="table-cell">مِفْتَاحٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">مِفْعَالٌ</span></div>
-                <div class="table-cell">نَشَرَ</div>
-                <div class="table-cell">مِنْشَارٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">مِفْعَلٌ</span></div>
-                <div class="table-cell">بَرَدَ</div>
-                <div class="table-cell">مِبْرَدٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">مِفْعَلَةٌ</span></div>
-                <div class="table-cell">كَنَسَ</div>
-                <div class="table-cell">مِكْنَسَةٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">فَعَّالَةٌ</span></div>
-                <div class="table-cell">ثَلَجَ</div>
-                <div class="table-cell">ثَلَّاجَةٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">فَاعُولٌ</span></div>
-                <div class="table-cell">سَطَرَ</div>
-                <div class="table-cell">سَاطُورٌ</div>
-                
-                <div class="table-cell"><span class="table-highlight">فَعِيلَةٌ</span></div>
-                <div class="table-cell">سَفَنَ</div>
-                <div class="table-cell">سَفِينَةٌ</div>
-            </div>
+        <div class="rule-arrow" aria-hidden="true">⬇️</div>
+
+        <div class="rule-item">
+          <span class="rule-icon" aria-hidden="true">🧹</span>
+          <div class="rule-item-title">مِفْعَلَةٌ</div>
+          <div class="rule-item-desc">لآلة الفعل</div>
+          <span class="rule-item-example">مِكْنَسَةٌ</span>
+          <span class="rule-item-verb">من: كَنَسَ</span>
         </div>
 
-        <!-- ===== أمثلة تطبيقية ===== -->
-        <div class="examples-section">
-            <h2 class="section-title">
-                <span>✨</span> أمثلة تطبيقية
-            </h2>
-            
-            <div class="examples-grid">
-                <div class="example-card">
-                    <div class="example-sentence">فَتَحْتُ الْبَابَ بِالْمِفْتَاحِ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">بالمفتاح:</span> اسم آلة من (فتح) على وزن مِفْعَال<br>
-                        <span style="color: #98fb98;">✅ الأداة التي يُفتح بها</span>
-                    </div>
-                </div>
-                
-                <div class="example-card">
-                    <div class="example-sentence">نَشَرْتُ الْخَشَبَ بِالْمِنْشَارِ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">بالمنشار:</span> اسم آلة من (نشر) على وزن مِفْعَال<br>
-                        <span style="color: #98fb98;">✅ الأداة التي يُنشر بها</span>
-                    </div>
-                </div>
-                
-                <div class="example-card">
-                    <div class="example-sentence">كَنَسْتُ الْغُرْفَةَ بِالْمِكْنَسَةِ</div>
-                    <div class="example-analysis">
-                        <span class="example-highlight">بالمكنسة:</span> اسم آلة من (كنس) على وزن مِفْعَلَة<br>
-                        <span style="color: #98fb98;">✅ الأداة التي يُكنس بها</span>
-                    </div>
-                </div>
-            </div>
+      </div>
+    </section>
+
+    <!-- ===== جدول الأوزان ===== -->
+    <section class="positions-table" aria-labelledby="table-title">
+      <h2 class="table-title" id="table-title">📋 أوزان اسم الآلة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">الوزن</th>
+              <th scope="col">الفعل</th>
+              <th scope="col">اسم الآلة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="qiassi"><td class="weight"><strong>مِفْعَالٌ</strong></td><td class="arabic">فَتَحَ</td><td class="result">مِفْتَاحٌ</td></tr>
+            <tr class="qiassi"><td class="weight"><strong>مِفْعَالٌ</strong></td><td class="arabic">نَشَرَ</td><td class="result">مِنْشَارٌ</td></tr>
+            <tr class="qiassi"><td class="weight"><strong>مِفْعَلٌ</strong></td><td class="arabic">بَرَدَ</td><td class="result">مِبْرَدٌ</td></tr>
+            <tr class="qiassi"><td class="weight"><strong>مِفْعَلَةٌ</strong></td><td class="arabic">كَنَسَ</td><td class="result">مِكْنَسَةٌ</td></tr>
+            <tr class="samai"><td class="weight"><strong>فَعَّالَةٌ</strong></td><td class="arabic">ثَلَجَ</td><td class="result">ثَلَّاجَةٌ</td></tr>
+            <tr class="samai"><td class="weight"><strong>فَاعُولٌ</strong></td><td class="arabic">سَطَرَ</td><td class="result">سَاطُورٌ</td></tr>
+            <tr class="samai"><td class="weight"><strong>فَعِيلَةٌ</strong></td><td class="arabic">سَفَنَ</td><td class="result">سَفِينَةٌ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== الأمثلة التطبيقية ===== -->
+    <section aria-labelledby="examples-title">
+      <h2 class="section-title" id="examples-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-sarf); margin-bottom:var(--space-2)">✨ أمثلة تطبيقية</h2>
+      <div class="examples-grid">
+
+        <article class="example-card">
+          <div class="example-sentence">فَتَحْتُ الْبَابَ بِالْمِفْتَاحِ</div>
+          <div class="example-analysis">
+            <strong>بالمفتاح:</strong> اسم آلة من (فتح) على وزن مِفْعَال<br>
+            ✅ الأداة التي يُفتح بها
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-sentence">نَشَرْتُ الْخَشَبَ بِالْمِنْشَارِ</div>
+          <div class="example-analysis">
+            <strong>بالمنشار:</strong> اسم آلة من (نشر) على وزن مِفْعَال<br>
+            ✅ الأداة التي يُنشر بها
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-sentence">كَنَسْتُ الْغُرْفَةَ بِالْمِكْنَسَةِ</div>
+          <div class="example-analysis">
+            <strong>بالمكنسة:</strong> اسم آلة من (كنس) على وزن مِفْعَلَة<br>
+            ✅ الأداة التي يُكنس بها
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== اللعبة الأولى: صُغ اسم الآلة ===== -->
+    <section class="game-section" aria-labelledby="g1-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">🔧</span>
+        <h2 class="game-title-big" id="g1-title">اللعبة الأولى: صُغ اسم الآلة</h2>
+        <span class="game-header-emoji" aria-hidden="true">📝</span>
+      </div>
+      <div class="game-box">
+        <div class="game-prompt" id="formPrompt" aria-live="polite">فَتَحَ</div>
+        <p class="game-question">اختر اسم الآلة الصحيح</p>
+
+        <div class="options-grid" id="formOptions" role="group" aria-label="خيارات اسم الآلة"></div>
+
+        <div class="score-board">🏆 النقاط: <span id="formScoreValue">0</span></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-sarf" onclick="nextFormQuestion()">⬅️ السؤال التالي</button>
+          <button type="button" class="btn btn-primary" onclick="resetFormGame()">🔄 إعادة اللعبة</button>
         </div>
 
-        <!-- ===== جدول ملخص القواعد ===== -->
-        <div class="summary-table">
-            <div class="summary-title">📋 ملخص اسم الآلة</div>
-            <div class="summary-grid">
-                <div class="table-cell">تعريفه: اسم يدل على الأداة التي يؤدى بها الفعل</div>
-                <div class="table-cell">مِفْعَالٌ: مِفْتَاحٌ - مِنْشَارٌ</div>
-                <div class="table-cell">مِفْعَلٌ: مِبْرَدٌ - مِقْلَمٌ</div>
-                <div class="table-cell">مِفْعَلَةٌ: مِكْنَسَةٌ - مِلْعَبَةٌ</div>
-                <div class="table-cell">فَعَّالَةٌ: ثَلَّاجَةٌ - غَسَّالَةٌ</div>
-                <div class="table-cell">فَاعُولٌ/فَعِيلَةٌ: سَاطُورٌ - سَفِينَةٌ</div>
-            </div>
+        <div class="feedback" id="formFeedback" role="status" aria-live="polite">🔧 اختر اسم الآلة الصحيح</div>
+      </div>
+    </section>
+
+    <!-- ===== اللعبة الثانية: زِن اسم الآلة ===== -->
+    <section class="game-section" aria-labelledby="g2-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">⚖️</span>
+        <h2 class="game-title-big" id="g2-title">اللعبة الثانية: زِن اسم الآلة</h2>
+        <span class="game-header-emoji" aria-hidden="true">📏</span>
+      </div>
+      <div class="game-box">
+        <div class="game-prompt" id="weightPrompt" aria-live="polite">مِفْتَاحٌ</div>
+        <p class="game-question">ما وزن اسم الآلة على الميزان الصرفي؟</p>
+
+        <div class="options-grid" id="weightOptions" role="group" aria-label="خيارات وزن اسم الآلة"></div>
+
+        <div class="score-board">🏆 النقاط: <span id="weightScoreValue">0</span></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-sarf" onclick="nextWeightQuestion()">⬅️ السؤال التالي</button>
+          <button type="button" class="btn btn-primary" onclick="resetWeightGame()">🔄 إعادة اللعبة</button>
         </div>
 
-        <!-- ===== التنقل بين الدروس ===== -->
-        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px; margin: 50px 0 20px;">
-            <a href="sarf_اسم_الزمان_والمكان.html" class="prev-next-btn">
-                <span>⬅️</span> الدرس السابق
-            </a>
-            <a href="sarf_صيغ_المبالغة.html" class="prev-next-btn">
-                الدرس التالي <span>➡️</span>
-            </a>
+        <div class="feedback" id="weightFeedback" role="status" aria-live="polite">⚖️ اختر الوزن الصحيح</div>
+      </div>
+    </section>
+
+    <!-- ===== اللعبة الثالثة: صنّف الوزن ===== -->
+    <section class="game-section" aria-labelledby="g3-title">
+      <div class="game-header">
+        <span class="game-header-emoji" aria-hidden="true">🔍</span>
+        <h2 class="game-title-big" id="g3-title">اللعبة الثالثة: صنّف الوزن</h2>
+        <span class="game-header-emoji" aria-hidden="true">🏷️</span>
+      </div>
+      <div class="game-box">
+        <div class="game-prompt" id="classifyPrompt" aria-live="polite">مِفْتَاحٌ</div>
+        <p class="game-question">هل وزن اسم الآلة قياسي أم سماعي؟</p>
+
+        <div class="options-grid" id="classifyOptions" role="group" aria-label="خيارات تصنيف الوزن"></div>
+
+        <div class="score-board">🏆 النقاط: <span id="classifyScoreValue">0</span></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-sarf" onclick="nextClassifyQuestion()">⬅️ السؤال التالي</button>
+          <button type="button" class="btn btn-primary" onclick="resetClassifyGame()">🔄 إعادة اللعبة</button>
         </div>
 
-    </div>
+        <div class="feedback" id="classifyFeedback" role="status" aria-live="polite">🔍 هل الوزن قياسي أم سماعي؟</div>
+      </div>
+    </section>
 
-    <!-- ===== تذييل الصفحة ===== -->
-    <div class="lesson-footer">
-        <div class="footer-quote">
-            "وَعَلَّمْنَاهُ صَنْعَةَ لَبُوسٍ لَّكُمْ لِتُحْصِنَكُم مِّن بَأْسِكُمْ"
+    <!-- ===== ملخص القواعد ===== -->
+    <section aria-labelledby="summary-title">
+      <h2 class="section-title" id="summary-title" style="text-align:center; font-size:clamp(20px,4.5vw,30px); font-weight:900; color:var(--c-sarf); margin-bottom:var(--space-2)">📋 ملخص اسم الآلة</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-rule">١. تعريفه</div>
+          <div class="summary-example">مِفْتَاحٌ</div>
+          <div class="summary-desc">اسم يدل على الأداة التي يُؤدَّى بها الفعل</div>
         </div>
-        <a href="kingdom_sarf.html" class="back-link">
-            <span>⚙️</span> العودة إلى مملكة الصرف
-        </a>
-        <div style="margin-top: 30px; color: #98fb98; font-size: clamp(16px, 3vw, 28px);">
-            درس اسم الآلة | إعداد الإمبراطورية العربية العظيمة
+        <div class="summary-card">
+          <div class="summary-rule">٢. مِفْعَالٌ</div>
+          <div class="summary-example">مِفْتَاحٌ - مِنْشَارٌ</div>
+          <div class="summary-desc">وزن قياسي</div>
         </div>
-    </div>
+        <div class="summary-card">
+          <div class="summary-rule">٣. مِفْعَلٌ</div>
+          <div class="summary-example">مِبْرَدٌ - مِقْلَمٌ</div>
+          <div class="summary-desc">وزن قياسي</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٤. مِفْعَلَةٌ</div>
+          <div class="summary-example">مِكْنَسَةٌ - مِغْرَفَةٌ</div>
+          <div class="summary-desc">وزن قياسي</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٥. فَعَّالَةٌ</div>
+          <div class="summary-example">ثَلَّاجَةٌ - غَسَّالَةٌ</div>
+          <div class="summary-desc">وزن سماعي</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-rule">٦. فَاعُولٌ / فَعِيلَةٌ</div>
+          <div class="summary-example">سَاطُورٌ - سَفِينَةٌ</div>
+          <div class="summary-desc">وزن سماعي</div>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <!-- ===== التنقل بين الدروس ===== -->
+    <nav class="lesson-nav-bottom" aria-label="التنقل بين الدروس">
+      <a href="sarf_اسم_الزمان_والمكان.html" class="btn btn-sarf">⬅️ الدرس السابق: اسم الزمان والمكان</a>
+      <a href="sarf_صيغ_المبالغة.html" class="btn btn-primary">الدرس التالي: صيغ المبالغة ➡️</a>
+    </nav>
+
+  </div>
+
+  <!-- ===== التذييل ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-quote">"وَعَلَّمْنَاهُ صَنْعَةَ لَبُوسٍ لَّكُمْ لِتُحْصِنَكُم مِّن بَأْسِكُمْ"</div>
+    <a href="kingdom_sarf.html" class="btn btn-sarf">⚙️ العودة إلى مملكة الصرف</a>
+    <div class="footer-credit">درس اسم الآلة | إعداد الإمبراطورية العربية العظيمة</div>
+  </footer>
+
+</main>
+
+<!-- زر العودة للأعلى -->
+<button class="back-to-top" id="backToTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
+
+<script>
+/* =====================================================================
+   ==== بيانات الألعاب الثلاث (جديدة — لتعزيز التفاعل في الدرس) ====
+   ===================================================================== */
+
+/* --- اللعبة الأولى: صياغة اسم الآلة من الفعل --- */
+const formQuestions = [
+  { verb:'فَتَحَ', correct:'مِفْتَاحٌ', options:['مِفْتَاحٌ','فَاتِحٌ','مَفْتُوحٌ','فَتْحٌ'] },
+  { verb:'نَشَرَ', correct:'مِنْشَارٌ', options:['مِنْشَارٌ','نَاشِرٌ','مَنْشُورٌ','نَشْرٌ'] },
+  { verb:'بَرَدَ', correct:'مِبْرَدٌ', options:['مِبْرَدٌ','بَارِدٌ','مَبْرُودٌ','بَرْدٌ'] },
+  { verb:'كَنَسَ', correct:'مِكْنَسَةٌ', options:['مِكْنَسَةٌ','كَانِسٌ','مَكْنُوسٌ','كَنْسٌ'] },
+  { verb:'ثَلَجَ', correct:'ثَلَّاجَةٌ', options:['ثَلَّاجَةٌ','ثَالِجٌ','مَثْلُوجٌ','ثَلْجٌ'] }
+];
+let currentFormIndex = 0;
+let formScore = 0;
+
+/* --- اللعبة الثانية: وزن اسم الآلة --- */
+const weightQuestions = [
+  { word:'مِفْتَاحٌ', correct:'مِفْعَالٌ', options:['مِفْعَالٌ','مِفْعَلٌ','مِفْعَلَةٌ','فَعَّالَةٌ'] },
+  { word:'مِبْرَدٌ', correct:'مِفْعَلٌ', options:['مِفْعَالٌ','مِفْعَلٌ','مِفْعَلَةٌ','فَعَّالَةٌ'] },
+  { word:'مِكْنَسَةٌ', correct:'مِفْعَلَةٌ', options:['مِفْعَالٌ','مِفْعَلٌ','مِفْعَلَةٌ','فَعَّالَةٌ'] },
+  { word:'ثَلَّاجَةٌ', correct:'فَعَّالَةٌ', options:['مِفْعَالٌ','مِفْعَلٌ','مِفْعَلَةٌ','فَعَّالَةٌ'] },
+  { word:'سَاطُورٌ', correct:'فَاعُولٌ', options:['مِفْعَالٌ','فَاعُولٌ','فَعَّالَةٌ','فَعِيلَةٌ'] }
+];
+let currentWeightIndex = 0;
+let weightScore = 0;
+
+/* --- اللعبة الثالثة: تصنيف الوزن (قياسي / سماعي) --- */
+const classifyQuestions = [
+  { word:'مِفْتَاحٌ', correct:'قياسي', options:['قياسي','سماعي'] },
+  { word:'مِبْرَدٌ', correct:'قياسي', options:['قياسي','سماعي'] },
+  { word:'مِكْنَسَةٌ', correct:'قياسي', options:['قياسي','سماعي'] },
+  { word:'ثَلَّاجَةٌ', correct:'سماعي', options:['قياسي','سماعي'] },
+  { word:'سَاطُورٌ', correct:'سماعي', options:['قياسي','سماعي'] }
+];
+let currentClassifyIndex = 0;
+let classifyScore = 0;
+
+/* =====================================================================
+   ==== اللعبة الأولى — المنطق ====
+   ===================================================================== */
+function loadFormQuestion(index) {
+  const q = formQuestions[index];
+  document.getElementById('formPrompt').textContent = q.verb;
+
+  const container = document.getElementById('formOptions');
+  container.innerHTML = '';
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectFormOption(btn, opt, q.correct));
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('formFeedback');
+  fb.textContent = '🔧 اختر اسم الآلة الصحيح';
+  fb.className = 'feedback';
+}
+function selectFormOption(btn, selected, correct) {
+  const all = document.querySelectorAll('#formOptions .option-btn');
+  all.forEach(b => b.disabled = true);
+  btn.classList.add(selected === correct ? 'correct' : 'wrong');
+
+  const fb = document.getElementById('formFeedback');
+  if (selected === correct) {
+    formScore += 10;
+    document.getElementById('formScoreValue').textContent = formScore;
+    fb.textContent = `✅ أحسنت! اسم الآلة الصحيح هو "${correct}"`;
+    fb.className = 'feedback success';
+  } else {
+    fb.textContent = `❌ خطأ! اسم الآلة الصحيح هو "${correct}"`;
+    fb.className = 'feedback error';
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+  }
+}
+function nextFormQuestion() {
+  currentFormIndex = (currentFormIndex + 1) % formQuestions.length;
+  loadFormQuestion(currentFormIndex);
+}
+function resetFormGame() {
+  currentFormIndex = 0; formScore = 0;
+  document.getElementById('formScoreValue').textContent = '0';
+  loadFormQuestion(0);
+}
+
+/* =====================================================================
+   ==== اللعبة الثانية — المنطق ====
+   ===================================================================== */
+function loadWeightQuestion(index) {
+  const q = weightQuestions[index];
+  document.getElementById('weightPrompt').textContent = q.word;
+
+  const container = document.getElementById('weightOptions');
+  container.innerHTML = '';
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectWeightOption(btn, opt, q.correct));
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('weightFeedback');
+  fb.textContent = '⚖️ اختر الوزن الصحيح';
+  fb.className = 'feedback';
+}
+function selectWeightOption(btn, selected, correct) {
+  const all = document.querySelectorAll('#weightOptions .option-btn');
+  all.forEach(b => b.disabled = true);
+  btn.classList.add(selected === correct ? 'correct' : 'wrong');
+
+  const fb = document.getElementById('weightFeedback');
+  if (selected === correct) {
+    weightScore += 10;
+    document.getElementById('weightScoreValue').textContent = weightScore;
+    fb.textContent = `✅ أحسنت! الوزن الصحيح هو "${correct}"`;
+    fb.className = 'feedback success';
+  } else {
+    fb.textContent = `❌ خطأ! الوزن الصحيح هو "${correct}"`;
+    fb.className = 'feedback error';
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+  }
+}
+function nextWeightQuestion() {
+  currentWeightIndex = (currentWeightIndex + 1) % weightQuestions.length;
+  loadWeightQuestion(currentWeightIndex);
+}
+function resetWeightGame() {
+  currentWeightIndex = 0; weightScore = 0;
+  document.getElementById('weightScoreValue').textContent = '0';
+  loadWeightQuestion(0);
+}
+
+/* =====================================================================
+   ==== اللعبة الثالثة — المنطق ====
+   ===================================================================== */
+function loadClassifyQuestion(index) {
+  const q = classifyQuestions[index];
+  document.getElementById('classifyPrompt').textContent = q.word;
+
+  const container = document.getElementById('classifyOptions');
+  container.innerHTML = '';
+  const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+  shuffled.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => selectClassifyOption(btn, opt, q.correct));
+    container.appendChild(btn);
+  });
+
+  const fb = document.getElementById('classifyFeedback');
+  fb.textContent = '🔍 هل الوزن قياسي أم سماعي؟';
+  fb.className = 'feedback';
+}
+function selectClassifyOption(btn, selected, correct) {
+  const all = document.querySelectorAll('#classifyOptions .option-btn');
+  all.forEach(b => b.disabled = true);
+  btn.classList.add(selected === correct ? 'correct' : 'wrong');
+
+  const fb = document.getElementById('classifyFeedback');
+  if (selected === correct) {
+    classifyScore += 10;
+    document.getElementById('classifyScoreValue').textContent = classifyScore;
+    fb.textContent = `✅ أحسنت! الوزن ${correct}`;
+    fb.className = 'feedback success';
+  } else {
+    fb.textContent = `❌ خطأ! الوزن ${correct}`;
+    fb.className = 'feedback error';
+    all.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+  }
+}
+function nextClassifyQuestion() {
+  currentClassifyIndex = (currentClassifyIndex + 1) % classifyQuestions.length;
+  loadClassifyQuestion(currentClassifyIndex);
+}
+function resetClassifyGame() {
+  currentClassifyIndex = 0; classifyScore = 0;
+  document.getElementById('classifyScoreValue').textContent = '0';
+  loadClassifyQuestion(0);
+}
+
+/* =====================================================================
+   ==== العودة إلى الأعلى (التحكم الصريح — Bastien: E) ====
+   ===================================================================== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  backBtn.classList.toggle('show', window.scrollY > 400);
+});
+backBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+/* =====================================================================
+   ==== فحص الروابط (إدارة الأخطاء — Bastien: F + تشخيص الأخطاء — Nielsen #9) ====
+   ===================================================================== */
+document.querySelectorAll('a[href]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href');
+    if (href && href.endsWith('.html')) {
+      fetch(href, { method:'HEAD' })
+        .then(res => {
+          if (!res.ok) {
+            e.preventDefault();
+            showErrorToast(`الصفحة "${link.textContent.trim()}" غير متوفرة حالياً. الرجاء المحاولة لاحقاً.`);
+          }
+        })
+        .catch(() => { /* في حال file:// نسمح بالانتقال */ });
+    }
+  });
+});
+
+function showErrorToast(message) {
+  const toast = document.createElement('div');
+  toast.setAttribute('role','alert');
+  toast.setAttribute('aria-live','assertive');
+  toast.textContent = '⚠️ ' + message;
+  Object.assign(toast.style, {
+    position:'fixed', bottom:'90px', left:'50%', transform:'translateX(-50%)',
+    background:'#c62828', color:'#fff', padding:'14px 24px',
+    borderRadius:'16px', fontWeight:'700', fontSize:'15px',
+    boxShadow:'0 6px 20px rgba(0,0,0,0.3)', zIndex:'999',
+    maxWidth:'90vw', textAlign:'center'
+  });
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 4000);
+}
+
+/* =====================================================================
+   ==== تهيئة الصفحة ====
+   ===================================================================== */
+window.addEventListener('DOMContentLoaded', () => {
+  loadFormQuestion(0);
+  loadWeightQuestion(0);
+  loadClassifyQuestion(0);
+});
+</script>
 
 </body>
 </html>
