@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self';">
+
+<title>La Cité des Classes Grammaticales — Voyage interactif</title>
+<meta name="description" content="Un voyage interactif à travers les huit classes grammaticales du français : noms, verbes, adjectifs, adverbes, pronoms, déterminants, prépositions et conjonctions. Avec audio, quiz et progression sauvegardée.">
+<meta name="theme-color" content="#4a6fa5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a2332" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="La Cité des Classes Grammaticales">
+<meta property="og:description" content="Apprendre les classes grammaticales françaises de manière ludique">
+<meta property="og:type" content="website">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234a6fa5'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white' font-family='Georgia' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   1) Design Tokens — Light + Dark
+   ============================================================ */
+:root{
+  --primary:#4a6fa5;
+  --primary-d:#3a5a80;
+  --primary-l:#e8eef7;
+  --secondary:#ff7e5f;
+  --light:#f8f9fa;
+  --dark:#343a40;
+  --ink:#2f3437;
+  --muted:#5a6470;
+  --surface:#ffffff;
+  --surface-2:#f8f9fa;
+  --surface-3:#f0f5f0;
+  --border:#d7dde3;
+  --bg:#f0f2f5;
+
+  --noun:#6a4c93;
+  --verb:#28a745;
+  --adjective:#fd7e14;
+  --adverb:#17a2b8;
+  --pronoun:#b8860b;
+  --preposition:#6f42c1;
+  --conjunction:#c2185b;
+  --determiner:#0f8a6e;
+
+  --noun-bg:#f0e6ff;   --noun-bg-2:#e6d9ff;
+  --verb-bg:#e6ffed;   --verb-bg-2:#d4f8de;
+  --adjective-bg:#fff0e6; --adjective-bg-2:#ffe3d1;
+  --adverb-bg:#e6f9ff;  --adverb-bg-2:#d1f1fa;
+  --pronoun-bg:#fff8e1; --pronoun-bg-2:#fff0c2;
+  --preposition-bg:#f0e6ff; --preposition-bg-2:#e4d4ff;
+  --conjunction-bg:#ffe6f0; --conjunction-bg-2:#ffd0e0;
+  --determiner-bg:#e6fff5; --determiner-bg-2:#ccf5e6;
+
+  --radius-s:6px;
+  --radius-m:10px;
+  --radius-l:16px;
+  --radius-xl:22px;
+
+  --shadow-1:0 4px 10px rgba(0,0,0,.08);
+  --shadow-2:0 10px 24px rgba(0,0,0,.14);
+  --shadow-3:0 18px 40px rgba(0,0,0,.18);
+
+  --space-1:8px;  --space-2:16px; --space-3:24px;
+  --space-4:32px; --space-5:48px;
+
+  --fs-h1:clamp(1.6rem, 4.5vw, 2.4rem);
+  --fs-h2:clamp(1.3rem, 3vw, 1.7rem);
+  --fs-h3:clamp(1.1rem, 2.4vw, 1.3rem);
+  --fs-body:clamp(1rem, 1.4vw, 1.08rem);
+
+  --motion:200ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --light:#1a2332;
+    --dark:#e6edf5;
+    --ink:#e6edf5;
+    --muted:#a8b4c4;
+    --surface:#1f2a3a;
+    --surface-2:#253244;
+    --surface-3:#2a3a4f;
+    --border:#3a4a60;
+    --bg:#141c28;
+    --primary-l:#2a3a4f;
+
+    --noun-bg:#2a1f3d;   --noun-bg-2:#362a4d;
+    --verb-bg:#1a3325;   --verb-bg-2:#224432;
+    --adjective-bg:#3d2a1a; --adjective-bg-2:#4d3622;
+    --adverb-bg:#1a333d;  --adverb-bg-2:#224452;
+    --pronoun-bg:#3d3520; --pronoun-bg-2:#4d4428;
+    --preposition-bg:#2a1f3d; --preposition-bg-2:#362a4d;
+    --conjunction-bg:#3d1f2e; --conjunction-bg-2:#4d2a3c;
+    --determiner-bg:#1a332d; --determiner-bg-2:#22443b;
+
+    --shadow-1:0 4px 10px rgba(0,0,0,.3);
+    --shadow-2:0 10px 24px rgba(0,0,0,.4);
+    --shadow-3:0 18px 40px rgba(0,0,0,.5);
+  }
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+  min-height:100vh;
+}
+
+/* ============================================================
+   2) Accessibilité
+   ============================================================ */
+.skip-link{
+  position:absolute; inset-inline-start:50%;
+  transform:translate(-50%,-150%);
+  background:var(--dark); color:var(--bg);
+  padding:10px 20px; border-radius:0 0 var(--radius-s) var(--radius-s);
+  z-index:1000; font-weight:700; text-decoration:none;
+  transition:transform var(--motion) var(--ease);
+}
+.skip-link:focus{transform:translate(-50%,0)}
+:focus-visible{outline:4px solid var(--primary); outline-offset:3px; border-radius:var(--radius-s)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+
+/* ============================================================
+   3) Conteneur
+   ============================================================ */
+.story-container{
+  max-width:920px;
+  margin-inline:auto;
+  padding:clamp(12px,2.5vw,20px);
+  background:var(--surface);
+  border-radius:var(--radius-xl);
+  box-shadow:var(--shadow-1);
+  margin-block:16px;
+}
+
+header{
+  text-align:center;
+  padding:clamp(20px,4vw,32px) 16px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-d));
+  color:#fff;
+  border-radius:var(--radius-l);
+  margin-bottom:var(--space-3);
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 20% 10%, rgba(255,255,255,.25), transparent 60%);
+  pointer-events:none;
+}
+header > *{position:relative; z-index:1}
+
+h1{
+  font-size:var(--fs-h1);
+  line-height:1.25;
+  text-shadow:2px 2px 4px rgba(0,0,0,.25);
+  display:flex; align-items:center; justify-content:center; gap:12px;
+}
+h1 .title-icon{width:42px; height:42px; flex-shrink:0}
+.subtitle{margin-top:10px; opacity:.95; font-size:var(--fs-body)}
+
+/* ============================================================
+   4) Boutons
+   ============================================================ */
+.chapter-btn{
+  padding:10px 16px;
+  background:var(--secondary);
+  color:#fff;
+  border:none;
+  border-radius:var(--radius-s);
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform var(--motion) var(--ease),
+             box-shadow var(--motion) var(--ease),
+             filter var(--motion) var(--ease);
+}
+.chapter-btn:hover{transform:translateY(-2px); box-shadow:var(--shadow-1)}
+.chapter-btn:active{transform:translateY(0) scale(.98)}
+.chapter-btn:focus-visible{box-shadow:var(--shadow-2)}
+.chapter-btn[disabled]{opacity:.55; cursor:not-allowed; transform:none}
+.chapter-btn svg{width:18px; height:18px; flex-shrink:0}
+
+.noun-btn       {background:var(--noun)}
+.verb-btn       {background:var(--verb)}
+.adjective-btn  {background:var(--adjective)}
+.adverb-btn     {background:var(--adverb)}
+.pronoun-btn    {background:var(--pronoun)}
+.preposition-btn{background:var(--preposition)}
+.conjunction-btn{background:var(--conjunction)}
+.determiner-btn {background:var(--determiner)}
+
+/* ============================================================
+   5) Barre de progression globale
+   ============================================================ */
+.progress-wrap{margin-block:var(--space-2)}
+.progress-bar{
+  height:14px;
+  background:var(--border);
+  border-radius:7px;
+  overflow:hidden;
+}
+.progress{
+  height:100%;
+  background:linear-gradient(90deg,var(--secondary),var(--primary));
+  width:0%;
+  transition:width 400ms var(--ease);
+  border-radius:7px;
+}
+.progress-label{
+  font-size:.92rem;
+  color:var(--muted);
+  margin-top:8px;
+  text-align:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.progress-label .btn-mini{
+  padding:5px 12px;
+  font-size:.85rem;
+  background:var(--surface-2);
+  color:var(--ink);
+  border:1px solid var(--border);
+  border-radius:var(--radius-s);
+  cursor:pointer;
+  font-weight:600;
+  transition:background var(--motion) var(--ease);
+}
+.progress-label .btn-mini:hover{background:var(--primary-l)}
+.progress-label .btn-mini:focus-visible{outline:3px solid var(--primary); outline-offset:2px}
+
+/* ============================================================
+   6) Grille des chapitres (vue d'ensemble)
+   ============================================================ */
+.chapters-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap:12px;
+  margin-block:var(--space-3);
+}
+.chapter-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-m);
+  cursor:pointer;
+  font:inherit;
+  text-align:start;
+  color:var(--ink);
+  transition:transform var(--motion) var(--ease),
+             box-shadow var(--motion) var(--ease),
+             border-color var(--motion) var(--ease);
+}
+.chapter-card:hover{transform:translateY(-2px); box-shadow:var(--shadow-1); border-color:var(--primary)}
+.chapter-card:focus-visible{outline:3px solid var(--primary); outline-offset:2px}
+.chapter-card[aria-current="true"]{
+  border-color:var(--primary);
+  box-shadow:0 0 0 2px var(--primary), var(--shadow-1);
+}
+.chapter-card[data-done="true"]{background:var(--primary-l)}
+.chapter-card[data-done="true"]::after{
+  content:"✓";
+  position:absolute; top:6px; inset-inline-end:8px;
+  width:20px; height:20px;
+  background:var(--verb); color:#fff;
+  border-radius:50%;
+  font-size:12px; font-weight:700;
+  display:flex; align-items:center; justify-content:center;
+}
+.chapter-card .card-icon{
+  width:36px; height:36px; flex-shrink:0;
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+.chapter-card .card-icon svg{width:22px; height:22px}
+.chapter-card .card-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.chapter-card .card-title{font-weight:700; font-size:.95rem; line-height:1.3}
+.chapter-card .card-sub{font-size:.8rem; color:var(--muted)}
+
+.chapter-card[data-class="noun"] .card-icon{background:var(--noun-bg); border-color:var(--noun)}
+.chapter-card[data-class="verb"] .card-icon{background:var(--verb-bg); border-color:var(--verb)}
+.chapter-card[data-class="adjective"] .card-icon{background:var(--adjective-bg); border-color:var(--adjective)}
+.chapter-card[data-class="adverb"] .card-icon{background:var(--adverb-bg); border-color:var(--adverb)}
+.chapter-card[data-class="pronoun"] .card-icon{background:var(--pronoun-bg); border-color:var(--pronoun)}
+.chapter-card[data-class="preposition"] .card-icon{background:var(--preposition-bg); border-color:var(--preposition)}
+.chapter-card[data-class="conjunction"] .card-icon{background:var(--conjunction-bg); border-color:var(--conjunction)}
+.chapter-card[data-class="determiner"] .card-icon{background:var(--determiner-bg); border-color:var(--determiner)}
+
+/* ============================================================
+   7) Contenu de l'histoire
+   ============================================================ */
+.story-content{
+  padding:clamp(16px,3vw,26px);
+  min-height:300px;
+  background:var(--surface-2);
+  border-radius:var(--radius-l);
+  border-inline-start:5px solid var(--secondary);
+  margin-bottom:var(--space-3);
+  content-visibility:auto;
+  contain-intrinsic-size:auto 400px;
+}
+.story-content h2{
+  font-size:var(--fs-h2);
+  color:var(--primary);
+  margin-bottom:var(--space-2);
+  display:flex; align-items:center; gap:10px;
+}
+.story-content h2 .chapter-emoji{
+  width:36px; height:36px; flex-shrink:0;
+}
+.story-content h3{font-size:var(--fs-h3); margin-bottom:10px}
+.story-content p{margin-bottom:12px}
+.story-content ul{margin:8px 0 12px 22px}
+.story-content li{margin-bottom:4px}
+.story-content em{font-style:italic; color:var(--muted)}
+
+/* Personnage */
+.character{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:20px 0;
+  padding:16px;
+  background:var(--primary-l);
+  border-radius:var(--radius-m);
+  border:1px solid var(--border);
+}
+.character-avatar{
+  width:84px; height:84px;
+  border-radius:50%;
+  flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  border:3px solid var(--primary);
+  background:var(--surface);
+}
+.character-avatar svg{width:100%; height:100%}
+.character h3{color:var(--primary); margin-bottom:4px}
+.character p{margin:0}
+
+/* Encadrés grammaticaux */
+.grammar-tip{
+  padding:16px 18px;
+  border-radius:var(--radius-m);
+  margin:20px 0;
+  border-inline-start:5px solid var(--primary);
+  background:var(--primary-l);
+  position:relative;
+}
+.grammar-tip h3{margin-bottom:8px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.grammar-tip h3 .speak-btn{margin-inline-start:auto}
+
+/* Bouton "Écouter" */
+.speak-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px; height:34px;
+  background:var(--surface);
+  color:var(--primary);
+  border:1px solid var(--border);
+  border-radius:50%;
+  cursor:pointer;
+  transition:transform var(--motion) var(--ease),
+             background var(--motion) var(--ease),
+             color var(--motion) var(--ease);
+  flex-shrink:0;
+}
+.speak-btn:hover{background:var(--primary); color:#fff; transform:scale(1.08)}
+.speak-btn:focus-visible{outline:3px solid var(--primary); outline-offset:2px}
+.speak-btn svg{width:18px; height:18px}
+.speak-btn.is-speaking{background:var(--secondary); color:#fff; animation:pulse-speak 1s infinite}
+@keyframes pulse-speak{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,126,95,.5)}
+  50%{box-shadow:0 0 0 8px rgba(255,126,95,0)}
+}
+
+/* Résumé */
+.class-summary{
+  margin:24px 0;
+  padding:18px;
+  border-radius:var(--radius-m);
+  background:var(--surface);
+  border:1px solid var(--border);
+}
+.class-summary h3{
+  border-bottom:2px solid var(--primary);
+  padding-bottom:4px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.class-summary p{margin-bottom:6px}
+.class-summary ul{margin-top:6px}
+.class-summary strong{color:var(--primary-d)}
+
+/* Tableau comparatif */
+.compare-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+  font-size:.95rem;
+  background:var(--surface);
+  border-radius:var(--radius-m);
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+.compare-table th,
+.compare-table td{
+  padding:10px 12px;
+  text-align:start;
+  border-bottom:1px solid var(--border);
+}
+.compare-table thead th{
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+}
+.compare-table tbody tr:last-child td{border-bottom:none}
+.compare-table tbody tr:nth-child(even){background:var(--surface-2)}
+
+/* Astuce "Mémo" */
+.memo-box{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:14px 16px;
+  background:linear-gradient(135deg,#fff8e1,#ffe9b8);
+  border:2px dashed #d4a017;
+  border-radius:var(--radius-m);
+  margin:16px 0;
+  color:#5a4500;
+}
+@media (prefers-color-scheme: dark){
+  .memo-box{background:linear-gradient(135deg,#3d3520,#4d4428); color:#fff3c4; border-color:#b8860b}
+}
+.memo-box .memo-icon{
+  width:32px; height:32px; flex-shrink:0;
+  color:#d4a017;
+}
+.memo-box strong{display:block; margin-bottom:4px}
+
+/* Couleurs des tips */
+.noun-tip       {background:var(--noun-bg); border-color:var(--noun)}
+.noun-tip h3    {color:var(--noun)}
+.verb-tip       {background:var(--verb-bg); border-color:var(--verb)}
+.verb-tip h3    {color:var(--verb)}
+.adjective-tip  {background:var(--adjective-bg); border-color:var(--adjective)}
+.adjective-tip h3{color:var(--adjective)}
+.adverb-tip     {background:var(--adverb-bg); border-color:var(--adverb)}
+.adverb-tip h3  {color:var(--adverb)}
+.pronoun-tip    {background:var(--pronoun-bg); border-color:var(--pronoun)}
+.pronoun-tip h3 {color:var(--pronoun)}
+.preposition-tip{background:var(--preposition-bg); border-color:var(--preposition)}
+.preposition-tip h3{color:var(--preposition)}
+.conjunction-tip{background:var(--conjunction-bg); border-color:var(--conjunction)}
+.conjunction-tip h3{color:var(--conjunction)}
+.determiner-tip {background:var(--determiner-bg); border-color:var(--determiner)}
+.determiner-tip h3{color:var(--determiner)}
+
+.noun-summary h3        {border-color:var(--noun)}
+.verb-summary h3        {border-color:var(--verb)}
+.adjective-summary h3   {border-color:var(--adjective)}
+.adverb-summary h3      {border-color:var(--adverb)}
+.pronoun-summary h3     {border-color:var(--pronoun)}
+.preposition-summary h3 {border-color:var(--preposition)}
+.conjunction-summary h3 {border-color:var(--conjunction)}
+.determiner-summary h3  {border-color:var(--determiner)}
+
+/* ============================================================
+   8) Quiz
+   ============================================================ */
+.interactive-quiz{
+  background:var(--surface-3);
+  padding:clamp(16px,3vw,26px);
+  border-radius:var(--radius-l);
+  margin-block:var(--space-3);
+  border:1px solid var(--border);
+}
+.interactive-quiz h3{
+  font-size:var(--fs-h3);
+  margin-bottom:var(--space-2);
+  color:var(--primary);
+  display:flex; align-items:center; gap:8px;
+}
+
+.quiz-question{
+  border:1px solid var(--border);
+  border-radius:var(--radius-m);
+  padding:14px 16px;
+  margin-bottom:14px;
+  background:var(--surface);
+}
+.quiz-question legend{
+  font-weight:700;
+  padding-inline:6px;
+  color:var(--ink);
+}
+.quiz-option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:6px 0;
+  padding:10px 12px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-s);
+  cursor:pointer;
+  transition:background var(--motion) var(--ease),
+             border-color var(--motion) var(--ease);
+}
+.quiz-option:hover{background:var(--primary-l); border-color:var(--primary)}
+.quiz-option input[type="radio"]{
+  accent-color:var(--primary);
+  width:18px; height:18px;
+  flex-shrink:0;
+}
+.quiz-option label{cursor:pointer; flex:1}
+.quiz-option.is-correct{background:var(--verb-bg); border-color:var(--verb)}
+.quiz-option.is-wrong{background:#ffe6e6; border-color:#c0392b}
+@media (prefers-color-scheme: dark){
+  .quiz-option.is-wrong{background:#4d1f24; border-color:#e57373}
+}
+.quiz-option.is-correct label::after{content:" ✓"; color:var(--verb); font-weight:700}
+.quiz-option.is-wrong label::after{content:" ✗"; color:#c0392b; font-weight:700}
+@media (prefers-color-scheme: dark){
+  .quiz-option.is-wrong label::after{color:#e57373}
+}
+
+#quiz-feedback{margin-top:14px; line-height:1.8}
+#quiz-feedback .fb-correct{color:#1e7e34; font-weight:700}
+#quiz-feedback .fb-wrong{color:#b02a37; font-weight:700}
+@media (prefers-color-scheme: dark){
+  #quiz-feedback .fb-correct{color:#66bb6a}
+  #quiz-feedback .fb-wrong{color:#ef9a9a}
+}
+#quiz-feedback .fb-score{
+  margin-top:10px;
+  padding:10px 14px;
+  background:var(--surface);
+  border-radius:var(--radius-s);
+  border:1px solid var(--border);
+  font-weight:700;
+}
+
+.quiz-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+  align-items:center;
+}
+
+/* ============================================================
+   9) Section "Pour les parents"
+   ============================================================ */
+.parents-section{
+  margin-block:var(--space-3);
+  border:1px solid var(--border);
+  border-radius:var(--radius-l);
+  background:var(--surface-2);
+  overflow:hidden;
+}
+.parents-section summary{
+  padding:14px 18px;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--primary);
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:background var(--motion) var(--ease);
+}
+.parents-section summary::-webkit-details-marker{display:none}
+.parents-section summary::before{
+  content:"▸";
+  transition:transform var(--motion) var(--ease);
+  display:inline-block;
+}
+.parents-section[open] summary::before{transform:rotate(90deg)}
+.parents-section summary:hover{background:var(--primary-l)}
+.parents-section summary:focus-visible{outline:3px solid var(--primary); outline-offset:-3px}
+.parents-content{
+  padding:0 18px 18px;
+  line-height:1.8;
+}
+.parents-content h4{
+  margin-top:14px;
+  margin-bottom:6px;
+  color:var(--primary);
+  font-size:1rem;
+}
+.parents-content ul{margin-inline-start:20px}
+.parents-content li{margin-bottom:4px}
+
+/* ============================================================
+   10) Footer
+   ============================================================ */
+footer{
+  text-align:center;
+  padding:20px;
+  color:var(--muted);
+  font-size:.9rem;
+}
+footer p + p{margin-top:6px; opacity:.7}
+
+/* ============================================================
+   11) Responsive
+   ============================================================ */
+@media (max-width:768px){
+  .story-container{border-radius:0; margin-block:0}
+  .character{flex-direction:column; text-align:center}
+  .chapters-grid{grid-template-columns:1fr}
+  h1{flex-direction:column; gap:8px}
+  h1 .title-icon{width:36px; height:36px}
+}
+
+/* ============================================================
+   12) Réduction du mouvement
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ============================================================
+   13) Contrastes forcés
+   ============================================================ */
+@media (forced-colors: active){
+  .chapter-btn, .quiz-option, .chapter-card{border:2px solid CanvasText}
+  .progress{border:1px solid CanvasText}
+}
+
+/* ============================================================
+   14) Impression
+   ============================================================ */
+@media print{
+  .chapter-nav, .progress-wrap, .quiz-actions, .speak-btn, .parents-section{display:none}
+  .story-container{box-shadow:none; max-width:100%}
+  body{background:#fff}
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Aller au contenu principal</a>
+
+<div class="story-container">
+
+  <header>
+    <h1>
+      <svg class="title-icon" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="rgba(255,255,255,.2)"/>
+        <text x="32" y="44" font-size="34" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold">A</text>
+      </svg>
+      La Cité des Classes Grammaticales
+    </h1>
+    <p class="subtitle">Un voyage magique à travers les différentes parties du discours français</p>
+  </header>
+
+  <!-- Vue d'ensemble des chapitres : cartes avec progression individuelle -->
+  <section aria-labelledby="grid-heading">
+    <h2 id="grid-heading" class="sr-only">Chapitres de l'histoire</h2>
+    <div class="chapters-grid" id="chapters-grid" role="list">
+      <!-- Généré par JS -->
+    </div>
+  </section>
+
+  <!-- Barre de progression globale -->
+  <div class="progress-wrap">
+    <div class="progress-bar"
+         role="progressbar"
+         aria-label="Progression dans l'histoire"
+         aria-valuemin="0"
+         aria-valuemax="100"
+         aria-valuenow="0"
+         id="progress-bar">
+      <div class="progress" id="story-progress"></div>
+    </div>
+    <p class="progress-label" id="progress-label">
+      <span id="progress-text">0 chapitre terminé sur 8</span>
+      <button type="button" class="btn-mini" id="resume-btn" hidden>Reprendre</button>
+      <button type="button" class="btn-mini" id="reset-btn" hidden>Réinitialiser</button>
+    </p>
+  </div>
+
+  <!-- Contenu principal -->
+  <main id="main">
+    <section class="story-content" id="story-content" aria-live="polite" aria-atomic="true">
+      <h2 id="chapter-title">
+        <svg class="chapter-emoji" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#4a6fa5"/>
+          <path d="M11 18 L16 23 L25 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Bienvenue dans la Cité des Classes Grammaticales !
+      </h2>
+      <div id="chapter-body">
+        <p>Dans cette ville enchantée, chaque quartier représente une classe grammaticale différente. Vous allez suivre les aventures de Léa et son ami Grammo, un petit robot linguistique, à travers huit mondes magiques où les mots prennent vie !</p>
+
+        <div class="character">
+          <div class="character-avatar" aria-hidden="true">
+            <svg viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="42" fill="#ffe0d1"/>
+              <circle cx="42" cy="34" r="16" fill="#f5b895"/>
+              <path d="M26 34 Q26 14 42 14 Q58 14 58 34 L58 30 Q58 18 42 18 Q26 18 26 30 Z" fill="#6a4c93"/>
+              <circle cx="36" cy="34" r="2.5" fill="#2f3437"/>
+              <circle cx="48" cy="34" r="2.5" fill="#2f3437"/>
+              <path d="M37 41 Q42 45 47 41" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 76 Q26 58 42 58 Q58 58 58 76 Z" fill="#4a6fa5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Léa, l'Exploratrice Linguistique</h3>
+            <p>« Salut ! Je suis Léa. Avec mon ami Grammo, nous allons découvrir ensemble les secrets des différentes classes grammaticales. Prêt pour l'aventure ? »</p>
+          </div>
+        </div>
+
+        <div class="character">
+          <div class="character-avatar" aria-hidden="true">
+            <svg viewBox="0 0 84 84">
+              <circle cx="42" cy="42" r="42" fill="#d1e8ff"/>
+              <rect x="22" y="22" width="40" height="34" rx="6" fill="#8fb8e0"/>
+              <circle cx="33" cy="38" r="4" fill="#2f3437"/>
+              <circle cx="51" cy="38" r="4" fill="#2f3437"/>
+              <circle cx="33" cy="38" r="1.5" fill="#fff"/>
+              <circle cx="51" cy="38" r="1.5" fill="#fff"/>
+              <rect x="35" y="46" width="14" height="4" rx="2" fill="#2f3437"/>
+              <rect x="40" y="12" width="4" height="10" fill="#8fb8e0"/>
+              <circle cx="42" cy="10" r="4" fill="#ff7e5f"/>
+              <path d="M22 60 Q22 56 26 56 L58 56 Q62 56 62 60 L62 66 Q62 70 58 70 L26 70 Q22 70 22 66 Z" fill="#4a6fa5"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Grammo, le Robot Grammatical</h3>
+            <p>« Bip bop ! Je suis Grammo, spécialiste en analyse grammaticale. Je vous aiderai à identifier et comprendre chaque type de mot dans notre voyage ! »</p>
+          </div>
+        </div>
+
+        <div class="grammar-tip noun-tip">
+          <h3>
+            Que sont les classes grammaticales ?
+            <button type="button" class="speak-btn" data-speak="Que sont les classes grammaticales ? En français, les mots sont classés en différentes catégories selon leur nature et leur fonction dans la phrase." aria-label="Écouter l'explication">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+          </h3>
+          <p>En français, les mots sont classés en différentes catégories selon leur nature et leur fonction dans la phrase. On distingue traditionnellement huit classes grammaticales (ou parties du discours) que nous allons explorer dans cette histoire interactive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="interactive-quiz" id="quiz-section" hidden aria-labelledby="quiz-heading">
+      <h3 id="quiz-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        Vérifiez votre compréhension
+      </h3>
+      <form id="quiz-form" novalidate>
+        <div id="quiz-questions"></div>
+        <div class="quiz-actions">
+          <button type="submit" class="chapter-btn" id="quiz-submit">Soumettre les réponses</button>
+          <button type="button" class="chapter-btn" id="quiz-retry" hidden>Réessayer ce chapitre</button>
+          <button type="button" class="chapter-btn" id="quiz-next" hidden>Chapitre suivant</button>
+        </div>
+      </form>
+      <div id="quiz-feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Section parents -->
+    <details class="parents-section">
+      <summary>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        Pour les parents et enseignants
+      </summary>
+      <div class="parents-content">
+        <h4>Objectif pédagogique</h4>
+        <p>Cette histoire interactive initie l'enfant aux huit classes grammaticales du français à travers une métaphore urbaine (la « cité ») et des personnages récurrents. Chaque chapitre suit la même structure : découverte narrative → encadré explicatif → résumé → quiz de vérification (seuil de réussite : 70 %).</p>
+
+        <h4>Comment accompagner l'enfant</h4>
+        <ul>
+          <li>Laissez-le explorer à son rythme ; la progression est sauvegardée automatiquement sur l'appareil.</li>
+          <li>Le bouton « Écouter » permet d'entendre l'explication à voix haute (synthèse vocale du navigateur).</li>
+          <li>Après un quiz, discutez des erreurs : chaque réponse fausse affiche la bonne réponse.</li>
+          <li>Les chapitres peuvent être refaits autant de fois que nécessaire.</li>
+        </ul>
+
+        <h4>Confidentialité</h4>
+        <p>Aucune donnée n'est envoyée sur Internet. La progression est stockée uniquement dans le navigateur de l'appareil (localStorage). Aucun compte, aucun cookie, aucun traceur.</p>
+
+        <h4>Fonctionnement hors ligne</h4>
+        <p>Cette page est une application web progressive (PWA) : après la première visite, elle fonctionne sans connexion Internet et peut être installée sur l'écran d'accueil d'un téléphone ou d'une tablette.</p>
+      </div>
+    </details>
+  </main>
+</div>
+
+<footer>
+  <p>© <span id="currentYear">2025</span> La Cité des Classes Grammaticales — Apprendre le français de manière ludique</p>
+ 
+</footer>
+
+<noscript>
+  <div class="story-container" style="margin-top:20px;padding:20px;text-align:center;">
+    <p><strong>JavaScript est désactivé.</strong> Cette histoire interactive a besoin de JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</p>
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   Icônes SVG par classe (inline, aucune dépendance externe)
+   ============================================================ */
+const ICONS = {
+  noun: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L4.21 7 12 3.5 19.79 7 12 9.5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  verb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+  adjective: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z"/></svg>',
+  adverb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>',
+  pronoun: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>',
+  preposition: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h18v2H3zm0-4h18v2H3zm0-4h18v2H3zm0-4h18v2H3z"/></svg>',
+  conjunction: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>',
+  determiner: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg>'
+};
+
+/* ============================================================
+   Avatars SVG par personnage
+   ============================================================ */
+const AVATARS = {
+  lea: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#ffe0d1"/><circle cx="42" cy="34" r="16" fill="#f5b895"/><path d="M26 34 Q26 14 42 14 Q58 14 58 34 L58 30 Q58 18 42 18 Q26 18 26 30 Z" fill="#6a4c93"/><circle cx="36" cy="34" r="2.5" fill="#2f3437"/><circle cx="48" cy="34" r="2.5" fill="#2f3437"/><path d="M37 41 Q42 45 47 41" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M26 76 Q26 58 42 58 Q58 58 58 76 Z" fill="#4a6fa5"/></svg>',
+  grammo: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#d1e8ff"/><rect x="22" y="22" width="40" height="34" rx="6" fill="#8fb8e0"/><circle cx="33" cy="38" r="4" fill="#2f3437"/><circle cx="51" cy="38" r="4" fill="#2f3437"/><circle cx="33" cy="38" r="1.5" fill="#fff"/><circle cx="51" cy="38" r="1.5" fill="#fff"/><rect x="35" y="46" width="14" height="4" rx="2" fill="#2f3437"/><rect x="40" y="12" width="4" height="10" fill="#8fb8e0"/><circle cx="42" cy="10" r="4" fill="#ff7e5f"/><path d="M22 60 Q22 56 26 56 L58 56 Q62 56 62 60 L62 66 Q62 70 58 70 L26 70 Q22 70 22 66 Z" fill="#4a6fa5"/></svg>',
+  king: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#f0e6ff"/><path d="M22 30 L30 18 L42 28 L54 18 L62 30 L58 34 L26 34 Z" fill="#ffd700" stroke="#b8860b" stroke-width="2"/><circle cx="42" cy="44" r="14" fill="#f5b895"/><circle cx="37" cy="42" r="2" fill="#2f3437"/><circle cx="47" cy="42" r="2" fill="#2f3437"/><path d="M37 50 Q42 54 47 50" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M26 76 Q26 58 42 58 Q58 58 58 76 Z" fill="#6a4c93"/><path d="M30 64 L42 72 L54 64" fill="none" stroke="#ffd700" stroke-width="3"/></svg>',
+  guardian: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#e6ffed"/><path d="M30 20 L54 20 L60 44 L42 60 L24 44 Z" fill="#28a745" opacity=".8"/><circle cx="42" cy="38" r="12" fill="#f5b895"/><circle cx="38" cy="36" r="2" fill="#2f3437"/><circle cx="46" cy="36" r="2" fill="#2f3437"/><path d="M38 44 Q42 48 46 44" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M28 76 Q28 62 42 62 Q56 62 56 76 Z" fill="#28a745"/></svg>',
+  fairy: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#fff0e6"/><path d="M42 14 L48 28 L62 30 L52 40 L54 54 L42 48 L30 54 L32 40 L22 30 L36 28 Z" fill="#ffd700" opacity=".7"/><circle cx="42" cy="42" r="12" fill="#f5b895"/><circle cx="38" cy="40" r="2" fill="#2f3437"/><circle cx="46" cy="40" r="2" fill="#2f3437"/><path d="M38 48 Q42 51 46 48" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M30 76 Q30 62 42 62 Q54 62 54 76 Z" fill="#fd7e14"/></svg>',
+  sage: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#e6f9ff"/><path d="M28 24 Q42 12 56 24 L58 40 Q42 36 26 40 Z" fill="#17a2b8"/><circle cx="42" cy="44" r="12" fill="#f5b895"/><circle cx="38" cy="42" r="2" fill="#2f3437"/><circle cx="46" cy="42" r="2" fill="#2f3437"/><path d="M38 52 Q42 55 46 52" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M32 60 L42 68 L52 60 L52 70 L42 78 L32 70 Z" fill="#17a2b8"/></svg>',
+  queen: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#fff8e1"/><path d="M24 26 L32 16 L42 24 L52 16 L60 26 L56 30 L28 30 Z" fill="#ffd700" stroke="#b8860b" stroke-width="2"/><circle cx="42" cy="46" r="13" fill="#f5b895"/><circle cx="37" cy="44" r="2" fill="#2f3437"/><circle cx="47" cy="44" r="2" fill="#2f3437"/><path d="M37 52 Q42 55 47 52" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M26 76 Q26 60 42 60 Q58 60 58 76 Z" fill="#b8860b"/></svg>',
+  priest: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#e6fff5"/><path d="M30 20 Q42 10 54 20 L54 34 L30 34 Z" fill="#0f8a6e"/><circle cx="42" cy="46" r="12" fill="#f5b895"/><circle cx="38" cy="44" r="2" fill="#2f3437"/><circle cx="46" cy="44" r="2" fill="#2f3437"/><path d="M38 53 Q42 56 46 53" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M30 76 Q30 62 42 62 Q54 62 54 76 Z" fill="#0f8a6e"/></svg>',
+  bridge: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#f0e6ff"/><path d="M14 50 Q42 20 70 50" fill="none" stroke="#6f42c1" stroke-width="6"/><path d="M14 58 Q42 28 70 58" fill="none" stroke="#6f42c1" stroke-width="3" opacity=".5"/><circle cx="42" cy="44" r="11" fill="#f5b895"/><circle cx="38" cy="42" r="2" fill="#2f3437"/><circle cx="46" cy="42" r="2" fill="#2f3437"/><path d="M38 50 Q42 53 46 50" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/></svg>',
+  master: '<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#ffe6f0"/><path d="M30 22 L42 14 L54 22 L54 36 L30 36 Z" fill="#c2185b"/><circle cx="42" cy="48" r="12" fill="#f5b895"/><circle cx="38" cy="46" r="2" fill="#2f3437"/><circle cx="46" cy="46" r="2" fill="#2f3437"/><path d="M38 55 Q42 58 46 55" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round"/><path d="M30 76 Q30 62 42 62 Q54 62 54 76 Z" fill="#c2185b"/></svg>'
+};
+
+/* ============================================================
+   Données de l'histoire
+   ============================================================ */
+const CHAPTERS = [
+  {
+    id: 1, classKey: "noun", avatar: "king",
+    title: "Chapitre 1 : Le Royaume des Noms",
+    subtitle: "Le Royaume des Noms",
+    html: `
+      <p>Léa et Grammo arrivent aux portes du majestueux Royaume des Noms, où chaque bâtiment, chaque rue et chaque habitant représente un nom différent.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.king}</div>
+        <div>
+          <h3>Le Roi Nom</h3>
+          <p>« Bienvenue dans mon royaume ! Ici, nous désignons toutes les choses, personnes, lieux et idées. Pour entrer, vous devez trouver trois types de noms dans cette phrase : »</p>
+          <p><em>« La curiosité de Léa et son chien Max explorent Paris avec enthousiasme. »</em></p>
+        </div>
+      </div>
+
+      <div class="grammar-tip noun-tip">
+        <h3>
+          Les Noms (Substantifs)
+          <button type="button" class="speak-btn" data-speak="Les noms désignent des êtres, des objets ou des notions. Ils peuvent être communs, propres, concrets ou abstraits." aria-label="Écouter la définition des noms">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les noms désignent des êtres, des objets ou des notions. Ils peuvent être :</p>
+        <ul>
+          <li><strong>Communs</strong> (ville, chien, curiosité)</li>
+          <li><strong>Propres</strong> (Paris, Max, Léa — toujours avec majuscule)</li>
+          <li><strong>Concrets</strong> (table, arbre)</li>
+          <li><strong>Abstraits</strong> (amour, idée)</li>
+        </ul>
+      </div>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Un nom propre commence <em>toujours</em> par une majuscule, même au milieu d'une phrase. Si tu peux mettre « un », « une » ou « le » devant un mot, c'est souvent un nom !
+        </div>
+      </div>
+
+      <div class="class-summary noun-summary">
+        <h3>Résumé : Les Noms</h3>
+        <p><strong>Fonction :</strong> Désigner des êtres, des objets ou des concepts</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Ont un genre (masculin/féminin)</li>
+          <li>Ont un nombre (singulier/pluriel)</li>
+          <li>Peuvent être précédés d'un déterminant</li>
+          <li>Peuvent être le noyau du groupe nominal</li>
+        </ul>
+        <p><strong>Exemples :</strong> maison (fém.), courage (masc.), enfants (pluriel), France (nom propre)</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un nom commun ?", options: ["Courir", "Belle", "Liberté", "Sous"], answer: 2 },
+      { question: "Quel mot est un nom propre ?", options: ["ville", "Montréal", "joli", "vite"], answer: 1 },
+      { question: "Quelle phrase contient un nom abstrait ?", options: ["Le chat dort.", "J'aime la musique.", "Elle a une grande patience.", "Nous mangeons des pommes."], answer: 2 }
+    ]
+  },
+  {
+    id: 2, classKey: "verb", avatar: "guardian",
+    title: "Chapitre 2 : La Forêt des Verbes",
+    subtitle: "La Forêt des Verbes",
+    html: `
+      <p>Nos aventuriers pénètrent maintenant dans la mystérieuse Forêt des Verbes, où les arbres changent de forme selon les saisons (les temps).</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.guardian}</div>
+        <div>
+          <h3>Le Gardien des Verbes</h3>
+          <p>« Attention ! Dans cette forêt, chaque pas doit être conjugué correctement ! Trouvez l'infinitif de ces verbes conjugués : »</p>
+          <ul>
+            <li>Nous mangeons → _____</li>
+            <li>Tu finiras → _____</li>
+            <li>Elles ont pris → _____</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip verb-tip">
+        <h3>
+          Les Verbes
+          <button type="button" class="speak-btn" data-speak="Les verbes expriment une action, un état ou un devenir. Ils se conjuguent selon le temps, le mode, la personne et le nombre." aria-label="Écouter la définition des verbes">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les verbes expriment une action, un état ou un devenir. Ils se conjuguent selon :</p>
+        <ul>
+          <li><strong>Le temps</strong> (présent, passé, futur...)</li>
+          <li><strong>Le mode</strong> (indicatif, subjonctif, conditionnel...)</li>
+          <li><strong>La personne</strong> (je, tu, il...)</li>
+          <li><strong>Le nombre</strong> (singulier/pluriel)</li>
+        </ul>
+        <p>Les verbes français se regroupent en 3 groupes selon leur terminaison à l'infinitif.</p>
+      </div>
+
+      <table class="compare-table">
+        <caption class="sr-only">Les trois groupes de verbes</caption>
+        <thead>
+          <tr><th>Groupe</th><th>Terminaison</th><th>Exemple</th><th>Particularité</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1<sup>er</sup></td><td>-er</td><td>manger</td><td>Le plus nombreux (90 %)</td></tr>
+          <tr><td>2<sup>e</sup></td><td>-ir</td><td>finir</td><td>Se conjugue comme « finir »</td></tr>
+          <tr><td>3<sup>e</sup></td><td>irrégulier</td><td>prendre, aller</td><td>Conjugaison irrégulière</td></tr>
+        </tbody>
+      </table>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Pour trouver l'infinitif d'un verbe conjugué, mets-le à la forme « il va ___ » : « il va manger », « il va finir », « il va prendre ».
+        </div>
+      </div>
+
+      <div class="class-summary verb-summary">
+        <h3>Résumé : Les Verbes</h3>
+        <p><strong>Fonction :</strong> Exprimer une action, un état ou un changement</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Se conjuguent (varient selon le temps, mode, personne)</li>
+          <li>Ont un infinitif (forme de base)</li>
+          <li>Peuvent être d'action (courir) ou d'état (être)</li>
+          <li>Trois groupes : -er (1<sup>er</sup>), -ir (2<sup>e</sup>), autres (3<sup>e</sup>)</li>
+        </ul>
+        <p><strong>Exemples :</strong> manger (1<sup>er</sup>), finir (2<sup>e</sup>), prendre (3<sup>e</sup>)</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un verbe à l'infinitif ?", options: ["Couru", "Courir", "Je cours", "Course"], answer: 1 },
+      { question: "À quel groupe appartient le verbe « finir » ?", options: ["1er groupe", "2ème groupe", "3ème groupe", "4ème groupe"], answer: 1 },
+      { question: "Quel verbe est un verbe d'état ?", options: ["sauter", "manger", "paraître", "lancer"], answer: 2 }
+    ]
+  },
+  {
+    id: 3, classKey: "adjective", avatar: "fairy",
+    title: "Chapitre 3 : Le Jardin des Adjectifs",
+    subtitle: "Le Jardin des Adjectifs",
+    html: `
+      <p>En sortant de la forêt, Léa et Grammo découvrent un magnifique jardin aux couleurs changeantes : le Jardin des Adjectifs.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.fairy}</div>
+        <div>
+          <h3>La Fée des Adjectifs</h3>
+          <p>« Bienvenue dans mon jardin enchanté ! Ici, chaque fleur s'accorde avec son environnement. Aidez-moi à accorder ces adjectifs : »</p>
+          <ul>
+            <li>Une robe (vert) → une robe _____</li>
+            <li>Des livres (intéressant) → des livres _____</li>
+            <li>Un problème (compliqué) → un problème _____</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip adjective-tip">
+        <h3>
+          Les Adjectifs
+          <button type="button" class="speak-btn" data-speak="Les adjectifs qualificatifs expriment une qualité ou une caractéristique du nom qu'ils accompagnent. Ils s'accordent en genre et en nombre avec le nom." aria-label="Écouter la définition des adjectifs">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les adjectifs qualificatifs expriment une qualité ou une caractéristique du nom qu'ils accompagnent :</p>
+        <ul>
+          <li>Ils <strong>s'accordent</strong> en genre et en nombre avec le nom</li>
+          <li>Ils peuvent être <strong>épithètes</strong> (directement liés au nom) ou <strong>attributs</strong> (liés par un verbe)</li>
+          <li>Certains adjectifs sont <strong>invariables</strong> (comme « orange »)</li>
+        </ul>
+        <p>Les adjectifs peuvent être placés avant ou après le nom selon des règles spécifiques.</p>
+      </div>
+
+      <table class="compare-table">
+        <caption class="sr-only">Accord des adjectifs</caption>
+        <thead>
+          <tr><th>Genre / Nombre</th><th>Exemple</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Masculin singulier</td><td>un grand arbre</td></tr>
+          <tr><td>Féminin singulier</td><td>une grande maison</td></tr>
+          <tr><td>Masculin pluriel</td><td>des grands arbres</td></tr>
+          <tr><td>Féminin pluriel</td><td>des grandes maisons</td></tr>
+        </tbody>
+      </table>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          L'adjectif « copie » le nom : si le nom est féminin pluriel, l'adjectif devient féminin pluriel. Pense à ajouter « -e » au féminin et « -s » au pluriel (sauf exceptions).
+        </div>
+      </div>
+
+      <div class="class-summary adjective-summary">
+        <h3>Résumé : Les Adjectifs</h3>
+        <p><strong>Fonction :</strong> Qualifier ou modifier un nom</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>S'accordent en genre et nombre avec le nom</li>
+          <li>Peuvent être épithètes ou attributs</li>
+          <li>Position variable (avant ou après le nom)</li>
+          <li>Degrés de comparaison (comparatif, superlatif)</li>
+        </ul>
+        <p><strong>Exemples :</strong> grand (masc.), grande (fém.), petits (masc. pluriel), petites (fém. pluriel)</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un adjectif ?", options: ["Lentement", "Beauté", "Rapide", "Courir"], answer: 2 },
+      { question: "Quelle est la forme féminine de « heureux » ?", options: ["heureux", "heureuse", "heureuses", "heureuxe"], answer: 1 },
+      { question: "Où se place habituellement l'adjectif « grand » ?", options: ["Toujours avant le nom", "Toujours après le nom", "Selon le sens", "Les adjectifs ne s'accordent pas"], answer: 2 }
+    ]
+  },
+  {
+    id: 4, classKey: "adverb", avatar: "sage",
+    title: "Chapitre 4 : La Vallée des Adverbes",
+    subtitle: "La Vallée des Adverbes",
+    html: `
+      <p>Nos héros descendent maintenant dans la paisible Vallée des Adverbes, où les mots modifient doucement le sens des autres mots.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.sage}</div>
+        <div>
+          <h3>Le Sage des Adverbes</h3>
+          <p>« Dans cette vallée, nous modifions les verbes, les adjectifs ou d'autres adverbes. Identifiez les adverbes dans cette phrase : »</p>
+          <p><em>« Elle chante vraiment très bien et danse assez gracieusement. »</em></p>
+        </div>
+      </div>
+
+      <div class="grammar-tip adverb-tip">
+        <h3>
+          Les Adverbes
+          <button type="button" class="speak-btn" data-speak="Les adverbes modifient ou précisent le sens d'un verbe, d'un adjectif, d'un autre adverbe ou d'une phrase. La plupart se forment en ajoutant ment à la forme féminine de l'adjectif." aria-label="Écouter la définition des adverbes">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les adverbes modifient ou précisent le sens :</p>
+        <ul>
+          <li>D'un verbe (Elle chante <strong>bien</strong>)</li>
+          <li>D'un adjectif (C'est <strong>très</strong> grand)</li>
+          <li>D'un autre adverbe (Elle chante <strong>très</strong> bien)</li>
+          <li>D'une phrase (<strong>Heureusement</strong>, il est arrivé à temps)</li>
+        </ul>
+        <p>La plupart des adverbes se forment en ajoutant <strong>-ment</strong> à la forme féminine de l'adjectif.</p>
+      </div>
+
+      <table class="compare-table">
+        <caption class="sr-only">Types d'adverbes</caption>
+        <thead>
+          <tr><th>Type</th><th>Exemples</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Manière</td><td>rapidement, bien, mal</td></tr>
+          <tr><td>Temps</td><td>hier, aujourd'hui, souvent</td></tr>
+          <tr><td>Lieu</td><td>ici, là, partout</td></tr>
+          <tr><td>Quantité</td><td>très, beaucoup, peu</td></tr>
+          <tr><td>Affirmation / Négation</td><td>oui, non, ne... pas</td></tr>
+        </tbody>
+      </table>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Adjectif au féminin + « -ment » = adverbe. Exemple : « lent » → « lente » → « lentement ». Attention aux exceptions : « précis » → « précisément ».
+        </div>
+      </div>
+
+      <div class="class-summary adverb-summary">
+        <h3>Résumé : Les Adverbes</h3>
+        <p><strong>Fonction :</strong> Modifier un verbe, un adjectif, un autre adverbe ou une phrase</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Invariables (ne s'accordent pas)</li>
+          <li>Souvent formés avec le suffixe -ment</li>
+          <li>Différents types : manière, temps, lieu, quantité, etc.</li>
+          <li>Peuvent être des mots simples (bien, mal, vite) ou des locutions adverbiales (tout à coup)</li>
+        </ul>
+        <p><strong>Exemples :</strong> rapidement, bien, très, ici, souvent</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un adverbe ?", options: ["Lent", "Lente", "Lentement", "Ralentir"], answer: 2 },
+      { question: "Quel adverbe modifie un adjectif dans : « C'est très intéressant » ?", options: ["C'", "est", "très", "intéressant"], answer: 2 },
+      { question: "Comment forme-t-on l'adverbe à partir de l'adjectif « précis » ?", options: ["précisment", "précisément", "précisement", "précisément"], answer: 3 }
+    ]
+  },
+  {
+    id: 5, classKey: "pronoun", avatar: "queen",
+    title: "Chapitre 5 : Le Palais des Pronoms",
+    subtitle: "Le Palais des Pronoms",
+    html: `
+      <p>Léa et Grammo arrivent devant le splendide Palais des Pronoms, où les mots remplacent élégamment d'autres mots.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.queen}</div>
+        <div>
+          <h3>La Reine des Pronoms</h3>
+          <p>« Dans mon palais, nous remplaçons les noms pour éviter les répétitions. Classez ces pronoms : »</p>
+          <ul>
+            <li>« Il » → pronom _____</li>
+            <li>« Le mien » → pronom _____</li>
+            <li>« Qui » → pronom _____</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip pronoun-tip">
+        <h3>
+          Les Pronoms
+          <button type="button" class="speak-btn" data-speak="Les pronoms remplacent un nom ou un groupe nominal. Il y a plusieurs catégories : personnels, possessifs, démonstratifs, relatifs, interrogatifs et indéfinis." aria-label="Écouter la définition des pronoms">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les pronoms remplacent un nom ou un groupe nominal :</p>
+        <ul>
+          <li><strong>Personnels</strong> (je, tu, il, nous, vous, ils...)</li>
+          <li><strong>Possessifs</strong> (le mien, la tienne...)</li>
+          <li><strong>Démonstratifs</strong> (celui, celle...)</li>
+          <li><strong>Relatifs</strong> (qui, que, dont, où...)</li>
+          <li><strong>Interrogatifs</strong> (qui ? que ? quoi ?)</li>
+          <li><strong>Indéfinis</strong> (on, tout, rien, chacun...)</li>
+        </ul>
+        <p>Ils évitent les répétitions et donnent de la fluidité au discours.</p>
+      </div>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Pour vérifier qu'un mot est un pronom, demande-toi : « remplace-t-il un nom déjà mentionné ? » Si oui, c'est probablement un pronom !
+        </div>
+      </div>
+
+      <div class="class-summary pronoun-summary">
+        <h3>Résumé : Les Pronoms</h3>
+        <p><strong>Fonction :</strong> Remplacer un nom ou un groupe nominal</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Varient selon la personne, le genre, le nombre</li>
+          <li>Différentes catégories selon leur fonction</li>
+          <li>Peuvent être sujets, compléments, etc.</li>
+          <li>Certains ont des formes accentuées et non accentuées (je/me)</li>
+        </ul>
+        <p><strong>Exemples :</strong> je (pers.), le mien (poss.), celui (dem.), qui (rel.), que (inter.)</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un pronom personnel ?", options: ["Le livre", "Manger", "Elle", "Beau"], answer: 2 },
+      { question: "Quel type de pronom est « lequel » ?", options: ["Personnel", "Possessif", "Relatif", "Adverbial"], answer: 2 },
+      { question: "Quel pronom remplace « le livre » dans : « Je le lis » ?", options: ["Je", "le", "lis", "Il n'y a pas de pronom"], answer: 1 }
+    ]
+  },
+  {
+    id: 6, classKey: "determiner", avatar: "priest",
+    title: "Chapitre 6 : Le Temple des Déterminants",
+    subtitle: "Le Temple des Déterminants",
+    html: `
+      <p>Nos amis approchent maintenant du solennel Temple des Déterminants, où les mots introduisent et précisent les noms.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.priest}</div>
+        <div>
+          <h3>Le Grand Prêtre des Déterminants</h3>
+          <p>« Dans ce temple sacré, nous introduisons les noms et apportons des informations sur eux. Identifiez les types de déterminants : »</p>
+          <ul>
+            <li>« Un » livre → déterminant _____</li>
+            <li>« Mon » livre → déterminant _____</li>
+            <li>« Ce » livre → déterminant _____</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip determiner-tip">
+        <h3>
+          Les Déterminants
+          <button type="button" class="speak-btn" data-speak="Les déterminants précèdent le nom et forment avec lui le groupe nominal. Il y a des articles, des possessifs, des démonstratifs, des indéfinis et des numéraux." aria-label="Écouter la définition des déterminants">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les déterminants précèdent le nom et forment avec lui le groupe nominal :</p>
+        <ul>
+          <li><strong>Articles</strong> (le, un, des...)</li>
+          <li><strong>Possessifs</strong> (mon, ton, son...)</li>
+          <li><strong>Démonstratifs</strong> (ce, cette...)</li>
+          <li><strong>Indéfinis</strong> (quelque, chaque, plusieurs...)</li>
+          <li><strong>Numéraux</strong> (un, deux, premier...)</li>
+          <li><strong>Interrogatifs/Exclamatifs</strong> (quel, quelle...)</li>
+        </ul>
+        <p>Ils s'accordent en genre et en nombre avec le nom qu'ils déterminent.</p>
+      </div>
+
+      <table class="compare-table">
+        <caption class="sr-only">Types de déterminants</caption>
+        <thead>
+          <tr><th>Type</th><th>Exemples</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Articles définis</td><td>le, la, les, l'</td></tr>
+          <tr><td>Articles indéfinis</td><td>un, une, des</td></tr>
+          <tr><td>Possessifs</td><td>mon, ma, mes, ton, ta, tes, son, sa, ses...</td></tr>
+          <tr><td>Démonstratifs</td><td>ce, cet, cette, ces</td></tr>
+          <tr><td>Indéfinis</td><td>chaque, plusieurs, quelques, tout...</td></tr>
+        </tbody>
+      </table>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Le déterminant est presque toujours « collé » au nom : dans « le chat », « le » fait partie du groupe nominal. S'il n'y a pas de déterminant devant un nom commun, c'est souvent une erreur ou un style poétique.
+        </div>
+      </div>
+
+      <div class="class-summary determiner-summary">
+        <h3>Résumé : Les Déterminants</h3>
+        <p><strong>Fonction :</strong> Introduire et préciser le nom</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Précèdent toujours le nom</li>
+          <li>S'accordent en genre et nombre avec le nom</li>
+          <li>Font partie du groupe nominal</li>
+          <li>Indiquent le genre et le nombre du nom</li>
+        </ul>
+        <p><strong>Exemples :</strong> le (art. défini), un (art. indéfini), mon (possessif), ce (démonstratif), quelques (indéfini)</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est un déterminant ?", options: ["Maison", "Belle", "La", "Courir"], answer: 2 },
+      { question: "Quel type de déterminant est « plusieurs » ?", options: ["Article", "Possessif", "Démonstratif", "Indéfini"], answer: 3 },
+      { question: "Quel déterminant est féminin pluriel ?", options: ["le", "la", "les", "des"], answer: 3 }
+    ]
+  },
+  {
+    id: 7, classKey: "preposition", avatar: "bridge",
+    title: "Chapitre 7 : Le Pont des Prépositions",
+    subtitle: "Le Pont des Prépositions",
+    html: `
+      <p>Léa et Grammo arrivent devant un long pont qui enjambe une rivière tumultueuse : le Pont des Prépositions.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.bridge}</div>
+        <div>
+          <h3>Le Gardien du Pont</h3>
+          <p>« Pour traverser ce pont, vous devez utiliser les bonnes prépositions pour relier les éléments entre eux : »</p>
+          <ul>
+            <li>Le livre ___ la table</li>
+            <li>Aller ___ Paris</li>
+            <li>Un cadeau ___ mon ami</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip preposition-tip">
+        <h3>
+          Les Prépositions
+          <button type="button" class="speak-btn" data-speak="Les prépositions sont des mots invariables qui relient des éléments dans la phrase et indiquent des rapports divers : lieu, temps, cause, but." aria-label="Écouter la définition des prépositions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les prépositions sont des mots invariables qui :</p>
+        <ul>
+          <li>Relient des éléments dans la phrase</li>
+          <li>Indiquent des rapports divers (lieu, temps, cause, but...)</li>
+          <li>Sont souvent suivies d'un nom, pronom ou infinitif</li>
+        </ul>
+        <p>Principales prépositions : à, de, en, pour, sans, par, avec, sur, sous, dans...</p>
+        <p>Certaines prépositions sont composées : à côté de, grâce à, loin de...</p>
+      </div>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Une préposition ne s'accorde jamais : elle reste identique quel que soit le nom qui suit. C'est un « pont » invariable entre deux éléments.
+        </div>
+      </div>
+
+      <div class="class-summary preposition-summary">
+        <h3>Résumé : Les Prépositions</h3>
+        <p><strong>Fonction :</strong> Relier des éléments et exprimer des relations</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Mots invariables</li>
+          <li>Introduisent des compléments</li>
+          <li>Expriment diverses relations (espace, temps, cause, manière, etc.)</li>
+          <li>Peuvent être simples ou composées</li>
+        </ul>
+        <p><strong>Exemples :</strong> à, de, dans, par, pour, en, avec, sans, sous, sur</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est une préposition ?", options: ["Et", "Mais", "Dans", "Ou"], answer: 2 },
+      { question: "Quelle préposition indique la possession ?", options: ["à", "de", "par", "pour"], answer: 1 },
+      { question: "Quelle est la préposition dans : « Il va au cinéma » ?", options: ["Il", "va", "au", "cinéma"], answer: 2 }
+    ]
+  },
+  {
+    id: 8, classKey: "conjunction", avatar: "master",
+    title: "Chapitre 8 : La Place des Conjonctions",
+    subtitle: "La Place des Conjonctions",
+    html: `
+      <p>Pour leur dernière étape, nos héros arrivent sur une grande place animée : la Place des Conjonctions, où les mots relient harmonieusement les phrases et les idées.</p>
+
+      <div class="character">
+        <div class="character-avatar" aria-hidden="true">${AVATARS.master}</div>
+        <div>
+          <h3>Le Maître des Conjonctions</h3>
+          <p>« Sur cette place, nous créons des liens entre les mots et les phrases. Distinguez les conjonctions de coordination et de subordination : »</p>
+          <ul>
+            <li>« Mais » → conjonction de _____</li>
+            <li>« Parce que » → conjonction de _____</li>
+            <li>« Donc » → conjonction de _____</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grammar-tip conjunction-tip">
+        <h3>
+          Les Conjonctions
+          <button type="button" class="speak-btn" data-speak="Les conjonctions sont des mots invariables qui relient des éléments. Il y a les conjonctions de coordination et les conjonctions de subordination." aria-label="Écouter la définition des conjonctions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
+        </h3>
+        <p>Les conjonctions sont des mots invariables qui relient des éléments :</p>
+        <ul>
+          <li><strong>De coordination</strong> (mais, ou, et, donc, or, ni, car) — relient des éléments de même nature</li>
+          <li><strong>De subordination</strong> (que, quand, si, parce que...) — introduisent une proposition subordonnée</li>
+        </ul>
+        <p>Les conjonctions permettent de construire des phrases complexes et d'exprimer des relations logiques.</p>
+      </div>
+
+      <div class="memo-box">
+        <svg class="memo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+        <div>
+          <strong>Astuce mémo</strong>
+          Les conjonctions de coordination : <strong>M</strong>ais, <strong>O</strong>u, <strong>E</strong>t, <strong>D</strong>onc, <strong>O</strong>r, <strong>N</strong>i, <strong>C</strong>ar — retiens « MOEDONC » !
+        </div>
+      </div>
+
+      <div class="class-summary conjunction-summary">
+        <h3>Résumé : Les Conjonctions</h3>
+        <p><strong>Fonction :</strong> Relier des mots ou des propositions</p>
+        <p><strong>Caractéristiques :</strong></p>
+        <ul>
+          <li>Mots invariables</li>
+          <li>Deux types principaux : coordination et subordination</li>
+          <li>Coordination : mais, ou, et, donc, or, ni, car</li>
+          <li>Subordination : que, quand, si, comme, puisque, etc.</li>
+        </ul>
+        <p><strong>Exemples :</strong> et (coord.), mais (coord.), que (sub.), parce que (sub.)</p>
+      </div>
+
+      <div class="grammar-tip noun-tip">
+        <h3>Félicitations !</h3>
+        <p>Vous avez maintenant exploré les huit classes grammaticales principales de la langue française ! Chaque type de mot a son rôle à jouer dans la construction des phrases et l'expression des idées.</p>
+        <p>Grammo et Léa sont très fiers de vous ! Continuez à pratiquer pour maîtriser parfaitement ces concepts.</p>
+      </div>
+    `,
+    quiz: [
+      { question: "Quel mot est une conjonction de coordination ?", options: ["Parce que", "Mais", "Quand", "Si"], answer: 1 },
+      { question: "Quelle conjonction introduit une cause ?", options: ["et", "mais", "car", "ou"], answer: 2 },
+      { question: "Quelle est la conjonction dans : « Je reste car il pleut » ?", options: ["Je", "reste", "car", "pleut"], answer: 2 }
+    ]
+  }
+];
+
+/* ============================================================
+   État
+   ============================================================ */
+const state = {
+  currentChapter: 0,
+  completed: new Set(),
+  storageKey: "cite-grammaticale-progress-v2"
+};
+
+/* ============================================================
+   Références DOM
+   ============================================================ */
+const el = {
+  grid: document.getElementById("chapters-grid"),
+  title: document.getElementById("chapter-title"),
+  body: document.getElementById("chapter-body"),
+  progressBar: document.getElementById("progress-bar"),
+  progressFill: document.getElementById("story-progress"),
+  progressText: document.getElementById("progress-text"),
+  resumeBtn: document.getElementById("resume-btn"),
+  resetBtn: document.getElementById("reset-btn"),
+  quizSection: document.getElementById("quiz-section"),
+  quizForm: document.getElementById("quiz-form"),
+  quizQuestions: document.getElementById("quiz-questions"),
+  quizFeedback: document.getElementById("quiz-feedback"),
+  quizSubmit: document.getElementById("quiz-submit"),
+  quizRetry: document.getElementById("quiz-retry"),
+  quizNext: document.getElementById("quiz-next"),
+  currentYear: document.getElementById("currentYear")
+};
+
+/* ============================================================
+   Persistance
+   ============================================================ */
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(state.storageKey);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (Array.isArray(data.completed)) {
+      state.completed = new Set(data.completed);
+    }
+  } catch (e) {}
+}
+
+function saveProgress(){
+  try{
+    localStorage.setItem(state.storageKey, JSON.stringify({
+      completed: Array.from(state.completed)
+    }));
+  } catch (e) {}
+}
+
+function resetProgress(){
+  if (!confirm("Réinitialiser toute la progression ? Cette action est irréversible.")) return;
+  state.completed.clear();
+  try{ localStorage.removeItem(state.storageKey); } catch(e){}
+  updateProgressUI();
+  renderChaptersGrid();
+  el.resumeBtn.hidden = true;
+  el.resetBtn.hidden = true;
+  loadChapter(1, { scroll: true });
+}
+
+/* ============================================================
+   Rendu de la grille des chapitres
+   ============================================================ */
+function renderChaptersGrid(){
+  const frag = document.createDocumentFragment();
+
+  CHAPTERS.forEach(ch => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chapter-card";
+    btn.dataset.chapter = String(ch.id);
+    btn.dataset.class = ch.classKey;
+    btn.dataset.done = state.completed.has(ch.id) ? "true" : "false";
+    btn.setAttribute("role", "listitem");
+
+    const iconWrap = document.createElement("span");
+    iconWrap.className = "card-icon";
+    iconWrap.style.color = `var(--${ch.classKey})`;
+    iconWrap.innerHTML = ICONS[ch.classKey];
+
+    const textWrap = document.createElement("span");
+    textWrap.className = "card-text";
+
+    const title = document.createElement("span");
+    title.className = "card-title";
+    title.textContent = ch.subtitle;
+
+    const sub = document.createElement("span");
+    sub.className = "card-sub";
+    sub.textContent = state.completed.has(ch.id) ? "Terminé ✓" : `Chapitre ${ch.id}`;
+
+    textWrap.appendChild(title);
+    textWrap.appendChild(sub);
+    btn.appendChild(iconWrap);
+    btn.appendChild(textWrap);
+
+    btn.addEventListener("click", () => loadChapter(ch.id, { scroll: true }));
+
+    frag.appendChild(btn);
+  });
+
+  el.grid.replaceChildren(frag);
+}
+
+/* ============================================================
+   Barre de progression
+   ============================================================ */
+function updateProgressUI(){
+  const total = CHAPTERS.length;
+  const done = state.completed.size;
+  const pct = Math.round((done / total) * 100);
+
+  el.progressFill.style.width = pct + "%";
+  el.progressBar.setAttribute("aria-valuenow", String(pct));
+  el.progressText.textContent = `${done} chapitre${done > 1 ? "s" : ""} terminé${done > 1 ? "s" : ""} sur ${total}`;
+
+  el.resumeBtn.hidden = done === 0 || done === total;
+  el.resetBtn.hidden = done === 0;
+
+  // Mettre à jour l'état "done" des cartes
+  el.grid.querySelectorAll(".chapter-card").forEach(card => {
+    const chId = Number(card.dataset.chapter);
+    const isDone = state.completed.has(chId);
+    card.dataset.done = isDone ? "true" : "false";
+    const sub = card.querySelector(".card-sub");
+    if (sub) sub.textContent = isDone ? "Terminé ✓" : `Chapitre ${chId}`;
+  });
+}
+
+function setActiveChapter(chapterId){
+  el.grid.querySelectorAll(".chapter-card").forEach(card => {
+    if (Number(card.dataset.chapter) === chapterId) {
+      card.setAttribute("aria-current", "true");
+    } else {
+      card.removeAttribute("aria-current");
+    }
+  });
+}
+
+/* ============================================================
+   Quiz
+   ============================================================ */
+function renderQuiz(chapter){
+  const frag = document.createDocumentFragment();
+
+  chapter.quiz.forEach((q, i) => {
+    const fieldset = document.createElement("fieldset");
+    fieldset.className = "quiz-question";
+
+    const legend = document.createElement("legend");
+    legend.textContent = `Question ${i + 1} : ${q.question}`;
+    fieldset.appendChild(legend);
+
+    q.options.forEach((opt, j) => {
+      const id = `q-${chapter.id}-${i}-${j}`;
+      const wrapper = document.createElement("div");
+      wrapper.className = "quiz-option";
+      wrapper.dataset.questionIndex = String(i);
+      wrapper.dataset.optionIndex = String(j);
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q-${chapter.id}-${i}`;
+      input.id = id;
+      input.value = String(j);
+
+      const label = document.createElement("label");
+      label.htmlFor = id;
+      label.textContent = opt;
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(label);
+      fieldset.appendChild(wrapper);
+    });
+
+    frag.appendChild(fieldset);
+  });
+
+  el.quizQuestions.replaceChildren(frag);
+  el.quizFeedback.replaceChildren();
+  el.quizSubmit.hidden = false;
+  el.quizSubmit.disabled = false;
+  el.quizRetry.hidden = true;
+  el.quizNext.hidden = true;
+}
+
+function loadChapter(chapterNum, { scroll = false } = {}){
+  const chapter = CHAPTERS[chapterNum - 1];
+  if (!chapter) return;
+
+  state.currentChapter = chapterNum;
+
+  // Titre avec icône
+  const iconColor = `var(--${chapter.classKey})`;
+  el.title.innerHTML = "";
+  const iconSpan = document.createElement("span");
+  iconSpan.className = "chapter-emoji";
+  iconSpan.style.color = iconColor;
+  iconSpan.innerHTML = ICONS[chapter.classKey];
+  iconSpan.setAttribute("aria-hidden", "true");
+  // L'icône SVG a une viewBox 24x24, on la dimensionne via CSS
+  iconSpan.querySelector("svg").style.width = "100%";
+  iconSpan.querySelector("svg").style.height = "100%";
+
+  const titleText = document.createTextNode(chapter.title);
+  el.title.appendChild(iconSpan);
+  el.title.appendChild(titleText);
+
+  el.body.innerHTML = chapter.html;
+
+  setActiveChapter(chapterNum);
+  updateProgressUI();
+
+  el.quizSection.hidden = false;
+  renderQuiz(chapter);
+
+  if (scroll) {
+    el.title.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function checkAnswers(){
+  const chapter = CHAPTERS[state.currentChapter - 1];
+  if (!chapter) return;
+
+  let score = 0;
+  const feedbackParts = [];
+
+  chapter.quiz.forEach((q, i) => {
+    const selected = el.quizForm.querySelector(`input[name="q-${chapter.id}-${i}"]:checked`);
+    const selectedValue = selected ? Number(selected.value) : -1;
+
+    const options = el.quizForm.querySelectorAll(`.quiz-option[data-question-index="${i}"]`);
+    options.forEach(opt => {
+      const optIndex = Number(opt.dataset.optionIndex);
+      opt.classList.remove("is-correct", "is-wrong");
+      if (optIndex === q.answer) {
+        opt.classList.add("is-correct");
+      } else if (optIndex === selectedValue && selectedValue !== -1) {
+        opt.classList.add("is-wrong");
+      }
+    });
+
+    if (selectedValue === q.answer) {
+      score++;
+      feedbackParts.push({ type: "correct", text: `Question ${i + 1} : Correct.` });
+    } else if (selectedValue === -1) {
+      feedbackParts.push({ type: "wrong", text: `Question ${i + 1} : Aucune réponse. La bonne réponse était « ${q.options[q.answer]} ».` });
+    } else {
+      feedbackParts.push({ type: "wrong", text: `Question ${i + 1} : Incorrect. La bonne réponse était « ${q.options[q.answer]} ».` });
+    }
+  });
+
+  const percentage = Math.round((score / chapter.quiz.length) * 100);
+  const passed = percentage >= 70;
+
+  const fbFrag = document.createDocumentFragment();
+  feedbackParts.forEach(part => {
+    const p = document.createElement("p");
+    p.className = part.type === "correct" ? "fb-correct" : "fb-wrong";
+    p.textContent = part.text;
+    fbFrag.appendChild(p);
+  });
+
+  const scoreP = document.createElement("p");
+  scoreP.className = "fb-score";
+  scoreP.textContent = `Score final : ${score}/${chapter.quiz.length} (${percentage} %)`;
+  fbFrag.appendChild(scoreP);
+
+  const verdictP = document.createElement("p");
+  if (passed) {
+    verdictP.textContent = state.currentChapter < CHAPTERS.length
+      ? "Félicitations ! Vous pouvez passer au chapitre suivant."
+      : "Félicitations ! Vous avez terminé toutes les classes grammaticales !";
+  } else {
+    verdictP.textContent = "Révisez ce chapitre et réessayez pour mieux maîtriser ces concepts.";
+  }
+  fbFrag.appendChild(verdictP);
+
+  el.quizFeedback.replaceChildren(fbFrag);
+
+  el.quizSubmit.disabled = true;
+
+  if (passed) {
+    state.completed.add(chapter.id);
+    saveProgress();
+    updateProgressUI();
+
+    if (state.currentChapter < CHAPTERS.length) {
+      const nextChapter = CHAPTERS[state.currentChapter];
+      el.quizNext.textContent = `Chapitre ${nextChapter.id} : ${nextChapter.subtitle}`;
+      el.quizNext.className = "chapter-btn " + nextChapter.classKey + "-btn";
+      el.quizNext.hidden = false;
+      el.quizNext.onclick = () => loadChapter(nextChapter.id, { scroll: true });
+    }
+  } else {
+    el.quizRetry.hidden = false;
+    el.quizRetry.onclick = () => loadChapter(state.currentChapter, { scroll: true });
+  }
+}
+
+/* ============================================================
+   Synthèse vocale
+   ============================================================ */
+const synth = window.speechSynthesis || null;
+let currentUtterance = null;
+
+function speak(text, btn){
+  if (!synth) {
+    btn?.setAttribute("aria-label", "Synthèse vocale non disponible");
+    return;
+  }
+  // Arrêter toute lecture en cours
+  synth.cancel();
+
+  // Feedback visuel
+  document.querySelectorAll(".speak-btn.is-speaking").forEach(b => b.classList.remove("is-speaking"));
+  btn?.classList.add("is-speaking");
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "fr-FR";
+  u.rate = 0.92;
+  u.pitch = 1;
+
+  // Choisir une voix française si disponible
+  const voices = synth.getVoices();
+  const frVoice = voices.find(v => v.lang.startsWith("fr"));
+  if (frVoice) u.voice = frVoice;
+
+  u.onend = () => btn?.classList.remove("is-speaking");
+  u.onerror = () => btn?.classList.remove("is-speaking");
+
+  currentUtterance = u;
+  synth.speak(u);
+}
+
+/* ============================================================
+   Initialisation
+   ============================================================ */
+function init(){
+  if (el.currentYear) el.currentYear.textContent = new Date().getFullYear();
+
+  loadProgress();
+  renderChaptersGrid();
+  updateProgressUI();
+
+  // Délégation pour les boutons "Écouter"
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".speak-btn");
+    if (!btn) return;
+    const text = btn.dataset.speak;
+    if (text) speak(text, btn);
+  });
+
+  // Bouton reprendre
+  el.resumeBtn.addEventListener("click", () => {
+    const next = CHAPTERS.find(c => !state.completed.has(c.id));
+    if (next) loadChapter(next.id, { scroll: true });
+  });
+
+  // Bouton réinitialiser
+  el.resetBtn.addEventListener("click", resetProgress);
+
+  // Quiz
+  el.quizForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    checkAnswers();
+  });
+
+  // Si un chapitre est déjà complété, prévenir discrètement
+  if (state.completed.size > 0 && state.completed.size < CHAPTERS.length) {
+    const next = CHAPTERS.find(c => !state.completed.has(c.id));
+    if (next) {
+      el.resumeBtn.textContent = `Reprendre : ${next.subtitle}`;
+    }
+  }
+
+  // Enregistrement du service worker (PWA)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').catch(() => {
+        // Silencieux : la PWA est optionnelle
+      });
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
