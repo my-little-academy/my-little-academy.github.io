@@ -7,6 +7,12 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
         
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         :root {
             --primary-color: #5D4037;
             --secondary-color: #8D6E63;
@@ -118,7 +124,6 @@
             font-size: 1.8rem;
             margin-top: 0;
             text-align: center;
-           
             display: inline-block;
             left: 50%;
             transform: translateX(-50%);
@@ -348,6 +353,117 @@
             z-index: 100;
             filter: drop-shadow(0 5px 5px rgba(0,0,0,0.3));
         }
+
+        /* ===== أزرار التنقل الجديدة ===== */
+        .nav-buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px auto 10px;
+            flex-wrap: wrap;
+        }
+
+        .magic-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 60px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.3);
+            border: 4px dotted #fff;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-align: center;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .magic-home-btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.5);
+            background: linear-gradient(135deg, #ff8e53 0%, #ff6b6b 100%);
+        }
+
+        .magic-home-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .magic-home-btn:hover::before {
+            left: 100%;
+        }
+
+        .sparkle {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: #ffcc00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transform: rotate(20deg);
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(20deg); }
+            50% { transform: scale(1.3) rotate(30deg); }
+        }
+
+        /* زر السهم للأعلى */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #5D4037 0%, #D7CCC8 100%);
+            color: white;
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 990;
+        }
+
+        .scroll-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            background: linear-gradient(135deg, #8D6E63 0%, #5D4037 100%);
+        }
         
         footer {
             text-align: center;
@@ -506,10 +622,23 @@
             .valley {
                 width: 150px;
             }
+
+            .scroll-top-btn {
+                bottom: 15px;
+                left: 15px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- زر السهم للأعلى -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="العودة للأعلى">
+        ⬆️
+    </button>
+
     <header>
         <div class="container">
             <h1>حصار الشعب: ثلاث سنوات من الصمود</h1>
@@ -629,6 +758,14 @@
                 <div class="survival-result" id="survival-result"></div>
             </div>
         </div>
+
+        <!-- أزرار العودة -->
+        <div class="nav-buttons-container">
+            <a href="index.html" class="magic-home-btn">
+                🏠 صفحة السيرة النبوية
+                <span class="sparkle">🌟</span>
+            </a>
+        </div>
     </div>
     
     <!-- رسالة منبثقة لمشهد الحصار -->
@@ -694,6 +831,24 @@
     <img src="../../images/New folder (4)/Untitled-1.png" alt="شعب أبي طالب" class="valley">
     
     <script>
+        // إظهار/إخفاء زر السهم للأعلى عند التمرير
+        window.addEventListener('scroll', function() {
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // وظيفة زر العودة للأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
         // إنشاء تأثيرات المعاناة
         function createHardshipEffects() {
             const container = document.querySelector('.container');
@@ -716,7 +871,6 @@
                 }, 5000);
             }
             
-            // عرض رسالة منبثقة جميلة
             showModal('siege-modal', 'أوراق الشجر', `
                 <div style="text-align: center;">
                     <p style="font-size: 1.2rem; margin-bottom: 20px;">هذه الأوراق ترمز إلى ما أكله المسلمون من شدة الجوع أثناء الحصار</p>
@@ -738,8 +892,8 @@
         // وظائف إدارة الرسائل المنبثقة
         function showModal(modalId, title, content) {
             const modal = document.getElementById(modalId);
-            if (title) modal.querySelector('.modal-header h2').textContent = title;
-            if (content) modal.querySelector('.modal-body').innerHTML = content;
+            if (title && modal.querySelector('.modal-header h2')) modal.querySelector('.modal-header h2').textContent = title;
+            if (content && modal.querySelector('.modal-body')) modal.querySelector('.modal-body').innerHTML = content;
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
@@ -764,29 +918,30 @@
                 createHardshipEffects();
             }, 1000);
             
-            // جعل عناصر الخط الزمني قابلة للسحب
             makeTimelineDraggable();
         });
         
         // لعبة الأسئلة
+        let isAnswering = false;
+        
         function checkAnswer(selectedOption, type) {
+            if (isAnswering) return;
+            isAnswering = true;
+
             const options = selectedOption.parentElement.children;
             const result = selectedOption.parentElement.nextElementSibling;
             
-            // إزالة أي تصنيفات سابقة
             for (let option of options) {
+                option.style.pointerEvents = 'none';
                 option.classList.remove('correct', 'wrong');
             }
             
-            // تصنيف الإجابة المحددة
             selectedOption.classList.add(type);
             
-            // عرض النتيجة
             if (type === 'correct') {
                 result.textContent = 'إجابة صحيحة! أحسنت!';
                 result.style.color = 'var(--correct-color)';
                 
-                // تغيير السؤال بعد فترة
                 setTimeout(() => {
                     const questions = [
                         {
@@ -826,10 +981,19 @@
                     });
                     
                     result.textContent = '';
+                    isAnswering = false;
                 }, 1500);
             } else {
                 result.textContent = 'إجابة خاطئة، حاول مرة أخرى!';
                 result.style.color = 'var(--wrong-color)';
+                setTimeout(() => {
+                    isAnswering = false;
+                    for (let option of options) {
+                        option.style.pointerEvents = 'auto';
+                        option.classList.remove('correct', 'wrong');
+                    }
+                    result.textContent = '';
+                }, 1500);
             }
         }
         
@@ -840,12 +1004,14 @@
                 event.draggable = true;
                 
                 event.addEventListener('dragstart', function(e) {
-                    e.dataTransfer.setData('text/plain', this.id);
+                    e.dataTransfer.setData('text/plain', this.textContent);
+                    this.classList.add('dragging');
                     setTimeout(() => (this.style.opacity = '0.4'), 0);
                 });
                 
                 event.addEventListener('dragend', function() {
                     this.style.opacity = '1';
+                    this.classList.remove('dragging');
                 });
             });
             
@@ -904,19 +1070,22 @@
         }
         
         // لعبة اتخاذ القرار
+        let isSurvivalAnswered = false;
+        
         function selectSurvivalChoice(selectedOption, type) {
+            if (isSurvivalAnswered) return;
+            isSurvivalAnswered = true;
+
             const options = selectedOption.parentElement.children;
             const result = document.getElementById('survival-result');
             
-            // إزالة أي تصنيفات سابقة
             for (let option of options) {
                 option.classList.remove('selected');
+                option.style.pointerEvents = 'none';
             }
             
-            // تصنيف الإجابة المحددة
             selectedOption.classList.add('selected');
             
-            // عرض النتيجة
             if (type === 'correct') {
                 result.textContent = 'اختيار صحيح! هذا ما فعله المسلمون!';
                 result.style.color = 'var(--correct-color)';
@@ -927,6 +1096,15 @@
                 result.textContent = 'اختيار غير صحيح، المسلمون ثبتوا على دينهم!';
                 result.style.color = 'var(--wrong-color)';
             }
+            
+            setTimeout(() => {
+                isSurvivalAnswered = false;
+                for (let option of options) {
+                    option.classList.remove('selected');
+                    option.style.pointerEvents = 'auto';
+                }
+                result.textContent = '';
+            }, 3000);
         }
     </script>
 </body>

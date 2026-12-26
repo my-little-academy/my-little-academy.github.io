@@ -2,31 +2,25 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سورة القارعة - شرح وتفاعل</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
-* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Amiri:wght@400;700&display=swap');
 
-/* ===== نظام التصميم الموحّد (الاتساق — Bastien: C) ===== */
-:root {
-  --font-base:'Tajawal',sans-serif;
-  --font-quran:'Amiri',serif;
-
-  /* ألوان دلالية ثابتة — الدلالة (Bastien: S) */
-  --c-quran:#2e7d32;      --c-quran-bg:#e8f5e9;   --c-quran-border:#81c784;
-  --c-quran-dark:#1b5e20;
-
-  --c-primary:#ff8f00;
-  --c-primary-dark:#e65100;
-  --c-text:#37474f;
-  --c-text-strong:#263238;
-  --c-surface:#ffffff;
-  --c-bg:#fffdf7;
-  --c-success:#2e7d32;
-  --c-error:#c62828;
-  --c-warning:#f9a825;
-
+:root{
+  --quran:#2e7d32;
+  --quran-dark:#1b5e20;
+  --quran-bg:#e8f5e9;
+  --quran-border:#81c784;
+  --primary:#ff8f00;
+  --primary-dark:#e65100;
+  --text:#37474f;
+  --text-strong:#263238;
+  --surface:#ffffff;
+  --bg:#fffdf7;
+  --success:#2e7d32;
+  --error:#c62828;
+  --warning:#f9a825;
   --radius-sm:12px;
   --radius-md:24px;
   --radius-lg:40px;
@@ -35,456 +29,566 @@
   --space-3:24px;
   --space-4:32px;
   --space-5:48px;
+  --shadow-soft:0 8px 24px rgba(46,125,50,.14);
+  --shadow-hover:0 14px 34px rgba(46,125,50,.22);
 }
 
-html { font-size:16px; scroll-behavior:smooth; }
+*{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
 
-body {
-  font-family: var(--font-base);
-  background: linear-gradient(180deg,#e8f5e9 0%,#fffde7 50%,#fce4ec 100%);
-  color: var(--c-text);
+body{
+  font-family:'Tajawal',sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(46,125,50,.12), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(255,143,0,.12), transparent 50%),
+    linear-gradient(180deg,#e8f5e9 0%,#fffde7 50%,#fce4ec 100%);
+  color:var(--text);
+  margin:0;
+  padding:0;
+  line-height:1.75;
   min-height:100vh;
-  line-height:1.6;
 }
 
-a { text-decoration:none; color:inherit; }
+a{text-decoration:none;color:inherit;display:block}
 
-.container { max-width:1000px; margin:0 auto; padding: 0 var(--space-2); }
+.container{max-width:1000px;margin:0 auto;padding:0 var(--space-2)}
+
+/* ===== زر العودة إلى الرئيسية ===== */
+.home-btn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:linear-gradient(135deg,var(--quran),var(--quran-dark));
+  color:#fff;
+  padding:10px 18px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:700;
+  font-family:inherit;
+  font-size:1rem;
+  box-shadow:0 6px 18px rgba(46,125,50,.35);
+  z-index:300;
+  transition:transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.home-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(46,125,50,.5);filter:brightness(1.06)}
+.home-btn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+/* ===== سهم العودة إلى أعلى الصفحة ===== */
+.scroll-top{
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:none;
+  background:linear-gradient(135deg,var(--quran),var(--quran-dark));
+  color:#fff;
+  font-size:1.4rem;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(46,125,50,.35);
+  z-index:300;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  transition:transform .25s ease, box-shadow .25s ease;
+  font-family:inherit;
+}
+.scroll-top.visible{display:flex}
+.scroll-top:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(46,125,50,.5)}
+.scroll-top:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+/* ===== مسار التنقل ===== */
+.breadcrumb{
+  padding:8px 20px;
+  font-size:.95rem;
+  color:#4b5563;
+  margin:0 auto 8px;
+  max-width:1000px;
+}
+.breadcrumb a{color:var(--quran);text-decoration:none;font-weight:700}
+.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb span[aria-hidden]{margin:0 6px;color:#9ca3af}
 
 /* ===== شريط علوي ثابت ===== */
-.topbar {
-  position: sticky; top:0; z-index:100;
-  background: rgba(255,255,255,0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 3px solid var(--c-quran);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  padding: var(--space-1) var(--space-2);
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:3px solid var(--quran);
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  padding:var(--space-1) var(--space-2);
 }
-.topbar-inner {
-  max-width:1000px; margin:0 auto;
-  display:flex; align-items:center; justify-content:space-between;
-  gap: var(--space-2); flex-wrap:wrap;
+.topbar-inner{
+  max-width:1000px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-2);
+  flex-wrap:wrap;
 }
-.brand {
-  display:flex; align-items:center; gap:8px;
-  font-weight:900; color:var(--c-quran-dark);
-  font-size: clamp(16px,3vw,22px);
+.brand{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  color:var(--quran-dark);
+  font-size:clamp(16px,3vw,22px);
 }
-.brand-emoji { font-size:1.4em; }
-.home-link {
-  background: var(--c-primary); color:#3e2723;
-  padding: 8px 18px; border-radius: var(--radius-md);
-  font-weight:700; font-size: clamp(13px,2.6vw,15px);
-  min-height: 44px; display:inline-flex; align-items:center; gap:6px;
-  border: 3px solid #fff;
-  box-shadow: 0 5px 0 var(--c-primary-dark);
-  transition: transform .15s ease;
+.brand-emoji{font-size:1.4em}
+.topbar-home{
+  background:var(--primary);
+  color:#3e2723;
+  padding:8px 18px;
+  border-radius:var(--radius-md);
+  font-weight:700;
+  font-size:clamp(13px,2.6vw,15px);
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:3px solid #fff;
+  box-shadow:0 5px 0 var(--primary-dark);
+  transition:transform .15s ease;
 }
-.home-link:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-primary-dark); }
-.home-link:focus-visible { outline: 4px solid var(--c-primary); outline-offset: 3px; }
+.topbar-home:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--primary-dark)}
+.topbar-home:focus-visible{outline:4px solid var(--primary);outline-offset:3px}
 
 /* ===== رأس السورة ===== */
-.surah-hero {
-  background: linear-gradient(145deg,#fff8e1,#ffe082);
-  border: 5px solid var(--c-quran);
-  border-radius: var(--radius-lg) var(--radius-lg) 80px 80px;
-  padding: clamp(20px,4vw,40px);
-  margin: var(--space-4) auto;
+.surah-hero{
+  background:linear-gradient(145deg,#fff8e1,#ffe082);
+  border:5px solid var(--quran);
+  border-radius:var(--radius-lg) var(--radius-lg) 80px 80px;
+  padding:clamp(20px,4vw,40px);
+  margin:var(--space-4) auto;
   text-align:center;
-  box-shadow: 0 10px 0 var(--c-quran), 0 16px 32px rgba(46,125,50,0.2);
+  box-shadow:0 10px 0 var(--quran), 0 16px 32px rgba(46,125,50,.2);
+  position:relative;
+  overflow:hidden;
 }
-.hero-emoji { font-size: clamp(44px,10vw,72px); display:block; margin-bottom: var(--space-2); }
-.surah-title {
-  font-family: var(--font-quran);
-  font-size: clamp(28px,6.5vw,48px);
+.surah-hero::before{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  background:radial-gradient(circle at 20% 20%, rgba(255,255,255,.45), transparent 45%),
+             radial-gradient(circle at 80% 80%, rgba(255,255,255,.35), transparent 50%);
+  pointer-events:none;
+}
+.hero-emoji{
+  font-size:clamp(44px,10vw,72px);
+  display:block;
+  margin-bottom:var(--space-2);
+  position:relative;
+}
+.surah-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(28px,6.5vw,48px);
   font-weight:900;
-  color: var(--c-quran);
-  text-shadow: 2px 2px 0 #ffe0b2;
-  margin-bottom: 8px;
+  color:var(--quran);
+  text-shadow:2px 2px 0 #ffe0b2;
+  margin-bottom:8px;
+  position:relative;
 }
-.surah-subtitle {
+.surah-subtitle{
   display:inline-block;
-  font-size: clamp(14px,3.2vw,18px);
-  font-weight:700; color:#4e342e;
+  font-size:clamp(14px,3.2vw,18px);
+  font-weight:700;
+  color:#4e342e;
   background:#fff3e0;
-  border:3px dashed var(--c-quran-border);
-  border-radius: var(--radius-md);
-  padding: 6px 18px;
+  border:3px dashed var(--quran-border);
+  border-radius:var(--radius-md);
+  padding:6px 18px;
+  position:relative;
 }
 
 /* ===== صندوق المحتوى ===== */
-.content-box {
+.content-box{
   background:#fff;
-  border: 4px solid var(--c-quran-border);
-  border-radius: var(--radius-lg);
-  padding: clamp(16px,3.5vw,28px);
-  margin: var(--space-3) 0;
-  box-shadow: 0 8px 0 var(--c-quran-border);
+  border:4px solid var(--quran-border);
+  border-radius:var(--radius-lg);
+  padding:clamp(16px,3.5vw,28px);
+  margin:var(--space-3) 0;
+  box-shadow:var(--shadow-soft);
 }
-.content-box h2 {
+.content-box h2{
   text-align:center;
-  font-family: var(--font-quran);
-  font-size: clamp(20px,4.5vw,30px);
+  font-family:'Amiri',serif;
+  font-size:clamp(20px,4.5vw,30px);
   font-weight:900;
-  color: var(--c-quran);
-  margin-bottom: var(--space-2);
+  color:var(--quran);
+  margin:0 0 var(--space-2);
 }
-.content-box h3 {
-  font-family: var(--font-quran);
-  font-size: clamp(16px,3.4vw,20px);
-  color: var(--c-quran-dark);
-  margin: var(--space-2) 0 8px;
+.content-box h3{
+  font-family:'Amiri',serif;
+  font-size:clamp(16px,3.4vw,20px);
+  color:var(--quran-dark);
+  margin:var(--space-2) 0 8px;
 }
-.content-box p {
-  font-size: clamp(14px,3vw,17px);
-  color: var(--c-text);
+.content-box p{
+  font-size:clamp(14px,3vw,17px);
+  color:var(--text);
   line-height:1.9;
-  margin-bottom: var(--space-2);
+  margin:0 0 var(--space-2);
 }
 
 /* ===== الآية الكريمة ===== */
-.verse-box {
-  background: var(--c-quran-bg);
-  border: 3px dashed var(--c-quran);
-  border-radius: var(--radius-md);
-  padding: clamp(16px,3.5vw,28px);
-  margin: var(--space-3) 0;
+.verse-box{
+  background:var(--quran-bg);
+  border:3px dashed var(--quran);
+  border-radius:var(--radius-md);
+  padding:clamp(16px,3.5vw,28px);
+  margin:var(--space-3) 0;
   text-align:center;
-  font-family: var(--font-quran);
-  font-size: clamp(18px,4.5vw,28px);
+  font-family:'Amiri',serif;
+  font-size:clamp(18px,4.5vw,28px);
   font-weight:700;
-  color: var(--c-quran-dark);
+  color:var(--quran-dark);
   line-height:2.2;
 }
-.ayah-num {
-  color: var(--c-primary-dark);
-  font-weight:900;
-}
+.ayah-num{color:var(--primary-dark);font-weight:900}
 
-/* ===== لمسة خصوصية سورة القارعة: بطاقة الميزان ===== */
-.scale-card {
-  display:flex; align-items:center; gap:12px;
-  background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
-  border: 4px solid var(--c-quran);
-  border-radius: var(--radius-md);
-  padding: 12px 18px;
-  margin: var(--space-2) auto;
-  font-family: var(--font-quran);
-  font-size: clamp(14px,3vw,18px);
+/* ===== بطاقات الميزان (لمسة سورة القارعة) ===== */
+.scale-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(135deg,#e8f5e9,#c8e6c9);
+  border:4px solid var(--quran);
+  border-radius:var(--radius-md);
+  padding:12px 18px;
+  margin:var(--space-2) auto;
+  font-family:'Amiri',serif;
+  font-size:clamp(14px,3vw,18px);
   font-weight:900;
-  color: var(--c-quran-dark);
-  box-shadow: 0 6px 0 var(--c-quran-border);
+  color:var(--quran-dark);
+  box-shadow:0 6px 0 var(--quran-border);
 }
-.scale-card .scale-icon {
-  font-size: 1.8em;
-  flex-shrink:0;
-}
+.scale-card .scale-icon{font-size:1.8em;flex-shrink:0}
 
 /* ===== بطاقة الهاوية ===== */
-.hawiya-strip {
-  background: linear-gradient(135deg,#ffebee,#ffcdd2);
-  border: 4px solid var(--c-error);
-  border-radius: var(--radius-md);
-  padding: 14px 20px;
-  margin: var(--space-2) auto;
+.hawiya-strip{
+  background:linear-gradient(135deg,#ffebee,#ffcdd2);
+  border:4px solid var(--error);
+  border-radius:var(--radius-md);
+  padding:14px 20px;
+  margin:var(--space-2) auto;
   text-align:center;
-  font-family: var(--font-quran);
-  font-size: clamp(15px,3.2vw,19px);
+  font-family:'Amiri',serif;
+  font-size:clamp(15px,3.2vw,19px);
   font-weight:900;
-  color: var(--c-error);
-  box-shadow: 0 6px 0 #ef9a9a;
+  color:var(--error);
+  box-shadow:0 6px 0 #ef9a9a;
 }
 
 /* ===== المفردات ===== */
-.vocab-grid {
+.vocab-grid{
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
-  gap: var(--space-3);
-  margin: var(--space-2) 0;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--space-3);
+  margin:var(--space-2) 0;
 }
-.vocab-card {
-  background: var(--c-quran-bg);
-  border: 3px solid var(--c-quran-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-2);
+.vocab-card{
+  background:var(--quran-bg);
+  border:3px solid var(--quran-border);
+  border-radius:var(--radius-md);
+  padding:var(--space-2);
 }
-.vocab-card p {
-  font-size: clamp(13px,2.8vw,15px);
-  color: var(--c-text);
+.vocab-card p{
+  font-size:clamp(13px,2.8vw,15px);
+  color:var(--text);
   line-height:1.8;
-  margin-bottom: 8px;
+  margin-bottom:8px;
 }
-.highlight {
-  font-family: var(--font-quran);
+.highlight{
+  font-family:'Amiri',serif;
   font-weight:700;
-  color: var(--c-quran-dark);
-  background: rgba(46,125,50,0.15);
-  padding: 2px 6px;
-  border-radius: 6px;
+  color:var(--quran-dark);
+  background:rgba(46,125,50,.15);
+  padding:2px 6px;
+  border-radius:6px;
 }
 
 /* ===== الأنشطة ===== */
-.activities-grid {
+.activities-grid{
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
-  gap: var(--space-3);
-  margin: var(--space-2) 0;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:var(--space-3);
+  margin:var(--space-2) 0;
 }
-.activity {
+.activity{
   background:#fff;
-  border: 4px solid var(--c-quran-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-2);
-  box-shadow: 0 6px 0 var(--c-quran-border);
+  border:4px solid var(--quran-border);
+  border-radius:var(--radius-lg);
+  padding:var(--space-2);
+  box-shadow:0 6px 0 var(--quran-border);
 }
-.activity h3 {
-  font-family: var(--font-quran);
-  font-size: clamp(15px,3.2vw,18px);
-  color: var(--c-quran);
-  margin-bottom: var(--space-1);
+.activity h3{
+  font-family:'Amiri',serif;
+  font-size:clamp(15px,3.2vw,18px);
+  color:var(--quran);
+  margin:0 0 var(--space-1);
 }
-.activity p {
-  font-size: clamp(13px,2.8vw,15px);
-  color: var(--c-text);
-  margin-bottom: var(--space-1);
+.activity p{
+  font-size:clamp(13px,2.8vw,15px);
+  color:var(--text);
+  margin:0 0 var(--space-1);
   line-height:1.7;
 }
 .activity textarea,
 .activity select,
-.activity input[type="text"] {
-  width: 100%;
-  padding: 10px 12px;
-  border: 3px solid var(--c-quran-border);
-  border-radius: var(--radius-md);
-  font-family: inherit;
-  font-size: clamp(13px,2.8vw,15px);
-  color: var(--c-text-strong);
+.activity input[type="text"]{
+  width:100%;
+  padding:10px 12px;
+  border:3px solid var(--quran-border);
+  border-radius:var(--radius-md);
+  font-family:inherit;
+  font-size:clamp(13px,2.8vw,15px);
+  color:var(--text-strong);
   background:#fff;
-  margin-bottom: var(--space-1);
-  min-height: 44px;
+  margin-bottom:var(--space-1);
+  min-height:44px;
 }
-.activity textarea { min-height: 80px; resize: vertical; }
+.activity textarea{min-height:80px;resize:vertical}
 .activity textarea:focus-visible,
 .activity select:focus-visible,
-.activity input:focus-visible { outline: 4px solid var(--c-quran); outline-offset: 2px; }
+.activity input:focus-visible{outline:4px solid var(--quran);outline-offset:2px}
 
-.checkbox-label {
-  display:flex; align-items:center; gap:10px;
-  padding: 8px 12px;
-  background: var(--c-quran-bg);
-  border: 3px solid var(--c-quran-border);
-  border-radius: var(--radius-md);
-  margin-bottom: 8px;
-  font-size: clamp(13px,2.8vw,15px);
+.checkbox-label{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  background:var(--quran-bg);
+  border:3px solid var(--quran-border);
+  border-radius:var(--radius-md);
+  margin-bottom:8px;
+  font-size:clamp(13px,2.8vw,15px);
   font-weight:700;
-  color: var(--c-quran-dark);
+  color:var(--quran-dark);
   cursor:pointer;
-  min-height: 44px;
+  min-height:44px;
 }
-.checkbox-label input[type="checkbox"] {
-  width: 20px; height: 20px;
-  accent-color: var(--c-quran);
+.checkbox-label input[type="checkbox"]{
+  width:20px;
+  height:20px;
+  accent-color:var(--quran);
   cursor:pointer;
 }
-.checkbox-label:focus-within { outline: 4px solid var(--c-quran); outline-offset: 2px; }
+.checkbox-label:focus-within{outline:4px solid var(--quran);outline-offset:2px}
 
 /* ===== الاختبار ===== */
-.quiz-question {
-  background: var(--c-quran-bg);
-  border: 3px solid var(--c-quran-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-2);
-  margin-bottom: var(--space-2);
+.quiz-question{
+  background:var(--quran-bg);
+  border:3px solid var(--quran-border);
+  border-radius:var(--radius-md);
+  padding:var(--space-2);
+  margin-bottom:var(--space-2);
 }
-.quiz-question p {
-  font-size: clamp(14px,3vw,17px);
+.quiz-question p{
+  font-size:clamp(14px,3vw,17px);
   font-weight:700;
-  color: var(--c-quran-dark);
-  margin-bottom: var(--space-1);
+  color:var(--quran-dark);
+  margin:0 0 var(--space-1);
 }
-.options {
+.options{
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-  gap: 8px;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:8px;
 }
-.option {
+.option{
   background:#fff;
-  border: 3px solid var(--c-quran-border);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  font-family: inherit;
-  font-size: clamp(13px,2.8vw,15px);
+  border:3px solid var(--quran-border);
+  border-radius:var(--radius-md);
+  padding:10px 14px;
+  font-family:inherit;
+  font-size:clamp(13px,2.8vw,15px);
   font-weight:700;
-  color: var(--c-quran-dark);
+  color:var(--quran-dark);
   cursor:pointer;
   text-align:right;
-  transition: all .2s ease;
-  min-height: 44px;
-  display:flex; align-items:center;
-  width: 100%;
+  transition:all .2s ease;
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  width:100%;
 }
-.option:hover:not(.disabled) { background: var(--c-quran-bg); border-color: var(--c-quran); transform: translateX(-4px); }
-.option:focus-visible { outline: 4px solid var(--c-quran); outline-offset: 2px; }
-.option.disabled { pointer-events:none; opacity:0.85; }
-.option.correct { background:#e8f5e9; border-color: var(--c-success); color: var(--c-success); }
-.option.wrong { background:#ffebee; border-color: var(--c-error); color: var(--c-error); }
+.option:hover:not(.disabled){background:var(--quran-bg);border-color:var(--quran);transform:translateX(-4px)}
+.option:focus-visible{outline:4px solid var(--quran);outline-offset:2px}
+.option.disabled{pointer-events:none;opacity:.85}
+.option.correct{background:#e8f5e9;border-color:var(--success);color:var(--success)}
+.option.wrong{background:#ffebee;border-color:var(--error);color:var(--error)}
 
 /* ===== الأزرار ===== */
-.btn {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px;
-  min-height: 44px;
-  padding: 10px 22px;
-  border-radius: var(--radius-md);
-  font-weight:700; font-size: clamp(14px,3vw,17px);
-  border: none; cursor:pointer;
-  transition: transform .15s ease, box-shadow .15s ease;
-  font-family: inherit;
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:10px 22px;
+  border-radius:var(--radius-md);
+  font-weight:700;
+  font-size:clamp(14px,3vw,17px);
+  border:none;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+  font-family:inherit;
   text-align:center;
 }
-.btn-quran {
-  background: var(--c-quran); color:#fff;
-  border: 3px solid #fff;
-  box-shadow: 0 5px 0 var(--c-quran-dark);
+.btn-quran{
+  background:var(--quran);
+  color:#fff;
+  border:3px solid #fff;
+  box-shadow:0 5px 0 var(--quran-dark);
 }
-.btn-quran:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-quran-dark); }
-.btn-quran:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-quran-dark); }
-.btn-quran:focus-visible { outline: 4px solid var(--c-quran-border); outline-offset: 3px; }
+.btn-quran:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--quran-dark)}
+.btn-quran:active{transform:translateY(3px);box-shadow:0 2px 0 var(--quran-dark)}
+.btn-quran:focus-visible{outline:4px solid var(--quran-border);outline-offset:3px}
 
-.btn-primary {
-  background: linear-gradient(45deg,#ffb300,#ff8f00);
+.btn-primary{
+  background:linear-gradient(45deg,#ffb300,#ff8f00);
   color:#3e2723;
-  border: 3px solid #fff;
-  box-shadow: 0 5px 0 var(--c-primary-dark);
+  border:3px solid #fff;
+  box-shadow:0 5px 0 var(--primary-dark);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 7px 0 var(--c-primary-dark); }
-.btn-primary:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-primary-dark); }
-.btn-primary:focus-visible { outline: 4px solid var(--c-primary); outline-offset: 3px; }
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--primary-dark)}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 2px 0 var(--primary-dark)}
+.btn-primary:focus-visible{outline:4px solid var(--primary);outline-offset:3px}
 
-.btn-row { display:flex; gap: 8px; flex-wrap:wrap; justify-content:center; margin-top: var(--space-2); }
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:var(--space-2)}
 
-.score-board {
+.score-board{
   display:inline-block;
-  background: #fff8e1;
-  border: 3px solid var(--c-primary);
-  border-radius: var(--radius-md);
-  padding: 8px 18px;
-  font-size: clamp(15px,3.2vw,18px);
+  background:#fff8e1;
+  border:3px solid var(--primary);
+  border-radius:var(--radius-md);
+  padding:8px 18px;
+  font-size:clamp(15px,3.2vw,18px);
   font-weight:900;
-  color: var(--c-primary-dark);
-  margin: var(--space-1) 0;
+  color:var(--primary-dark);
+  margin:var(--space-1) 0;
 }
-.feedback {
-  margin-top: var(--space-1);
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  font-size: clamp(13px,2.8vw,15px);
+
+.feedback{
+  margin-top:var(--space-1);
+  padding:10px 14px;
+  border-radius:var(--radius-md);
+  font-size:clamp(13px,2.8vw,15px);
   font-weight:700;
   text-align:center;
-  border: 3px solid var(--c-quran-border);
-  background: var(--c-quran-bg);
-  color: var(--c-quran-dark);
-  min-height: 44px;
-  display:flex; align-items:center; justify-content:center;
+  border:3px solid var(--quran-border);
+  background:var(--quran-bg);
+  color:var(--quran-dark);
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-.feedback.success { background:#e8f5e9; color: var(--c-success); border-color: var(--c-success); }
-.feedback.error { background:#ffebee; color: var(--c-error); border-color: var(--c-error); }
-.feedback.warning { background:#fff8e1; color: var(--c-warning); border-color: var(--c-warning); }
-
-/* ===== زر العودة للأعلى ===== */
-.back-to-top {
-  position: fixed; bottom: 20px; left: 20px;
-  width: 56px; height: 56px;
-  border-radius:50%;
-  background: var(--c-quran);
-  color:#fff; font-size: 26px; font-weight:900;
-  border: 3px solid #fff;
-  box-shadow: 0 6px 0 var(--c-quran-dark);
-  display:none; align-items:center; justify-content:center;
-  cursor:pointer; z-index: 200;
-  transition: transform .2s ease;
-}
-.back-to-top.show { display:flex; }
-.back-to-top:hover { transform: translateY(-3px); }
-.back-to-top:focus-visible { outline: 4px solid var(--c-quran-border); outline-offset: 2px; }
+.feedback.success{background:#e8f5e9;color:var(--success);border-color:var(--success)}
+.feedback.error{background:#ffebee;color:var(--error);border-color:var(--error)}
+.feedback.warning{background:#fff8e1;color:var(--warning);border-color:var(--warning)}
 
 /* ===== الفوتر ===== */
-.footer {
-  background: linear-gradient(145deg,#fff8e1,#ffe082);
-  border-top: 5px solid var(--c-quran);
-  padding: var(--space-4) var(--space-2);
-  margin-top: var(--space-5);
+.footer{
+  background:linear-gradient(145deg,#fff8e1,#ffe082);
+  border-top:5px solid var(--quran);
+  padding:var(--space-4) var(--space-2);
+  margin-top:var(--space-5);
   text-align:center;
 }
-.footer-text {
-  font-family: var(--font-quran);
-  font-size: clamp(14px,3vw,17px);
-  color: var(--c-quran-dark);
+.footer-text{
+  font-family:'Amiri',serif;
+  font-size:clamp(14px,3vw,17px);
+  color:var(--quran-dark);
   font-weight:700;
-  margin-bottom: 8px;
+  margin-bottom:8px;
 }
-.footer-credit {
-  font-size: clamp(12px,2.6vw,14px);
-  color: #4e342e;
-  opacity:0.8;
+.footer-credit{
+  font-size:clamp(12px,2.6vw,14px);
+  color:#4e342e;
+  opacity:.8;
 }
 
-/* ===== إمكانية الوصول + تقليل الحركة ===== */
-.visually-hidden {
-  position:absolute; width:1px; height:1px; overflow:hidden;
-  clip:rect(0 0 0 0); white-space:nowrap;
+/* ===== إمكانية الوصول ===== */
+.visually-hidden{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
 
 /* ===== استجابة ===== */
-@media (max-width: 768px) {
-  .topbar-inner { justify-content:center; }
-  .options { grid-template-columns: 1fr; }
+@media (max-width:768px){
+  .topbar-inner{justify-content:center}
+  .options{grid-template-columns:1fr}
+  .home-btn{font-size:.9rem;padding:8px 14px}
+  .breadcrumb{font-size:.85rem;padding:6px 14px}
+  .scroll-top{bottom:16px;left:16px;width:44px;height:44px;font-size:1.2rem}
+  .activities-grid{grid-template-columns:1fr}
+  .vocab-grid{grid-template-columns:1fr}
 }
-@media (max-width: 480px) {
-  .btn { width:100%; }
-}
-
-/* ===== الطباعة ===== */
-@media print {
-  .topbar, .back-to-top, .btn, .activities-grid, .quiz-question, .footer { display:none !important; }
-  body { background:#fff; color:#000; }
-  .surah-hero, .content-box, .verse-box, .vocab-card {
-    box-shadow:none; border-color:#333;
-  }
+@media (max-width:480px){
+  .btn{width:100%}
+  .hero-emoji{font-size:44px}
+  .surah-title{font-size:2rem}
+  .content-box{padding:16px}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== شريط علوي ثابت ===== -->
+<!-- زر العودة إلى الرئيسية -->
+<a href="../index.html" class="home-btn" aria-label="العودة إلى الصفحة الرئيسية">🏠 الرئيسية</a>
+
+<!-- سهم العودة إلى أعلى الصفحة -->
+<button class="scroll-top" id="scrollTop" aria-label="العودة إلى أعلى الصفحة" title="العودة إلى الأعلى">↑</button>
+
+<!-- شريط علوي ثابت -->
 <header class="topbar" role="banner">
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-emoji" aria-hidden="true">📖</span>
       <span>سورة القارعة</span>
     </div>
-    <a href="index.html" class="home-link">🏠 بستان النور</a>
+    <a href="../index.html" class="topbar-home">🏠 بستان النور</a>
   </div>
 </header>
 
-<main class="container" id="main">
+<div class="container">
+  <!-- مسار التنقل -->
+  <nav class="breadcrumb" aria-label="مسار التنقل">
+    <a href="../index.html">الرئيسية</a>
+    <span aria-hidden="true">›</span>
+    <span>القرآن الكريم</span>
+    <span aria-hidden="true">›</span>
+    <span>سورة القارعة</span>
+  </nav>
 
-  <!-- ===== رأس السورة ===== -->
+  <!-- رأس السورة -->
   <section class="surah-hero" aria-labelledby="page-title">
     <span class="hero-emoji" aria-hidden="true">⚖️📖</span>
     <h1 class="surah-title" id="page-title">سورة القارعة</h1>
     <div class="surah-subtitle">شرح وتفاعل مع سورة يوم القيامة والموازين</div>
   </section>
 
-  <!-- ===== تساؤل تمهيدي ===== -->
+  <!-- تساؤل تمهيدي -->
   <section class="content-box" aria-labelledby="intro-title">
     <h2 id="intro-title">🤔 تساؤل تمهيدي</h2>
     <p>هل سمعت يومًا صوتًا يقرع القلوب ويوقظ الغافلين؟ ما هي "القارعة"؟ وما الذي سيحدث للناس يومئذ؟ وكيف تُوزن أعمالنا؟ سورة القارعة تضعنا أمام مشهد مهيب من مشاهد يوم القيامة.</p>
   </section>
 
-  <!-- ===== التعريف بالسورة ===== -->
+  <!-- التعريف بالسورة -->
   <section class="content-box" aria-labelledby="info-title">
     <h2 id="info-title">📖 تعريف بالسورة وسبب النزول</h2>
     <p>سورة القارعة سورة مكية، تتكون من إحدى عشرة آية. سُميت "القارعة" لأنها تقرع قلوب الناس بالأهوال يوم القيامة. وهي من السور التي تصف أهوال يوم القيامة وموازين الأعمال ومصير الناس.</p>
@@ -504,7 +608,7 @@ a { text-decoration:none; color:inherit; }
       نَارٌ حَامِيَةٌ <span class="ayah-num">﴿١١﴾</span>
     </div>
 
-    <!-- لمسة خصوصية السورة: بطاقة الميزان + بطاقة الهاوية -->
+    <!-- لمسة سورة القارعة: بطاقات الميزان والهاوية -->
     <div class="scale-card">
       <span class="scale-icon" aria-hidden="true">⚖️</span>
       <span>من ثقلت موازينه ← فهو في عيشة راضية</span>
@@ -516,7 +620,7 @@ a { text-decoration:none; color:inherit; }
     <div class="hawiya-strip">🔥 الهاوية: نار حامية شديدة الحرارة</div>
   </section>
 
-  <!-- ===== المفردات ===== -->
+  <!-- المفردات -->
   <section class="content-box" aria-labelledby="vocab-title">
     <h2 id="vocab-title">📚 شرح المفردات الصعبة</h2>
     <div class="vocab-grid">
@@ -544,7 +648,7 @@ a { text-decoration:none; color:inherit; }
     </div>
   </section>
 
-  <!-- ===== الأنشطة التفاعلية ===== -->
+  <!-- الأنشطة -->
   <section class="content-box" aria-labelledby="activities-title">
     <h2 id="activities-title">✨ أنشطة تفاعلية لبناء القيم</h2>
     <div class="activities-grid">
@@ -585,7 +689,7 @@ a { text-decoration:none; color:inherit; }
     </div>
   </section>
 
-  <!-- ===== توظيف السورة في الحياة ===== -->
+  <!-- توظيف السورة في الحياة -->
   <section class="content-box" aria-labelledby="life-title">
     <h2 id="life-title">🌍 توظيف السورة في الحياة</h2>
     <div class="activities-grid">
@@ -621,7 +725,7 @@ a { text-decoration:none; color:inherit; }
     </div>
   </section>
 
-  <!-- ===== لعبة تفاعلية ===== -->
+  <!-- الاختبار -->
   <section class="content-box" aria-labelledby="quiz-title">
     <h2 id="quiz-title">🎯 لعبة تفاعلية للتثبيت</h2>
     <p style="text-align:center;margin-bottom:var(--space-2)">اختبر فهمك لسورة القارعة من خلال هذه الأسئلة:</p>
@@ -673,71 +777,67 @@ a { text-decoration:none; color:inherit; }
       <button type="button" class="btn btn-primary" id="resetQuizBtn">🔄 إعادة الاختبار</button>
     </div>
   </section>
+</div>
 
-</main>
-
-<!-- ===== الفوتر ===== -->
+<!-- الفوتر -->
 <footer class="footer" role="contentinfo">
   <div class="footer-text">✨ سورة القارعة - شرح وتفاعل مع سورة يوم القيامة والموازين ✨</div>
   <div class="footer-credit">نسأل الله أن ينفع بها ويجعلها في ميزان حسناتنا</div>
 </footer>
 
-<!-- زر العودة للأعلى -->
-<button class="back-to-top" id="backToTop" aria-label="العودة إلى أعلى الصفحة">↑</button>
-
 <script>
 /* =====================================================================
-   ==== الأنشطة التفاعلية (التحكم الصريح + التغذية الراجعة) ====
+   ==== الأنشطة التفاعلية ====
    ===================================================================== */
 document.querySelectorAll('[data-save]').forEach(btn => {
   btn.addEventListener('click', () => {
     const type = btn.dataset.save;
     const feedback = document.getElementById(type + '-feedback');
 
-    if (type === 'prep') {
+    if(type === 'prep'){
       const val = document.getElementById('prep-input').value.trim();
-      if (!val) {
+      if(!val){
         feedback.textContent = '⚠️ الرجاء كتابة الأعمال أولاً!';
         feedback.className = 'feedback warning';
         return;
       }
       feedback.textContent = '✅ تم حفظ الأعمال! أحسنت 🌟';
       feedback.className = 'feedback success';
-    } else if (type === 'self') {
+    } else if(type === 'self'){
       const val = document.getElementById('self-select').value;
-      if (!val) {
+      if(!val){
         feedback.textContent = '⚠️ الرجاء اختيار إجابة!';
         feedback.className = 'feedback warning';
         return;
       }
-      if (val === 'كل ما سبق') {
+      if(val === 'كل ما سبق'){
         feedback.textContent = '✅ إجابة صحيحة! كل ما سبق صحيح 🌟';
         feedback.className = 'feedback success';
       } else {
         feedback.textContent = '❌ ليست الإجابة الكاملة. الصواب: "كل ما سبق"';
         feedback.className = 'feedback error';
       }
-    } else if (type === 'good') {
+    } else if(type === 'good'){
       const val = document.getElementById('good-input').value.trim();
-      if (!val) {
+      if(!val){
         feedback.textContent = '⚠️ الرجاء كتابة خطتك!';
         feedback.className = 'feedback warning';
         return;
       }
       feedback.textContent = '✅ تم تسجيل خطتك! بالتوفيق 🌟';
       feedback.className = 'feedback success';
-    } else if (type === 'hardship') {
+    } else if(type === 'hardship'){
       const val = document.getElementById('hardship-input').value.trim();
-      if (!val) {
+      if(!val){
         feedback.textContent = '⚠️ الرجاء كتابة موقفك!';
         feedback.className = 'feedback warning';
         return;
       }
       feedback.textContent = '✅ تم حفظ الموقف! نسأل الله أن يثبتك 🌟';
       feedback.className = 'feedback success';
-    } else if (type === 'relations') {
+    } else if(type === 'relations'){
       const checked = ['rel1','rel2','rel3'].filter(id => document.getElementById(id).checked);
-      if (checked.length === 0) {
+      if(checked.length === 0){
         feedback.textContent = '⚠️ اختر خياراً واحداً على الأقل!';
         feedback.className = 'feedback warning';
         return;
@@ -749,10 +849,11 @@ document.querySelectorAll('[data-save]').forEach(btn => {
 });
 
 /* =====================================================================
-   ==== الاختبار (التغذية الراجعة الفورية + إعادة اللعب) ====
+   ==== الاختبار ====
    ===================================================================== */
 let correctAnswers = 0;
 const totalQuestions = 4;
+const answered = new Set();
 
 document.querySelectorAll('.quiz-question').forEach(question => {
   const qNum = question.dataset.question;
@@ -761,12 +862,13 @@ document.querySelectorAll('.quiz-question').forEach(question => {
 
   options.forEach(opt => {
     opt.addEventListener('click', () => {
-      if (opt.classList.contains('disabled')) return;
+      if(answered.has(qNum)) return;
+      answered.add(qNum);
 
       const isCorrect = opt.dataset.correct === 'true';
       options.forEach(o => o.classList.add('disabled'));
 
-      if (isCorrect) {
+      if(isCorrect){
         opt.classList.add('correct');
         correctAnswers++;
         document.getElementById('quizScore').textContent = correctAnswers;
@@ -775,7 +877,7 @@ document.querySelectorAll('.quiz-question').forEach(question => {
       } else {
         opt.classList.add('wrong');
         options.forEach(o => {
-          if (o.dataset.correct === 'true') o.classList.add('correct');
+          if(o.dataset.correct === 'true') o.classList.add('correct');
         });
         feedback.textContent = '❌ إجابة خاطئة! الإجابة الصحيحة موضحة بالأخضر.';
         feedback.className = 'feedback error';
@@ -785,14 +887,21 @@ document.querySelectorAll('.quiz-question').forEach(question => {
 });
 
 document.getElementById('showResultsBtn').addEventListener('click', () => {
-  const percentage = Math.round((correctAnswers / totalQuestions) * 100);
   const finalFb = document.getElementById('finalFeedback');
 
+  if(answered.size < totalQuestions){
+    finalFb.textContent = `⚠️ أجب عن جميع الأسئلة أولًا (${answered.size}/${totalQuestions}).`;
+    finalFb.className = 'feedback warning';
+    return;
+  }
+
+  const percentage = Math.round((correctAnswers / totalQuestions) * 100);
+
   let msg, cls;
-  if (percentage >= 80) {
+  if(percentage >= 80){
     msg = `🎉 نتيجتك: ${percentage}% — ممتاز! لقد فهمت السورة بشكل رائع!`;
     cls = 'feedback success';
-  } else if (percentage >= 50) {
+  } else if(percentage >= 50){
     msg = `🌟 نتيجتك: ${percentage}% — جيد، ولكن يمكنك مراجعة السورة مرة أخرى!`;
     cls = 'feedback warning';
   } else {
@@ -805,6 +914,7 @@ document.getElementById('showResultsBtn').addEventListener('click', () => {
 
 document.getElementById('resetQuizBtn').addEventListener('click', () => {
   correctAnswers = 0;
+  answered.clear();
   document.getElementById('quizScore').textContent = '0';
   document.getElementById('finalFeedback').textContent = '';
   document.getElementById('finalFeedback').className = 'feedback';
@@ -812,7 +922,7 @@ document.getElementById('resetQuizBtn').addEventListener('click', () => {
   document.querySelectorAll('.quiz-question').forEach(question => {
     const qNum = question.dataset.question;
     question.querySelectorAll('.option').forEach(opt => {
-      opt.classList.remove('correct', 'wrong', 'disabled');
+      opt.classList.remove('correct','wrong','disabled');
     });
     const fb = document.getElementById('quizResult' + qNum);
     fb.textContent = '';
@@ -821,34 +931,35 @@ document.getElementById('resetQuizBtn').addEventListener('click', () => {
 });
 
 /* =====================================================================
-   ==== العودة إلى الأعلى (التحكم الصريح — Bastien: E) ====
+   ==== سهم العودة إلى الأعلى ====
    ===================================================================== */
-const backBtn = document.getElementById('backToTop');
+const scrollTopBtn = document.getElementById('scrollTop');
 window.addEventListener('scroll', () => {
-  backBtn.classList.toggle('show', window.scrollY > 400);
+  if(window.scrollY > 300) scrollTopBtn.classList.add('visible');
+  else scrollTopBtn.classList.remove('visible');
 });
-backBtn.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
 
 /* =====================================================================
-   ==== فحص الروابط (إدارة الأخطاء — Bastien: F + تشخيص الأخطاء — Nielsen #9) ====
+   ==== فحص الروابط ====
    ===================================================================== */
 document.querySelectorAll('a[href]').forEach(link => {
   link.addEventListener('click', (e) => {
     const href = link.getAttribute('href');
-    if (href && href.endsWith('.html')) {
+    if(href && href.endsWith('.html')){
       fetch(href, { method:'HEAD' })
         .then(res => {
-          if (!res.ok) {
+          if(!res.ok){
             e.preventDefault();
-            showErrorToast(`الصفحة "${link.textContent.trim()}" غير متوفرة حالياً. الرجاء المحاولة لاحقاً.`);
+            showErrorToast(`الصفحة "${link.textContent.trim()}" غير متوفرة حالياً.`);
           }
         })
-        .catch(() => { /* في حال file:// نسمح بالانتقال */ });
+        .catch(() => { /* file:// — نسمح بالانتقال */ });
     }
   });
 });
 
-function showErrorToast(message) {
+function showErrorToast(message){
   const toast = document.createElement('div');
   toast.setAttribute('role','alert');
   toast.setAttribute('aria-live','assertive');
@@ -864,6 +975,5 @@ function showErrorToast(message) {
   setTimeout(() => toast.remove(), 4000);
 }
 </script>
-
 </body>
 </html>

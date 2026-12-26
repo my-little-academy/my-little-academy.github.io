@@ -105,8 +105,6 @@
             border: 3px dashed var(--accent);
         }
         
-       
-        
         /* البطاقات التعليمية */
         .lesson-cards {
             display: grid;
@@ -197,6 +195,7 @@
             border: 3px dashed var(--accent);
             animation: pulse 2s infinite;
         }
+
         /* لعبة السحب والإفلات */
         .drag-game {
             background: white;
@@ -323,7 +322,7 @@
             border-style: solid;
         }
         
-        #drag-feedback {
+        #drag-feedback, #drag-feedback2 {
             text-align: center;
             font-weight: bold;
             font-size: 1.3rem;
@@ -531,6 +530,77 @@
             transform: scale(1.05);
             box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
+
+        /* ===== أزرار التنقل الجديدة ===== */
+        .nav-buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px auto 10px;
+            flex-wrap: wrap;
+        }
+
+        .magic-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border: 3px dashed white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .magic-home-btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        /* زر السهم للأعلى */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+            color: white;
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 990;
+        }
+
+        .scroll-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            background: linear-gradient(135deg, #FF6B6B 0%, #FFBE0B 100%);
+        }
         
         /* التكيف مع الجوال */
         @media (max-width: 768px) {
@@ -558,6 +628,14 @@
             .drag-column {
                 min-width: 100%;
             }
+
+            .scroll-top-btn {
+                bottom: 15px;
+                left: 15px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
@@ -571,9 +649,15 @@
         <p>إجابات صحيحة! تابع التعلم لتكسب المزيد من النجوم!</p>
         <button class="celebration-button" onclick="hideCelebration()">استمر</button>
     </div>
-<div class="container">
-    <!-- العنوان الرئيسي -->
-    <section class="hero">
+
+    <!-- زر السهم للأعلى -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="العودة للأعلى">
+        ⬆️
+    </button>
+
+    <div class="container">
+        <!-- العنوان الرئيسي -->
+        <section class="hero">
             <h1 class="hero-title">الإيمان بالله</h1>
             <p class="hero-subtitle">
                 هيا نتعلم عن الركن الأول من أركان الإيمان بطريقة ممتعة!
@@ -585,10 +669,11 @@
           <p>هل تساءلت يوماً لماذا خلقنا الله؟ وما هي الغاية من وجودنا في هذا الكون؟</p>
           <h2>قصة النملة الصغيرة والعصفور الحكيم</h2>
           <p>في يوم من الأيام، كانت هناك نملة صغيرة اسمها "نمنمة" تشعر بالفضول. رأت كل الأشياء الجميلة حولها: الزهور الملونة، الشمس الدافئة، الأشجار العالية، والسماء الزرقاء الواسعة. تساءلت نمنمة: "من صنع كل هذا الجمال؟ كيف تعمل الشمس لتضيء لنا كل يوم؟ ومن أين يأتي المطر ليسقي الزرع؟"</p>
-          <p>مر بها عصفور حكيم اسمه "زرزور"، لاحظ حالها وسألها: "لماذا أنت مرتبكة يا نمنمة؟" أجابت نمنمة: "أنا أتعجب من كل هذا الكون الجميل، من الذي يدبره وينظمه؟" ابتسم زرزور وقال: "كل هذا الجمال، وكل هذا النظام الدقيق يا نمنمة، هو من صنع **الله الواحد الأحد**! هو الخالق، هو الرزاق، هو الذي يدبر كل شيء بحكمة وعلم."</p>
+          <p>مر بها عصفور حكيم اسمه "زرزور"، لاحظ حالها وسألها: "لماذا أنت مرتبكة يا نمنمة؟" أجابت نمنمة: "أنا أتعجب من كل هذا الكون الجميل، من الذي يدبره وينظمه؟" ابتسم زرزور وقال: "كل هذا الجمال، وكل هذا النظام الدقيق يا نمنمة، هو من صنع <strong>الله الواحد الأحد</strong>! هو الخالق، هو الرزاق، هو الذي يدبر كل شيء بحكمة وعلم."</p>
           <p>أدركت نمنمة أن وراء كل هذا الكون العظيم، قوة عظيمة ومدبر حكيم. شعرت بالراحة والسعادة، وعلمت أن الله يرعاها ويرعى كل المخلوقات. ومنذ ذلك اليوم، أصبحت نمنمة تنظر إلى الكون بعين الإيمان والامتنان.</p>
-          <p><strong>العبرة:</strong> كل شيء حولنا، من أصغر نملة لأكبر جبل، يدل على وجود **الله العظيم** وقدرته اللانهائية. عندما نرى جمال الكون ونظامه، نتذكر أن **الله هو الخالق المدبر**، وهذا يملأ قلوبنا بالإيمان والطمأنينة.</p>
+          <p><strong>العبرة:</strong> كل شيء حولنا، من أصغر نملة لأكبر جبل، يدل على وجود <strong>الله العظيم</strong> وقدرته اللانهائية. عندما نرى جمال الكون ونظامه، نتذكر أن <strong>الله هو الخالق المدبر</strong>، وهذا يملأ قلوبنا بالإيمان والطمأنينة.</p>
         </section>
+
         <section class="lesson-cards">
             <div class="lesson-card">
                 <div class="card-icon"></div>
@@ -634,17 +719,15 @@
                 </div>
             </div>
         </section>
-<!-- لعبة السحب والإفلات -->
-<!-- اختبار الفهم -->
+
+        <!-- اختبار الفهم -->
         <section class="quiz-section">
             <h2 class="quiz-title">اختبر ما تعلمته</h2>
             
             <div class="question">
                 <h4>من هو خالقنا وخالق كل شيء؟</h4>
-              
                 <label class="option" onclick="checkAnswer(this, false)">الملائكة</label>
-                  <label class="option" onclick="checkAnswer(this, true)">الله تعالى</label>
-                
+                <label class="option" onclick="checkAnswer(this, true)">الله تعالى</label>
                 <label class="option" onclick="checkAnswer(this, false)">الرسل</label>
                 <label class="option" onclick="checkAnswer(this, false)">الوالدان</label>
             </div>
@@ -652,107 +735,80 @@
             <div class="question">
                 <h4>ما معنى أن الله هو الرحمن؟</h4>
                 <label class="option" onclick="checkAnswer(this, false)">أنه قوي</label>
-               <label class="option" onclick="checkAnswer(this, false)">أنه خالق</label>
-                
-                 <label class="option" onclick="checkAnswer(this, true)">أنه رحيم بعباده</label>
+                <label class="option" onclick="checkAnswer(this, false)">أنه خالق</label>
+                <label class="option" onclick="checkAnswer(this, true)">أنه رحيم بعباده</label>
                 <label class="option" onclick="checkAnswer(this, false)">أنه غني</label>
-                
             </div>
             
             <div class="question">
                 <h4>كيف نعبّر عن حبنا لله؟</h4>
                 <label class="option" onclick="checkAnswer(this, false)">بالكلام فقط</label>
-               
                 <label class="option" onclick="checkAnswer(this, false)">بالهدايا</label>
                 <label class="option" onclick="checkAnswer(this, false)">بالرسم</label>
-                 <label class="option" onclick="checkAnswer(this, true)">بالمحبة والطاعة</label>
-                
+                <label class="option" onclick="checkAnswer(this, true)">بالمحبة والطاعة</label>
             </div>
         </section>
     </div>
-    <section class="drag-game">
-      <h2 class="game-title">لنلعب معاً</h2>
-      <p style="text-align: center; margin-bottom: 20px; font-size: 1.1rem; color: #555;"> اسحب كل صفة إلى مكانها الصحيح لتعرف أكثر عن الله تعالى </p>
-      <div class="drag-container">
-        <div class="drag-column" id="definitions2">
-          <h3>صفات الله</h3>
-        
-             <div class="drag-item" draggable="true" data-target="seer"> البصير </div>
-              <div class="drag-item" draggable="true" data-target="hearer"> السميع </div>
-            
-          <div class="drag-item" draggable="true" data-target="merciful"> الرحمن </div>
-          <div class="drag-item" draggable="true" data-target="creator"> الخالق </div>
-         
-        </div>
-        <div class="drag-column" id="targets2">
-          <h3>معاني الصفات</h3>
-          <div class="drag-target" data-type="creator">خلق كل شيء في الكون</div>
-          <div class="drag-target" data-type="merciful">الرحمة الكبيرة بخلقه</div>
-          <div class="drag-target" data-type="hearer">يسمع كل الأصوات</div>
-          <div class="drag-target" data-type="seer">يرى كل شيء</div>
-        </div>
-      </div>
-      <div id="drag-feedback2"></div>
-        
-        
-        <!-- يمكنك نسخ هذا الكود كاملاً -->
-<a href="arkan.html" class="magic-home-btn" style="
-    display: inline-block;
-    padding: 12px 25px;
-    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-    color: white;
-    text-decoration: none;
-    border-radius: 50px;
-    font-family: 'Tajawal', sans-serif;
-    font-weight: bold;
-    font-size: 1.2rem;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    border: 3px dashed white;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    text-align: center;
-    margin: 20px auto;
-">
-    🏠 العودة للرئيسية
-    <span style="
-        position: absolute;
-        top: -10px;
-        right: -10px;
-        width: 30px;
-        height: 30px;
-        background: #ffcc00;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        transform: rotate(20deg);
-    ">✨</span>
-</a>
 
-<script>
-    // تأثيرات عند التحويم (اختياري)
-    document.querySelector('.home-button').addEventListener('mouseover', function() {
-        this.style.transform = 'scale(1.05) rotate(-5deg)';
-        this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.2)';
-    });
-    
-    document.querySelector('.home-button').addEventListener('mouseout', function() {
-        this.style.transform = 'scale(1) rotate(0deg)';
-        this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
-    });
-</script>
+    <section class="drag-game">
+        <h2 class="game-title">لنلعب معاً</h2>
+        <p style="text-align: center; margin-bottom: 20px; font-size: 1.1rem; color: #555;"> اسحب كل صفة إلى مكانها الصحيح لتعرف أكثر عن الله تعالى </p>
+        <div class="drag-container">
+            <div class="drag-column" id="definitions2">
+                <h3>صفات الله</h3>
+                <div class="drag-item" draggable="true" data-target="seer"> البصير </div>
+                <div class="drag-item" draggable="true" data-target="hearer"> السميع </div>
+                <div class="drag-item" draggable="true" data-target="merciful"> الرحمن </div>
+                <div class="drag-item" draggable="true" data-target="creator"> الخالق </div>
+            </div>
+            <div class="drag-column" id="targets2">
+                <h3>معاني الصفات</h3>
+                <div class="drag-target" data-type="creator">خلق كل شيء في الكون</div>
+                <div class="drag-target" data-type="merciful">الرحمة الكبيرة بخلقه</div>
+                <div class="drag-target" data-type="hearer">يسمع كل الأصوات</div>
+                <div class="drag-target" data-type="seer">يرى كل شيء</div>
+            </div>
+        </div>
+        <div id="drag-feedback2"></div>
         
-        
-        
-        
+        <!-- أزرار العودة -->
+        <div class="nav-buttons-container">
+            <a href="arkan.html" class="magic-home-btn">
+                🏠 العودة إلى الرئيسية
+                <span style="
+                    position: absolute;
+                    top: -10px;
+                    right: -10px;
+                    width: 28px;
+                    height: 28px;
+                    background: #ffcc00;
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 0.9rem;
+                    transform: rotate(20deg);
+                    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                ">✨</span>
+            </a>
+        </div>
     </section>
-<script>
+
+    <script>
         // إنشاء الزخارف المتحركة
         document.addEventListener('DOMContentLoaded', function() {
             createDecorations();
             setupDragAndDrop();
+            
+            // إظهار/إخفاء زر السهم للأعلى عند التمرير
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    scrollTopBtn.classList.add('show');
+                } else {
+                    scrollTopBtn.classList.remove('show');
+                }
+            });
         });
         
         function createDecorations() {
@@ -764,7 +820,6 @@
                 const shape = document.createElement('div');
                 shape.className = 'shape';
                 
-                // نوع الشكل
                 const shapeType = shapes[Math.floor(Math.random() * shapes.length)];
                 if (shapeType === 'circle') {
                     shape.style.borderRadius = '50%';
@@ -836,37 +891,37 @@
                     const targetType = this.dataset.type;
                     const itemType = e.dataTransfer.getData('text/plain');
                     
-                    if (targetType === itemType) {
-                        // تطابق صحيح
+                    if (targetType === itemType && !this.dataset.matched) {
+                        this.dataset.matched = "true";
                         draggedItem.classList.add('correct');
                         draggedItem.style.pointerEvents = 'none';
+                        draggedItem.setAttribute('draggable', 'false');
                         this.innerHTML = draggedItem.textContent + ' - ' + this.textContent;
                         this.style.background = '#E8F5E9';
                         this.style.borderColor = '#4CAF50';
                         correctMatches++;
                         
                         if (correctMatches === 4) {
-                            document.getElementById('drag-feedback').innerHTML = 
-                                '🎉 أحسنت! لقد تعرفت على صفات الله تعالى!';
-                            document.getElementById('drag-feedback').style.display = 'block';
-                            document.getElementById('drag-feedback').style.background = '#E8F5E9';
-                            document.getElementById('drag-feedback').style.color = '#2E7D32';
-                            document.getElementById('drag-feedback').style.border = '2px solid #4CAF50';
+                            const fb = document.getElementById('drag-feedback2');
+                            fb.innerHTML = '🎉 أحسنت! لقد تعرفت على صفات الله تعالى!';
+                            fb.style.display = 'block';
+                            fb.style.background = '#E8F5E9';
+                            fb.style.color = '#2E7D32';
+                            fb.style.border = '2px solid #4CAF50';
                             celebrate();
                         }
-                    } else {
-                        // تطابق خاطئ
+                    } else if (!this.dataset.matched) {
                         draggedItem.classList.add('wrong');
                         setTimeout(() => draggedItem.classList.remove('wrong'), 1000);
                         
-                        document.getElementById('drag-feedback').innerHTML = 
-                            'حاول مرة أخرى! تأكد من اختيار الإجابة الصحيحة';
-                        document.getElementById('drag-feedback').style.display = 'block';
-                        document.getElementById('drag-feedback').style.background = '#FFEBEE';
-                        document.getElementById('drag-feedback').style.color = '#C62828';
-                        document.getElementById('drag-feedback').style.border = '2px solid #F44336';
+                        const fb = document.getElementById('drag-feedback2');
+                        fb.innerHTML = 'حاول مرة أخرى! تأكد من اختيار الإجابة الصحيحة';
+                        fb.style.display = 'block';
+                        fb.style.background = '#FFEBEE';
+                        fb.style.color = '#C62828';
+                        fb.style.border = '2px solid #F44336';
                         setTimeout(() => {
-                            document.getElementById('drag-feedback').style.display = 'none';
+                            fb.style.display = 'none';
                         }, 2000);
                     }
                 });
@@ -894,7 +949,6 @@
                 }
             } else {
                 element.classList.add('wrong');
-                // إظهار الإجابة الصحيحة
                 const correctOption = element.parentElement.querySelector('.option[onclick*="true"]');
                 correctOption.classList.add('correct');
             }
@@ -922,6 +976,14 @@
         
         function hideCelebration() {
             document.getElementById('celebration').classList.remove('active');
+        }
+
+        // وظيفة زر العودة للأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         }
     </script>
 </body>

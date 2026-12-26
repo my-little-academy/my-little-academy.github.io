@@ -345,10 +345,15 @@
             transform-style: preserve-3d;
         }
         
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             background-color: var(--secondary-color);
             transform: rotateY(20deg) scale(1.05);
             box-shadow: 0 8px 25px rgba(121, 85, 72, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
         
         .btn:active {
@@ -449,6 +454,8 @@
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
+            position: relative;
+            overflow: hidden;
         }
         
         .color-palette {
@@ -562,6 +569,117 @@
             background-color: var(--accent-color);
             z-index: 1;
         }
+
+        /* ===== أزرار التنقل الجديدة ===== */
+        .nav-buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin: 30px auto 10px;
+            flex-wrap: wrap;
+        }
+
+        .magic-home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 60px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.3);
+            border: 4px dotted #fff;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-align: center;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .magic-home-btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            box-shadow: 0 10px 30px rgba(255,107,107,0.5);
+            background: linear-gradient(135deg, #ff8e53 0%, #ff6b6b 100%);
+        }
+
+        .magic-home-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .magic-home-btn:hover::before {
+            left: 100%;
+        }
+
+        .sparkle {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 40px;
+            height: 40px;
+            background: #ffcc00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transform: rotate(20deg);
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(20deg); }
+            50% { transform: scale(1.3) rotate(30deg); }
+        }
+
+        /* زر السهم للأعلى */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #795548 0%, #FF9800 100%);
+            color: white;
+            border: 3px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            z-index: 990;
+        }
+
+        .scroll-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-top-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            background: linear-gradient(135deg, #A1887F 0%, #795548 100%);
+        }
         
         @media (max-width: 768px) {
             .main-title {
@@ -598,10 +716,23 @@
                 left: 50%;
                 top: 0;
             }
+
+            .scroll-top-btn {
+                bottom: 15px;
+                left: 15px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- زر السهم للأعلى -->
+    <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" title="العودة للأعلى">
+        ⬆️
+    </button>
+
     <div class="container">
         <!-- عنوان مميز -->
         <h1 class="main-title animate__animated animate__pulse">قصة <span style="color: #FFEB3B;">عام الفيل</span></h1>
@@ -728,32 +859,32 @@
         <section class="quiz-section animate__animated animate__fadeInLeft">
             <h2 class="quiz-title">اختبر فهمك</h2>
             
-            <div class="question">1. من هو الملك الذي أراد هدم الكعبة؟</div>
+            <div class="question" data-question="1">1. من هو الملك الذي أراد هدم الكعبة؟</div>
             <div class="options">
-                <div class="option" onclick="selectOption(this, 'wrong')">النمرود</div>
-                <div class="option" onclick="selectOption(this, 'correct')">أبرهة</div>
-                <div class="option" onclick="selectOption(this, 'wrong')">فرعون</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q1')">النمرود</div>
+                <div class="option" onclick="selectOption(this, 'correct', 'q1')">أبرهة</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q1')">فرعون</div>
             </div>
             
-            <div class="question">2. ماذا أرسل الله على جيش أبرهة؟</div>
+            <div class="question" data-question="2">2. ماذا أرسل الله على جيش أبرهة؟</div>
             <div class="options">
-                <div class="option" onclick="selectOption(this, 'wrong')">ملائكة مسلحين</div>
-                <div class="option" onclick="selectOption(this, 'correct')">طيور أبابيل</div>
-                <div class="option" onclick="selectOption(this, 'wrong')">ريح عاتية</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q2')">ملائكة مسلحين</div>
+                <div class="option" onclick="selectOption(this, 'correct', 'q2')">طيور أبابيل</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q2')">ريح عاتية</div>
             </div>
             
-            <div class="question">3. ما الذي كانت تحمله الطيور؟</div>
+            <div class="question" data-question="3">3. ما الذي كانت تحمله الطيور؟</div>
             <div class="options">
-                <div class="option" onclick="selectOption(this, 'wrong')">سهام نارية</div>
-                <div class="option" onclick="selectOption(this, 'correct')">حجارة من سجيل</div>
-                <div class="option" onclick="selectOption(this, 'wrong')">أوراق شجر</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q3')">سهام نارية</div>
+                <div class="option" onclick="selectOption(this, 'correct', 'q3')">حجارة من سجيل</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q3')">أوراق شجر</div>
             </div>
             
-            <div class="question">4. ما اسم سورة القرآن التي تحكي القصة؟</div>
+            <div class="question" data-question="4">4. ما اسم سورة القرآن التي تحكي القصة؟</div>
             <div class="options">
-                <div class="option" onclick="selectOption(this, 'correct')">سورة الفيل</div>
-                <div class="option" onclick="selectOption(this, 'wrong')">سورة الكوثر</div>
-                <div class="option" onclick="selectOption(this, 'wrong')">سورة النصر</div>
+                <div class="option" onclick="selectOption(this, 'correct', 'q4')">سورة الفيل</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q4')">سورة الكوثر</div>
+                <div class="option" onclick="selectOption(this, 'wrong', 'q4')">سورة النصر</div>
             </div>
             
             <button class="btn btn-flip" onclick="showQuizResults()">📊 عرض النتائج</button>
@@ -763,6 +894,7 @@
                 <h3 id="resultTitle">نتيجة الاختبار</h3>
                 <p id="resultMessage">لقد أجبت على <span id="correctAnswers">0</span> من 4 أسئلة بشكل صحيح!</p>
                 <p id="resultAdvice"></p>
+                <button class="btn btn-flip" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
             </div>
         </section>
         
@@ -780,9 +912,35 @@
             
             <button class="btn btn-flip" onclick="endLesson()">🏁 أنهي الدرس</button>
         </section>
-    </div>
+
+        <!-- أزرار العودة -->
+        <!-- أزرار العودة -->
+<div class="nav-buttons-container">
+    <a href="index.html" class="magic-home-btn">
+        🏠 صفحة السيرة النبوية
+        <span class="sparkle">🌟</span>
+    </a>
+</div>
 
     <script>
+        // إظهار/إخفاء زر السهم للأعلى عند التمرير
+        window.addEventListener('scroll', function() {
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // وظيفة زر العودة للأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
         // متغيرات اللعبة
         let selectedColor = '#FF5733';
         let memoryCards = [];
@@ -810,7 +968,6 @@
             const contentDiv = document.getElementById('story-part-content');
             contentDiv.innerHTML = `<h3 style="color: var(--primary-color);">الجزء ${partNumber}</h3><p>${storyParts[partNumber]}</p>`;
             
-            // إضافة تأثير
             contentDiv.style.animation = 'none';
             setTimeout(() => {
                 contentDiv.style.animation = 'fadeIn 0.5s';
@@ -824,14 +981,13 @@
         }
         
         // تحديد خيارات الاختبار
-        function selectOption(element, correctness) {
-            const questionId = element.parentElement.parentElement.querySelector('.question').textContent.trim().charAt(0);
-            
+        function selectOption(element, correctness, questionId) {
             // إزالة التحديد من جميع الخيارات في هذا السؤال
             const allOptions = element.parentElement.querySelectorAll('.option');
             allOptions.forEach(opt => {
                 opt.style.backgroundColor = 'white';
                 opt.style.borderColor = '#e0e0e0';
+                opt.style.pointerEvents = 'none';
             });
             
             // تحديد الخيار المختار
@@ -839,17 +995,17 @@
             element.style.borderColor = correctness === 'correct' ? '#FF9800' : '#F44336';
             
             // حفظ الإجابة
-            quizAnswers['q' + questionId] = correctness === 'correct';
+            quizAnswers[questionId] = correctness === 'correct';
         }
         
         // التحقق من إجابة التمرين
         function checkAnswer() {
-            const answer1 = document.getElementById('fillBlank1').value;
-            const answer2 = document.getElementById('fillBlank2').value;
+            const answer1 = document.getElementById('fillBlank1').value.trim();
+            const answer2 = document.getElementById('fillBlank2').value.trim();
             const feedback = document.getElementById('answerFeedback');
             
-            if ((answer1.toLowerCase().includes('طير') || answer1 === 'طيور') && 
-                (answer2.toLowerCase().includes('أبابيل') || answer2 === 'الأبابيل')) {
+            if ((answer1.includes('طير') || answer1 === 'طيور') && 
+                (answer2.includes('أبابيل') || answer2 === 'الأبابيل' || answer2 === 'أبابيل')) {
                 feedback.textContent = 'إجابة صحيحة! أحسنت 👏 الآية هي: "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ"';
                 feedback.style.color = '#4CAF50';
             } else {
@@ -866,7 +1022,6 @@
             const results = document.getElementById('quizResults');
             const resultIcon = document.getElementById('resultIcon');
             const resultTitle = document.getElementById('resultTitle');
-            const resultMessage = document.getElementById('resultMessage');
             const resultAdvice = document.getElementById('resultAdvice');
             const correctAnswers = document.getElementById('correctAnswers');
             
@@ -889,19 +1044,28 @@
             results.style.display = 'block';
             results.scrollIntoView({ behavior: 'smooth' });
         }
+
+        // إعادة تعيين الاختبار
+        function resetQuiz() {
+            quizAnswers = { q1: null, q2: null, q3: null, q4: null };
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.backgroundColor = 'white';
+                opt.style.borderColor = '#e0e0e0';
+                opt.style.pointerEvents = 'auto';
+            });
+            document.getElementById('quizResults').style.display = 'none';
+        }
         
         // بدء لعبة الذاكرة
         function startMemoryGame() {
             document.getElementById('memoryGameContainer').style.display = 'block';
             document.querySelector('.game-container').style.display = 'none';
             
-            // تهيئة لعبة الذاكرة
             const memoryGame = document.getElementById('memoryGame');
             memoryGame.innerHTML = '';
             flippedCards = [];
             matchedPairs = 0;
             
-            // أزواج الصور (رموز القصة)
             const symbols = [
                 '🐘', '🐘',
                 '🕊️', '🕊️',
@@ -911,10 +1075,8 @@
                 '⚔️', '⚔️'
             ];
             
-            // خلط الرموز
             memoryCards = shuffleArray([...symbols]);
             
-            // إنشاء بطاقات اللعبة
             memoryCards.forEach((symbol, index) => {
                 const card = document.createElement('div');
                 card.className = 'memory-card';
@@ -992,7 +1154,6 @@
             pathGame.innerHTML = '';
             currentPath = [];
             
-            // إنشاء خريطة اللعبة (5x5)
             const map = [
                 ['S', ' ', 'X', ' ', ' '],
                 [' ', 'X', ' ', ' ', 'X'],
@@ -1001,7 +1162,6 @@
                 [' ', ' ', ' ', ' ', 'G']
             ];
             
-            // إنشاء الخلايا
             for (let row = 0; row < 5; row++) {
                 for (let col = 0; col < 5; col++) {
                     const cell = document.createElement('div');
@@ -1037,15 +1197,11 @@
             const lastRow = lastCell[0];
             const lastCol = lastCell[1];
             
-            // التحقق إذا كانت الخلية مجاورة
             const isAdjacent = 
                 (Math.abs(row - lastRow) === 1 && col === lastCol) ||
                 (Math.abs(col - lastCol) === 1 && row === lastRow);
             
-            // التحقق إذا كانت الخلية ليست عائقًا
             const isNotObstacle = map[row][col] !== 'X';
-            
-            // التحقق إذا لم يتم اختيار الخلية مسبقًا
             const isNotSelected = !currentPath.some(pos => pos[0] === row && pos[1] === col);
             
             if (isAdjacent && isNotObstacle && isNotSelected) {
@@ -1053,7 +1209,6 @@
                 cell.textContent = '→';
                 currentPath.push([row, col]);
                 
-                // إذا وصلنا إلى الهدف
                 if (map[row][col] === 'G') {
                     document.getElementById('pathFeedback').textContent = 'أحسنت! لقد وصلت الطيور إلى جيش أبرهة! 🎉';
                     document.getElementById('pathFeedback').style.color = '#4CAF50';
@@ -1099,37 +1254,37 @@
             document.getElementById('coloringGameContainer').style.display = 'block';
             document.querySelector('.game-container').style.display = 'none';
             
-            // إعادة تعيين الصورة
             const coloringImage = document.getElementById('coloringImage');
             coloringImage.innerHTML = '';
             coloringImage.style.backgroundColor = 'white';
+            
+            // إضافة مستمع الحدث مرة واحدة فقط
+            if (!coloringImage.dataset.listenerAdded) {
+                coloringImage.dataset.listenerAdded = 'true';
+                coloringImage.addEventListener('click', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const dot = document.createElement('div');
+                    dot.style.position = 'absolute';
+                    dot.style.left = `${x - 5}px`;
+                    dot.style.top = `${y - 5}px`;
+                    dot.style.width = '10px';
+                    dot.style.height = '10px';
+                    dot.style.backgroundColor = selectedColor;
+                    dot.style.borderRadius = '50%';
+                    
+                    this.appendChild(dot);
+                });
+            }
         }
         
         // اختيار لون للتلوين
         function selectColor(color) {
             selectedColor = color;
-            
-            // جعل المؤشر على شكل قلم تلوين
             document.getElementById('coloringImage').style.cursor = `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="${encodeURIComponent(color)}"/></svg>') 8 8, auto`;
         }
-        
-        // التلوين عند النقر
-        document.getElementById('coloringImage').addEventListener('click', function(e) {
-            const rect = this.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const dot = document.createElement('div');
-            dot.style.position = 'absolute';
-            dot.style.left = `${x - 5}px`;
-            dot.style.top = `${y - 5}px`;
-            dot.style.width = '10px';
-            dot.style.height = '10px';
-            dot.style.backgroundColor = selectedColor;
-            dot.style.borderRadius = '50%';
-            
-            this.appendChild(dot);
-        });
         
         // إخفاء لعبة التلوين
         function hideColoringGame() {
@@ -1174,12 +1329,10 @@
         // وظائف أخرى
         function playStorySound() {
             alert('سيتم تشغيل القصة صوتيًا بصوت مميز للأطفال...');
-            // هنا يمكن إضافة تشغيل الصوت
         }
         
         function endLesson() {
             alert('شكرًا لك على مشاركتك في قصة عام الفيل! نتمنى لك الاستفادة والاستمتاع.');
-            // هنا يمكن إضافة إجراءات إنهاء الدرس
         }
         
         // دالة لخلط العناصر في مصفوفة
